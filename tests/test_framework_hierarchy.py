@@ -22,6 +22,24 @@ class HierarchyTests(unittest.TestCase):
         self.assertIn("M-006",taxis["children"][0]["codes"])
         self.assertNotIn("M-006",taxis["children"][1]["codes"])
 
+    def test_clause_complex_expansion_paths(self) -> None:
+        """Keep all three types under expansion and distinguish embedded clauses and recursion."""
+        codes = catalogue()
+        expansion = codes["K-006"]
+        prefix = f"{expansion['path']}>{expansion['zh']}>扩展基本类型"
+        for parent_id, numbers in (("K-008", range(12, 16)), ("K-009", range(16, 22)),
+                                   ("K-010", range(22, 34))):
+            parent = codes[parent_id]
+            self.assertEqual(parent["path"], prefix)
+            for number in numbers:
+                code = f"K-{number:03d}"
+                with self.subTest(code=code):
+                    self.assertTrue(codes[code]["path"].startswith(f"{prefix}>{parent['zh']}>"))
+        self.assertEqual(codes["K-007"]["path"], expansion["path"])
+        self.assertEqual(codes["K-011"]["path"], "结构递归")
+        for number in range(34, 39):
+            self.assertTrue(codes[f"K-{number:03d}"]["path"].startswith("降阶／嵌入>"))
+
     def test_licensed_outputs(self):
         """Retain the J-005 ID and surface spelling while recording which entry was actually used."""
         doc = annotate("Mia made a bowl. Mia painted the bowl. This bowl is red. The leader is Mia. Some cups broke.",
