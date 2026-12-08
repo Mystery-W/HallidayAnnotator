@@ -41,6 +41,7 @@ class Clause:
 
     def __init__(self, unit: dict, source: str):
         self.unit = unit
+        self.address_starts: set[int] = set()
         self.source = source
         self.tokens = [t for t in unit["tokens"] if t.get("pos") != "SPACE"]
         self.words = [t for t in self.tokens if t["pos"] != "PUNCT" and any(c.isalnum() for c in t["text"])]
@@ -68,6 +69,11 @@ class Clause:
             nodes[t["start"]] = t
             stack.extend(c for c in self.children[t["start"]]
                          if allowed is None or c["dep"] in allowed)
+        # A parser can attach an addressee as an appositive to Subject.
+        # Retain the original arcs but exclude the address from its host span.
+        if root["start"] not in self.address_starts:
+            for start in self.address_starts:
+                nodes.pop(start, None)
         ordered = sorted(nodes.values(), key=lambda t: t["start"])
         while ordered and ordered[-1]["pos"] == "PUNCT":
             ordered.pop()

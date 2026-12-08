@@ -11,6 +11,7 @@ import re
 from collections import defaultdict
 
 from .common import add, edge
+from .vocatives import detect as detect_vocatives
 from ._ifg_groups import (Clause, NEGATIVE, NOMINAL, SUBJECT, Token, form, key,
                           nominal_groups, phrase_groups, verbal_group)
 
@@ -133,6 +134,10 @@ def _onset(c: Clause, phrases: dict) -> tuple[list[Token], int]:
         w = form(t)
         next_t = c.words[i+1]
         gap = c.source[t["end"]:next_t["start"]]
+        if t["start"] in c.address_starts:
+            prefix.append(t)
+            i += 1
+            continue
         if w in _WH and c.unit.get("relation_hint") in {"root","conj","parataxis"}:
             # English pipelines can classify interrogative why/when as SCONJ.
             # A matrix WH group contributes experiential and interrogative meaning.
@@ -144,23 +149,6 @@ def _onset(c: Clause, phrases: dict) -> tuple[list[Token], int]:
             c.note("D-020", chunk, "Initial message connective", "candidate")
         elif w in _CONT and ("," in gap or t["pos"] == "INTJ"):
             code, chunk = 6, [t]
-        elif (t is c.subject and t["pos"] == "PROPN" and c.event is next_t and
-              c.event["tag"] in {"VB","VBP"} and t["tag"] == "NNP" and
-              ("," in gap or prefix and form(prefix[0]) in _CONT) and
-              not any(ch["dep"] == "conj" for ch in c.children[t["start"]])):
-            # A singular name cannot normally control a positive present bare
-            # form. After a continuative or pause it can instead be a vocative.
-            code, chunk = 10, [t]
-            c.note("D-021",chunk,"Singular addressee plus base-form directive after a continuative or pause","candidate")
-            for a in c.unit["annotations"]:
-                if a["code"].startswith("G-") and a["start"] <= t["start"] < a["end"]:
-                    a.update(status="candidate",evidence=a["evidence"]+
-                             "; possible addressed participant inferred from a vocative, rather than an overt syntactic Subject")
-            c.subject = None
-            c.finite = None
-        elif t["dep"] == "vocative" or t["pos"] == "PROPN" and "," in gap and c.subject is not t:
-            code, chunk = 10, [t]
-            c.note("D-021", chunk, "Address form outside Subject", "candidate")
         elif i in phrases and phrases[i][0] not in {3,4,10}:
             code, chunk = 9, phrases[i][1]
         elif w == "please" and c.subject is None:
@@ -234,7 +222,8 @@ def _mood(c: Clause, i: int, previous: dict | None) -> str | None:
     return code
 
 
-def _theme(c: Clause, prefix: list[Token], i: int, mood: str | None) -> None:
+def _theme(c: Clause, prefix: list[Token], i: int, mood: str | None,
+           addresses: list[list[Token]]) -> None:
     """Implement the §3.2/3.4 boundary through the first experiential element."""
     t = c.words[i]
     if mood == "D-023" and c.subject and t is c.finite:
@@ -274,6 +263,12 @@ def _theme(c: Clause, prefix: list[Token], i: int, mood: str | None) -> None:
         topic = _fronted(c,t)
     if not topic:
         return
+    topical_start = min(t["start"] for t in topic)
+    for group in addresses:
+        if group[-1]["end"] <= topical_start:
+            c.note("C-010",group,"Vocative before first experiential Theme","candidate")
+            if group[0] not in prefix:
+                prefix = [*prefix, *group]
     first, last = min(x["start"] for x in prefix+topic), max(x["end"] for x in topic)
     full = [x for x in c.tokens if first <= x["start"] < last]
     c.note("C-003", topic, "First experiential element of this clause", "candidate")
@@ -345,7 +340,7 @@ def _structure(c: Clause, mood: str | None) -> None:
         rest = [t for t in rest if t["start"] not in excluded]
         c.note("D-014", rest, "Predicator, complements and circumstantial residue", "candidate")
         for t in c.words:
-            if t["dep"] in {"dobj","obj","iobj","dative","attr","oprd","acomp"}:
+            if t["start"] not in c.address_starts and t["dep"] in {"dobj","obj","iobj","dative","attr","oprd","acomp"}:
                 c.note("D-016", c.subtree(t),"Complement identified by object/attribute dependency","candidate")
         neg = [t for t in c.words if t["dep"] == "neg" or form(t) in NEGATIVE]
         c.note("D-029", neg or ([f] if f else [c.event]), "Overt negative evidence" if neg else "No local negative operator found",
@@ -604,6 +599,7 @@ def analyze(doc: dict, config: dict) -> None:
     """
     clauses, previous_by_sentence = {}, {}
     previous = None
+    speakers = {p["speaker"].casefold() for p in doc["passages"] if p.get("speaker")}
     for unit in doc["units"]:
         if unit.get("kind") != "clause":
             continue
@@ -613,14 +609,22 @@ def analyze(doc: dict, config: dict) -> None:
             continue
         previous_by_sentence.setdefault(unit["sentence_id"],previous)
         prior = previous_by_sentence[unit["sentence_id"]]
+        addresses = detect_vocatives(c,speakers,prior)
+        remaining = " ".join(form(t) for t in c.words if t["start"] not in c.address_starts)
+        if addresses and not remaining:
+            c.note("C-030",c.tokens,"Independent call: minor speech function (§4.6)","candidate")
+            if not unit.get("parent_clause_id"):
+                previous = unit
+            nominal_groups(c,config.get("appraisal_lexicon"))
+            continue
         phrases = _lexical_items(c)
         prefix,i = _onset(c,phrases)
         mood = _mood(c,i,prior)
         words = " ".join(form(t) for t in c.words)
-        if words in _MINOR and not c.finite:
+        if (words in _MINOR or addresses and remaining in _MINOR | _CONT) and not c.finite:
             c.note("C-030",c.tokens,"Conventional greeting, call or brief response","candidate")
         else:
-            _theme(c,prefix,i,mood)
+            _theme(c,prefix,i,mood,addresses)
         _modality(c,phrases,mood)
         _structure(c,mood)
         _functions(c,mood,prior)
