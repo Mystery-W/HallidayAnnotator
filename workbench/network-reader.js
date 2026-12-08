@@ -11,7 +11,7 @@ function related(id){return Object.entries(D.maps).filter(([,v])=>v.refs.include
 function strip(s){return s.toLowerCase().replace(/[\s．.·]/g,"").replace(/[－—–]/g,"-");}
 function familyTree(fam){
   if(state.trees[fam])return state.trees[fam];
-  function make(label){return {label,kind:"查阅",children:[],codes:[],note:"",go:""};}
+  function make(label){return {label,kind:"查阅",children:[],codes:[],note:"",go:"",gloss:D.branches[fam][label]};}
   const root=make(D.families[fam]);
   for(const [code,entry] of Object.entries(D.codes)){
     if(code.split("-")[0]!==fam)continue;
@@ -99,9 +99,19 @@ function codeNotes(id){
 }
 function nodeNotes(node,path){
   if(node.code){codeNotes(node.code);return;}
-  const map=D.maps[state.mapKey],p=readStart(node.kind==="概念"?"网络节点":node.kind,node.label);
+  const map=D.maps[state.mapKey],gloss=node.gloss;
+  const entry=node.codes.length===1?D.codes[node.codes[0]]:null;
+  const kind=gloss?.editorial?"项目导读分组":node.kind==="概念"?"网络节点":node.kind;
+  const p=readStart(kind,node.label,gloss?.en||entry?.en);
+  field(p,"定义",gloss?.definition||entry?.definition);
   if(node.note)field(p,"读法",node.note);
-  if(node.codes.length===1){const entry=D.codes[node.codes[0]];field(p,"定义",entry.definition);field(p,"判定条件",entry.test);}
+  if(entry)field(p,"判定条件",entry.test);
+  if(gloss?.example){
+    const quote=text("blockquote");
+    gloss.example.split("**").forEach((part,i)=>quote.append(i%2?text("strong",part):part));
+    p.append(text("h3","自拟例句"),quote);
+  }
+  if(gloss?.refs)links(p,"原书定位",srcPairs(gloss.refs));
   if(node.children.length){const set=text("div","","pills");p.append(set);
     node.children.forEach((c,i)=>set.append(btn(c.label,()=>selectNode(c,path+"."+i,true))));}
   if(node.go)links(p,"继续展开",[["fig-"+node.go,D.maps[node.go].name]]);
@@ -124,7 +134,12 @@ function draw(){
         go(n.code+(i>=0?"?entry="+(i+1):""));
       }
       else selectNode(n,path,true);
-    },"node");b.append(text("span",n.code||(n.children.length?n.kind:(n.go?"关联网络":"选择项")),"rel"),text("strong",n.label));head.append(b);
+    },"node");b.append(text("span",n.code||(n.children.length?n.kind:(n.go?"关联网络":"选择项")),"rel"),text("strong",n.label));
+    const english=n.code?D.codes[n.code].en:n.gloss?.en;
+    if(n.children.length&&english&&!n.label.toLowerCase().includes(english.toLowerCase())){
+      const term=text("small",english,"node-en");term.lang="en";b.append(term);
+    }
+    head.append(b);
     if(path===state.selected){b.classList.add("selected");b.setAttribute("aria-current","true");}
     if(n.children.length){
       const open=state.expanded.has(path);const f=btn(open?"−":"+",()=>{if(open)state.expanded.delete(path);else state.expanded.add(path);draw();$("#graph [data-fold='"+path+"']").focus({preventScroll:true});},"fold");f.dataset.fold=path;f.setAttribute("aria-label",(open?"收起":"展开")+n.label);f.setAttribute("aria-expanded",String(open));head.append(f);

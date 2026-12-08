@@ -1,0 +1,424 @@
+[H]
+环境成分|Circumstantial elements|环境成分为小句的过程及其参与者补充发生条件、伴随关系、角色、话题或观察角度。|The team worked **at night**. 时间定位由 at night 承担。|t5-28
+增强|Enhancing|给过程及其参与者补充时空范围、位置、方式、原因或偶因，使读者能确定事件在什么情形下展开。|The team worked **at night**. 问 When? 得到时间位置，属于增强。|t5-28
+范围|Extent|计量过程跨越的空间距离、持续的时间或发生的次数。可分别用 how far、how long、how many times 提问。|They walked **three miles**. ／ They worked **for two hours**. ／ They knocked **three times**.|t5-28 t5-29
+位置|Location|把过程定位到空间中的某处或时间中的某时。|They met **at the station**. 问 Where?；They met **at noon**. 问 When?。|t5-28 t5-29
+方式|Manner|说明过程借助什么手段、以何种样态、按什么比较标准或在什么程度上展开。|She opened the box **with a key**. 钥匙说明打开盒子的手段。|t5-28 t5-33
+原因|Cause|给出促成过程的缘由、行动所追求的目的或行动所代表的人及其利益。|They left **because of the smoke**. 烟是离开的缘由。|t5-28 t5-34
+偶因|Contingency|把过程置于某种条件下，包括具备某条件、缺少某事物时会怎样，以及遇到阻力仍然发生的情形。|**Despite the rain**, they played. 雨构成预期的阻力，比赛仍然进行。|t5-28
+延伸|Extending|通过伴随或追加关系，将其他人物、事物引入过程所涉及的范围。|Mia travelled **with her sister**. 同行者借环境成分进入小句。|t5-28 t5-35
+伴随|Accompaniment|说明谁或什么与主要参与者一起出现、一道行动，或另外加入、替代其中一项。|She came **with her son**. 可问 Who with?。|t5-28 t5-35
+详述|Elaborating|通过角色环境成分进一步刻画参与者的身份、资格或变化的结果。|Mia spoke **as chair**. 这个短语说明她发言时的身份。|t5-28
+角色|Role|说明参与者在过程中以何种身份出现，或经过程变成什么。|She served **as treasurer**. ／ The water froze **into ice**.|t5-28
+投射|Projection|从言说或思考的角度限定小句，交代所涉及的事项、信息的来源或判断所依据的观点。|**According to Mira**, the bridge is safe. 这里的来源由小句内部的环境成分实现。|t5-28
+话题|Matter|标明言说、叙述或思考所涉及的事项；典型的提问是 what about?。|They argued **about the route**. 所争论的事项是路线。|t5-28
+角度|Angle|指定信息来自谁或什么来源，或从谁的观点看待当前命题。|**According to the report**, the bridge is safe. 表来源；**in Mira’s view** 表观点。|t5-28
+位置细化|@Further distinctions in location|在已定位的时间或地点内，进一步描述其参照点以及定位是否涉及方向或运动。|from the station 给出运动的起点；at the station 给出静止位置。|t5-29
+[*]
+理论维度与级阶|@Dimensions of language and rank|从层次、级阶、轴向、精密度和实例化等维度确定一个分析对象在语言系统中的位置。
+全局维度|@Global dimensions|从语言系统整体考察意义如何分层、分化为元功能，并在具体语篇中实现。
+层次|Stratification|语境、语义、词汇语法和表达之间按实现关系组织。
+实例化|Instantiation|系统所提供的意义潜势在具体的语域和语篇中取得实例。
+元功能|Metafunction|语言同时建构经验与逻辑关系、协商人际关系，并将意义组织为消息。
+局部维度|@Dimensions within a stratum|在选定层次内考察功能选择、结构排列、单位大小和意义细分。
+轴向|Axis|聚合轴组织可选项，组合轴组织所选意义获得的结构配置。
+精密度|Delicacy|在已选类别内继续分化，使选择由一般走向具体。
+级阶|Rank|语法单位按组成关系排列为小句、词组或短语、词和语素。
+词汇语法级阶|Lexicogrammatical rank scale|沿整体与成分的关系观察措辞的单位，例如小句由词组和短语组成。
+结构关系|Structural relations|说明各个成分如何组合、相互依赖或嵌入，形成较大的语法配置。
+分析原则|@Principles of analysis|说明在选定分析对象后，应从哪些层次和观察视角核对一种解释。
+意义关系|Semantic relations|描述一个意义单位如何展开另一个单位，或将措辞与思想作为内容投射出来。
+表达层|Expression plane|意义和措辞经由声音或书写取得可感知的形式。
+音系系统|Phonological systems|在有声话语中组织调群边界、调核位置和音高轮廓的资源。
+时间维度|@Timescales|从语篇展开、个体发展和历史演变等不同时间尺度观察语言变化。
+符号约定|@Notational conventions|解释语法分析中用来记录组成、次序、依存或逻辑语义关系的记号。
+理论与描述|@Theory and description|区分用以解释语言的一般范畴与对英语具体系统及其实现的描述。
+情境与语域|Context and register|语域是与一类情境相联系的意义选择倾向，可从语场、语旨和语式考察。
+语域变量|Register variables|语场、语旨和语式分别刻画所做的活动、参与关系及语言在其中的作用。
+媒介与轮次|@Medium and turn-taking|考察口语或书面媒介，以及交流由谁发言、怎样交替或持续展开。
+主位与信息|@Theme and information|并列考察小句的消息起点与信息单位中已知、新信息的组织。
+主位结构|Thematic structure|以主位为消息出发点，以述位展开对这一出发点的陈述。
+经验主位|Topical Theme|主位中第一个承担参与者、环境或过程功能的经验成分。
+主位构成|@Composition of Theme|说明主位只含经验成分，还是在它之前还有语篇或人际成分。
+语篇主位|Textual Theme|在消息开头提示当前小句与前文、话轮或结构之间的联系。
+人际主位|Interpersonal Theme|在经验主位之前体现态度、称呼、情态或互动角色的成分。
+主位标记性|Thematic markedness|比较主位与该语气类型的典型出发点是否一致。
+陈述式|Declarative|直陈语气中典型地陈述信息的形式，英语通常由主语先于限定成分实现。
+疑问句主位|Theme in interrogative clauses|在疑问构式中，按是非问或特指问确定发问所从出的成分。
+祈使句主位|Theme in imperative clauses|在祈使小句中确定指令的起点，常由述谓动词、显式主语等承担。
+感叹句主位|Theme in exclamative clauses|感叹构式可用含 what 或 how 的起始成分突出被感叹的事物或程度。
+主位突出|@Thematic prominence|借分裂式或主位等同式等构式把所选成分单独呈现为消息起点。
+信息结构|Information structure|在信息单位内分配送受双方可恢复的内容和说话者突显的新信息。
+信息焦点|Information focus|说话者选择作为信息突显中心的部分，在口语中可由调核定位。
+两个维度|@Theme and information focus|考察消息从哪里出发，以及说话者把信息重心放在哪里；两个位置可以交叉。
+特殊小句|@Other clause configurations|考察依赖、非限定、省略或小型小句中主位可如何定位与恢复。
+文本分析|@Theme in discourse|沿多个小句追踪主位的延续与改变，解释消息如何在语篇中推进。
+交换与语气|@Exchange and mood|从交际双方的交换动作出发，考察小句用哪些语气形式和人际结构实现它。
+交换商品~交换内容|Commodity exchanged|交换的内容可以是信息，也可以是物品或服务。
+基本言语功能|Speech function|给予或索取与两类交换内容交叉，形成陈述、提问、提供和命令。
+提供|Offer|说话者向受话者提供物品或服务，并给对方接受或拒绝的机会。
+预期回应|Expected response|前一言语动作赋予受话者的后续角色，例如对问题给出答案。
+命令/要求|Command|说话者要求对方执行某种行动或提供物品与服务。
+陈述|Statement|以给予信息为作用的发起动作，允许对方承认或质疑命题。
+提问|Question|发起索取信息的交换，让受话者补足内容或确认极性。
+Mood结构~语气成分 Mood|Mood element|在典型限定小句中，主语和限定成分共同承载命题可协商的核心。
+Residue结构~剩余成分 Residue|Residue|小句人际结构中由述谓成分、补语和环境附加语等形成的部分。
+附加语|Adjunct|在小句中补充环境、语气评估、评注或连接意义的功能成分。
+附加成分|@Additional interpersonal elements|标出交际中加入的成分，如说话者借呼语直接指向受话者。
+语气类型|Mood type|自由小句在直陈、祈使以及直陈内部的陈述或疑问形式之间的选择。
+语气细类|@More delicate mood distinctions|在基本语气划分上描述更具体的构式，如带特定起首成分的感叹式。
+自由度|Freedom|区别能独立承担交换的小句与依赖其他结构的小句。
+限定性|Finiteness|考察动词组或小句是否带有时态或情态限定，使过程与时间或判断相联系。
+极性|Polarity|把命题或提议呈现为肯定或否定的选择。
+主语人称|Mood person|依交际角色区分主语指向说话者、受话者或交际之外的对象。
+结构缺省|Ellipsis|在语境足以恢复时省去可预期的结构材料。
+特殊Subject|@Special Subject realizations|考察由嵌入小句承担主语、或由先行 it 与后置小句配合等实现方式。
+语调|Intonation|说话者通过调群、调核和调型组织信息并调节人际意义。
+情态与评注|@Modality and comment|考察说话者对可能性、通常性、义务、意愿以及所说内容或言语动作的评估。
+情态类型~类型 MODALITY TYPE|Modality type|区分命题的概率、通常性和提议的义务、意愿。
+情态量值~量值 VALUE|Value of modality|表示同一种情态判断在低、中、高之间的强度。
+情态极性|Modality and polarity|考察否定作用于被评估内容还是情态判断，以及其与量值的关系。
+边界项|@Related modal meanings|收录与情态相邻的潜能等意义，以行动能力的承担者和实现条件判定。
+语气评价~语气评估 MOOD ASSESSMENT|Mood assessment|借语气附加语对过程的时间性、情态或强度作出评估。
+时间性|Temporality|把事件放在相对当下或相对预期的时间关系中，如 already、still。
+强度|Intensity|表示达到某程度，或表示实际范围相对原先预期有所超出或限缩。
+反预期|Counterexpectancy|将事实与预期边界相对照，如用 even 扩大范围或用 only 限缩范围。
+评注附加语~评注 comment · D-019|Comment Adjunct|说话者用附加语评论整个命题、主语所指的行为或当前发言方式。
+命题评注~命题评注 propositional|Propositional comment|以所说事实或其中主体的行为为评注对象。
+命题整体~整项命题|On the proposition as a whole|评注作用于整个判断，例如把事情的发生评价为幸运或意外。
+断言|Asseverative|将一项判断作为当然、显然或确信的事向听者提出。
+预测|Prediction|说明事态的出现如何符合或超出已有预期。
+推定|Presumption|从传闻、论证或推测等角度交代说话者判断的根据。
+可取性|Desirability|根据事件的幸运、可期待或不利程度评价其发生。
+评论|@Reactions to the proposition|归集说话者对整件事的趣味性或重要性所作的评估。
+主体行为~主语所指的行为|On the Subject|评价主语所指的人做出该行为体现的明智、正当或典型程度。
+智慧|Wisdom|将主体采取的行动评价为明智或愚蠢。
+道德|Morality|在恰当、正当等规范尺度上评价主体的行动。
+典型性|Typicality|指明一个行为在多大程度上符合该主体的一贯表现。
+言语功能评注~言语功能评注 speech-functional|Speech-functional comment|就说话者此刻怎样向听者提出这番话作评注。
+无限定|Unqualified|说话者对言语行为作保证、承认或事实性确认。
+有限定|Qualified|为本次发言限定适用范围，或说明说话者个人如何介入这次发言。
+有效范围|Validity|指出一项说法是概括地成立还是限定于某一领域。
+个人介入~个人介入 personal engagement|Personal engagement|说明说话者以何种个人姿态向受话者表述，如坦诚、严格用词或暂定。
+
+[B]
+活动|Socio-semiotic activity|以语场中的社会符号活动为入口，考察参与者正在借语言做什么。
+阐释|Expounding|用语言说明一般知识、现象及其原理。
+报道|Reporting|把具体事件或情况作为可供他人了解的信息呈现。
+再现|Recreating|以叙述或戏剧性的方式重构经验世界，供读者或听者体验。
+分享|Sharing|参与者通过交流个人经验及感受维系关系。
+行动|Doing|语言伴随或协调正在进行的实际行动。
+使能|Enabling|通过指导或规定，使他人能够完成某项活动。
+建议|Recommending|提出应采取或值得采取的行动，影响对方的选择。
+探讨|Exploring|通过评议、论证等方式比较立场，形成对问题的理解。
+[*]
+过程类型~六类过程~过程类型 PROCESS TYPE|Process type|按照小句把经验建构成何种过程，区分物质、心理、关系、行为、言语和存在六类。
+物质过程~物质过程 material~物质 material~物质|Material process|把经验建构为行动或发生，涉及动作者，且可涉及受过程影响的目标。
+心理过程~心理过程 mental~心理 mental~心理|Mental process|由有意识的感知者体验感知、认知、欲求或情感，经验可指向某一现象。
+关系过程~关系过程 relational~关系 relational|Relational process|通过归属或识别，在两个经验项之间建立内涵、时空或领属等关系。
+行为过程~行为 behavioural~行为|Behavioural process|把生理或心理行为作为可观察的活动，如咳嗽、发笑或凝视。
+言语过程~言语 verbal~言语|Verbal process|把意义建构为符号消息的发出、交换或指向，言说者也可以是文本等符号来源。
+存在过程~存在 existential~存在|Existential process|引入一个存在者，把某实体或事件呈现为存在或发生。
+影响范围~影响范围 IMPACT|Impact|物质过程按影响是否延及另一个作为目标的参与者，区分不及物与及物。
+行为类型~行动类型|Type of doing|依据结果是产生实体还是改变已有实体，区分创造型与转化型物质过程。
+转化型~转化型 · 结果类型|Transformative|物质过程对已有实体或情形产生变化；进一步可区分详述、延伸和增强型结果。
+结果类型|Type of outcome|按转化造成什么变化，区分实体性质、关系及运动等不同结果。
+感知类型|Type of sensing|心理过程按感官感知、认知、欲求或情感区分体验的性质。
+低层|Lower sensing|心理过程中的感官感知和情感分支；它与现象性的选择共同限制后续细分。
+高层|Higher sensing|心理过程中的认知和欲求分支，可通向对思想与事实的区分。
+感知方向|Direction of sensing|区分由感知者出发的 like 型与呈现现象对感知者发生作用的 please 型。
+现象显现|Specified phenomenalization|心理过程明确引入所感知、认知、欲求或体验到的内容。
+现象性|Phenomenality|说明心理经验把其内容处理为事物、行动、事实或与思想有关的意义。
+复杂现象 ∧ 低层感知~低层感知 ∧ 复杂现象|@Lower sensing with a hyperphenomenal choice|当低层心理过程引入复杂内容时，进一步区分所体验的行动与事实。
+复杂现象 ∧ 高层感知~高层感知 ∧ 复杂现象|@Higher sensing with a hyperphenomenal choice|当高层心理过程引入复杂内容时，进一步辨认被当作事实的内容与被投射的思想。
+归属型~归属 attributive|Attributive|以载体和属性组织关系，赋予某对象一种类别、性质或其他属性。
+识别型~识别 identifying|Identifying|以一个经验项确定另一个的身份或价值，可同时分析标记与价值、被识别项与识别项。
+类型~关系类型|Type of relation|区分两项经验是通过内涵、环境还是领属关系联系起来。
+模式~关系模式|Mode of relation|区分小句将关系建构为属性归属还是身份识别。
+同时为内涵型~同时为归属型~内涵型 ∧ 归属型|Intensive attribution|给实体赋予内涵性质或类别；在这个共同入口下可选择成员资格、归属阶段和领域。
+成员资格|Membership specification|以内涵归属说明实体属于什么类别，或以何种性质作为归类标准。
+内涵/密集型~内涵 intensive|Intensive relation|以“某物是什么或是怎样的”建立两项之间的关系。
+归属阶段|Phase of attribution|说明属性作为中性状态存在，还是通过变得、保持、显得等有阶段标记的过程呈现。
+识别方向|Direction of identification|根据标记与价值何者是已给的被识别项，区分从标记解码和为价值编码。
+关系赋予|Assignment of relation|说明内涵关系是直接呈现，还是由第三方赋予属性或身份。
+归属角色|@Roles in attribution|以载体表示被归类或描述的对象，以属性表示赋给它的类别或性质。
+标记与价值~符号与意义|Token and Value|在识别关系中，标记是承载或体现意义的一方，价值是由其体现的意义或身份。
+被识别项与识别项~识别任务|Identified and Identifier|在一次识别中区分待确定身份的一方与用来确定它的另一方，需结合上下文判断。
+内涵型 ∧ 有赋予~有外部赋予|Assigned intensive relation|第三方建立内涵属性或身份关系，其角色随归属模式或识别模式而定。
+边缘区|@Behavioural processes at the boundaries|行为过程在经验上可邻近物质、心理或言语过程，需结合行为者及可观察表现判断。
+符号活动|@Symbolic activity in verbal clauses|言语过程将内容组织成引述、陈说或要求等符号行动。
+实现|Realization|在此处考察存在过程如何由 there 构式或其他措辞表现出来。
+详述型结果|Elaborating outcome|转化改变实体本身的一个方面，如形状、表面状态或颜色。
+延伸型结果|Extending outcome|转化表现为实体之间的增减、结合分离或占有关系改变。
+增强型结果|Enhancing outcome|转化表现为实体在运动方式、方向或位置等环境维度上的改变。
+词汇语义例示~词汇语义例示 · 表5-5|@Lexical illustrations of outcomes|用不同词汇所描写的变化说明一种结果类型的语义范围。
+关系类型 × 关系模式|@Type of relation by mode of relation|三种关系类型分别与归属、识别两种模式交叉，得到六种基本组合。
+参与者角色|Participant roles|参与者在特定过程构型中承担的经验功能，如物质过程的动作者或心理过程的感知者。
+作格与语态|@Ergativity and voice|从过程赖以实现的中介及可能的外部施事出发，观察这些角色怎样映射到主语等语法功能。
+作格角色|Ergative roles|用中介、施事、范围、受益者等跨过程类型的功能描述经验构型。
+施事性~施事性 AGENCY|Agency|将过程呈现为由中介自身实现，或由外部施事使其发生。
+语态~动词组语态|Voice|描述过程在主动或被动动词组中的实现，并可考察经验角色与主语的对应。
+受动施事显现|Agentivity in receptive clauses|在受动小句中区分施事通过短语显现与施事隐含两种情况。
+特殊受动|@Other receptive configurations|整理地点等间接参与项获得主语功能的受动构式。
+使动层次|@Orders of agency|区分直接引发过程的施事与进一步促成该使动事件的外层施事。
+词组与短语|Groups and phrases|位于词与小句之间的语法单位；词组围绕核心扩展，短语可表现为缩约的过程配置。
+词组类型|Group class|根据词组的中心及其功能潜势区分名词组、动词组等。
+名词组|Nominal group|通常围绕事物核心组织指示、数量、修饰、分类和限定，在小句中可实现参与者。
+指示~名词组指示 DEIXIS|Deixis|在名词组中提供辨认所指成员或范围的依据。
+特指指示成分~特指 specific|Specific deixis|通过指示、领属等手段，让听者能够定位所指的特定对象。
+指示类型|Type of deixis|在特指系统中，通过人称领属或接近性确定对象。
+非特指指示成分~非特指 non-specific|Non-specific deixis|以全体、部分或不限范围等方式引入成员，而由语境决定具体所指。
+指示性 ∧ 陈示式|@Demonstrative and determinative deixis|说话者通过指示陈示所指，可进一步区分 the 与 this、those 等选择性形式。
+经验结构|Experiential structure|考察组内各成分对事物、数量、性质、类别和限定等经验意义的贡献。
+逻辑结构|Logical structure|从核心与修饰之间的依存关系分析词组，并允许修饰关系递归展开。
+特殊结构|@Measure and facet expressions|分析名词组中量度单位与被计量实体、整体与其局部方面之间的组织。
+人称与数|Person and number|区分交际参与角色以及单数、复数等数量特征，关系到指称和一致形式。
+指称范围|@Scope of reference|考察名词表达指向特定成员还是整个类别，或在相应语篇中覆盖多大范围。
+动词组结构~动词组|Verbal group|组织过程的词汇事件以及时态、情态、体和语态等语法选择的单位。
+非限定|Non-finite|用未独立限定时态或情态的动词形式体现过程，例如 to leave 或 leaving。
+体|Aspect|在非限定动词组中，区别把事件作为整体呈现或从进行中的内部视角呈现。
+不定式|Infinitive|用动词基本形式构造非限定表达，可按环境区分带 to 与零形式。
+时态指示|Temporal deixis|通过时态把过程相对说话时点或已建立的参照时点定位。
+次级时态|Secondary tense|在已有参照时间内进一步选择现在、过去或将来关系。
+时态系统|Tense system|通过基本和次级时间关系的选择组织动词组的时间意义。
+被动|Passive|以被动动词组实现过程，典型形式借 be 或 get 等辅助成分与过去分词构成。
+对比|Contrastiveness|在动词组中突出时间指示或极性等成分，以便与语境中的另一种选择形成对照。
+省略|Ellipsis|在可从前文或情境恢复时，将本可实现的结构成分留空。
+词汇结构|@Lexical organization of the process|观察过程意义怎样由动词、粒子或轻动词与名词的组合来承担。
+其他词组~其他组和短语|@Other groups and phrases|收录以副词、连词或介词为中心的组及相关短语结构。
+短语|Phrase|在本组目录中指介词短语，如 in the room 整体可充当地点环境。
+短语结构|Structure of the prepositional phrase|区分介词及其补足成分，并考察两者如何构成一个较小的经验配置。
+词类与功能|@Word class and function|分别辨认一个词的形式类别和它在特定结构中承担的功能。
+时态组合|@Tense combinations|按动词组的外层时间定位及其内层相对时间关系整理具体时态组合。
+System I|Tense system I|按第四版表6-15整理的英语限定动词组时态系统，连续选择可层层引入参照时间。
+将来|Future|把过程定位在相应参照点之后。
+现在|Present|把过程定位为与相应参照点同时或相联系。
+过去|Past|把过程定位在相应参照点之前。
+[F]
+活动|Verbal activity|言语过程将事件构建为交谈等活动，或以言语行动针对特定对象。
+
+[*]
+小句复合与扩展|@Clause complexing and expansion|考察同阶小句如何联结，以及一个小句怎样详述、延伸或增强另一个小句的意义。
+分析单位|@Units of analysis|确定被考察的是整个小句复合体还是其中的一对联结项。
+相互依赖~相互依存 TAXIS~依存地位|Taxis|区分地位相当的并列项和地位不对称的支配项与依赖项。
+联结结构|@Structure of the nexus|考察被联结单位的地位、出现次序以及同其他单位的组合方式。
+逻辑语义~逻辑语义类型|Logico-semantic type|说明两个单位在意义上如何相联，基本选择为扩展与投射。
+扩展基本类型~扩展~扩展 expansion|Expansion|一个单位通过重述、追加或给出环境限定来发展另一个单位的意义。
+结构递归~递归~递归 RECURSION|Recursion|已形成的联结可继续纳入新的联结，由此形成多层次的结构。
+详述|Elaboration|用重述、具体例示、澄清或补充刻画来展开已有内容。
+并列|Parataxis|联结单位具有相当的结构地位，按相互联结的先后组织。
+主从|Hypotaxis|联结中有支配单位和依赖单位，依赖项可以先出现或后出现。
+延伸|Extension|为已有意义追加、替代或排除另一项，也可提出备选。
+增加|Addition|向前一内容添加另一项，可用正向或负向形式追加。
+变更|Variation|相对于原有范围引入替代项，或将其中一项排除。
+选择|Alternation|把后项呈现为供选择的另一种可能。
+增强|Enhancement|以时间、空间、方式、原因或条件等关系限定另一个事件或消息。
+时间|Temporal enhancement|通过同时、先后或其他时间次序联系两个事件。
+空间|Spatial enhancement|通过共同地点或其他空间关系限定另一事件。
+方式|Manner|考察两个事件或消息之间的手段、相似或差异等关系。
+因果|Cause|将两项关联为理由、目的或结果，需辨认关系所指的方向。
+条件|Condition|说明后项在什么假设、排除情况或让步条件下成立。
+降阶／嵌入|Rankshift or embedding|一个单位降阶，作为成分在另一个单位内部发挥功能，例如关系小句限定名词。
+核心|Head|在嵌入分析中，由降阶单位充当名词组的核心位置。
+扩展名词|@Nouns of expansion|用具有扩展意义的名词连同限定它的内容，将事件关系组织在名词组内。
+行动|Act|呈现整个行动的嵌入小句可作为上层结构的成分。
+投射|Projection|将内容呈现为某人所说的措辞或所想的意义；小句联结中可分别确定投射项与被投射项。
+投射层次|Level of projection|区分被投射的是言辞层面的措辞还是思想层面的意义。
+投射方式|Mode of projection|区分直接引述和由投射者视点组织的转述。
+言辞投射~言辞 locution|Locution|通过言语过程引入作为话语呈现的措辞。
+引述|Quoting|直接呈现被投射的措辞或思想，保留其自身的表达视点。
+转述|Reporting|从报告者的表达视点间接呈现言辞或思想。
+思想投射~思想 idea|Idea|将被投射的内容呈现为感知者思考、相信或希望的意义。
+投射言语功能~被投射的言语功能|Projected speech function|区分被投射内容所承担的交换功能，如提供信息或要求行动。
+主要小句~主要小句 major clause|Major clause|具有主要小句语法潜势的单位，可进一步考察语气等选择；在投射中可承载命题或提议。
+小型话语~被引小型话语|Minor clause|以问候、惊叹或呼叫等形式完成互动动作，如 Oh!；在投射中可作为直接引语。
+混合方式|@Mixed modes of projection|考察叙述者与人物视点交叠的引语形式，如自由间接引语。
+名词组投射|Projection in the nominal group|用言辞或思想名词作核心，将投射内容组织为名词组中的限定成分。
+事实|Fact|将一项内容作为已有事实呈现，可用嵌入小句实现。
+事实环境|@Environments of fact clauses|考察事实性小句在外层结构中承担什么功能，如现象或主语。
+投射与情态|@Projection and modality|比较思想报告与通过投射形式显式表达说话者立场的用法。
+投射语境|@Context of projection|追踪引述与转述中说话者、时间及地点等参照中心的变化。
+词组复合|Group complex|同一级阶的组联结成更大的配置，可共同承担一个小句功能。
+副词组/短语|@Adverbial groups and prepositional phrases|考察副词组或介词短语怎样以并列方式共同承担环境等功能。
+空间时间|@Spatial and temporal specification|以依赖的组或短语进一步缩小前项的时空定位。
+时间相位|Time-phase|用先行动词组说明后续过程开始、持续、停止等展开阶段。
+现实相位|Reality-phase|把后续过程呈现为表面上的状况或实际证实的状况。
+尝试|Conation|先行动词组将后续行动呈现为尝试或努力达成的目标。
+潜能|Potentiality|先行动词组说明完成后续行动所具备或获得的能力。
+调节|Modulation in group complexing|在组级增强关系中，先行过程以时间、方式、原因或伴随等意义限定后续过程。
+使动|Causation|增加使另一参与者行动或使一项过程发生的促成关系。
+思想提议|Projected proposal as idea|经心理过程呈现所希望、计划或要求实现的行动。
+言辞提议|Projected proposal as locution|经言说行为提出请求、同意、承诺等指向行动的内容。
+思想命题|Projected proposition as idea|把一项可判断其真假的内容呈现为思想或拟想内容。
+言辞命题|Projected proposition as locution|把一项可判断其真假的内容呈现为声称、传述等言辞。
+语篇连接|Conjunction|通过可解释的逻辑语义关系把一个消息与语篇中另一个消息联系起来。
+衔接概念|@Conjunctive relations in text|辨认语篇中的连接线索，以及该线索将哪两段意义联系起来。
+连接取向|Orientation of conjunction|区别所连接的是经验世界里的事件，还是说话者的论证和话语步骤。
+同位|Apposition|后文再表述前文的内容，或提供一个具体实例。
+澄清|Clarification|后文通过修正、收束、回顾等方式使原有消息的意义更明确。
+对立|Adversative relation|后一消息引入与前项形成对立或转折的内容。
+时间简单|Simple temporal conjunction|用先后、同时等基本关系把相继出现的消息定位于时间中。
+时间复杂|Complex temporal conjunction|在基本时序上再区分间隔、重复、终点或特定时机等意义。
+事项|Matter|连接语指定当前讨论的方面，或标出转向另一个方面。
+照应、省略与替代|@Reference, ellipsis and substitution|通过语境恢复所指，或通过前文恢复省略、替代的措辞，构成跨片段的联系。
+指向位置|@Direction and source of reference|考察恢复所指须向前文、后文、现场还是共享情境寻找依据。
+指称形式|@Forms of reference|按参与角色、指示定位或比较关系区分所指的恢复方式。
+比较照应|Comparative reference|借与参照项相同、相似、不同或在量与质上可比来定位当前表达。
+一般|General comparison|对两个对象作同一、相似或差异的整体比较。
+特殊|Particular comparison|按数量或性质等特定维度比较两个对象。
+极性回应|@Responses to polar questions|以肯定或否定承接是非问，完整命题可由问句恢复。
+特指回应|@Responses to WH-questions|以片段或省略结构给出特指问所要求的成分。
+替代|Substitution|用替代形式占据语法位置，并借前文恢复其词汇或小句内容。
+小句|Clausal substitution|用 so、not 等形式替代可由语境恢复的小句内容。
+动词|Verbal substitution|以动词性替代形式承接前文的过程。
+名词|Nominal substitution|以 one、ones 等形式代替前文可恢复的名词核心。
+恢复原则|Recoverability|利用上下文确定省略或替代的内容，并能指出其恢复来源。
+词汇衔接|Lexical cohesion|语篇中的词项通过重复、意义关系或习惯性共现形成跨片段的联系。
+聚合|Paradigmatic relations|词项基于可比较、可替换或共享的语义特征建立联系。
+同一|@Identity and similarity of lexical items|考察同一词项再次出现或具有相近、相反意义的词项如何在文本中呼应。
+归属|Hyponymy|用上下位或共同上位类别联系词项，如 bird 与 sparrow。
+部分|Meronymy|用整体与部分、或同一整体内的不同部分联系词项。
+组合|Syntagmatic relations|词项因在一种活动或语域中经常共同出现而发生联系。
+文本模式|@Lexical patterns in text|沿文本跟踪词汇联系如何累积成链，以及多条链如何交织。
+文本纹理|Texture|多种衔接关系共同形成语篇内部可感知的连续性。
+边界比较|@Cohesion and discourse relations|比较可以定位的衔接线索与需结合语境解释的较大语篇关系。
+语法隐喻与实现|@Grammatical metaphor and realization|考察相近的经验或人际意义怎样通过不同层次、级阶和语法类别实现。
+实现关系|Realization|在语义和语法表达之间建立对应，以比较一致式与隐喻式措辞。
+语义级阶|Semantic rank scale|以序列、图式和元素等层次组织经验意义。
+跨层语义|@Semantic relations across strata|比较扩展、投射等语义关系在不同语法级阶上的实现。
+情态取向~取向 ORIENTATION|Orientation of modality|在情态系统内区分主观或客观的责任定位，以及显式或隐式的表达方式。
+情态组合约束|@Constraints on modality combinations|说明情态类型与取向等特征在英语中的组合分布。
+人际隐喻|Interpersonal grammatical metaphor|言语功能或情态借另一种语气或更独立的语法结构实现，如用疑问式请求行动。
+概念隐喻|Ideational grammatical metaphor|通过语法类别或级阶的重新配置来表达经验，如将过程名词化。
+序列|Sequence|由彼此相联的多个经验图式构成的语义单位。
+单边降阶|@Rank shift of one side of a relation|关系一侧的经验内容压缩到较低级阶，另一侧保留较展开的实现。
+双边降阶|@Rank shift of both sides of a relation|相联的两侧经验均压缩到较低级阶，由新的语法配置体现原有关系。
+名词组内|@Metaphor within the nominal group|观察名词组怎样集中表达原可由一个或多个小句展开的经验。
+图式|Figure|由过程、参与者及相关环境组成的经验意义配置。
+过程替换|@Reconstruing a figure|考察重写中过程配置怎样改变，包括原有意义在新结构中的位置。
+元素|Element|语义图式内部的组成单位，如一个过程、参与者或环境。
+过程|Process|经验图式中建构做、感、是等活动或状态的成分，可重构为名词性成分。
+性质|Quality|对事物的属性刻画，可在隐喻实现中被重新表述为事物。
+参与者|Participant|在经验构型中参与过程的实体，可在重构中获得新的语法位置。
+环境|Circumstance|给过程补充时空、方式等背景或限定的经验元素。
+语篇后果|@Textual consequences of grammatical metaphor|考察语法重构对词汇密度、专业术语和信息展开方式的影响。
+语调与人际意义|@Intonation and interpersonal meaning|结合调型、语气和交换环境解释口语所体现的态度与互动作用。
+简单调|Simple tone|一个调群由单一核部调型组织其主要音高运动。
+复合调|Compound tone|一个调群内的两个突显部分形成组合调型，如调13、调53。
+特指疑问|WH-interrogative|通过特指成分索取待补信息，结合具体调型可形成不同的询问态度。
+是非疑问|Polar interrogative|向听者索取对命题极性的判断，其语调用来调节请求确认的方式。
+祈使|Imperative|以行动为导向的语气形式；结合调型可体现命令、邀请或恳求。
+[M]
+详述|Elaboration at group rank|后一过程由前一动词组赋予时间相位或现实相位；名词组等也可用同位结构作进一步说明。
+延伸|Extension at group rank|在组级联结中引入追加、替代等意义；动词组的主从延伸还能表尝试与能力。
+增强|Enhancement at group rank|在组或短语级，通过时间、方式、原因等意义进一步限定另一项。
+[O]
+指称范围|Scope of reference|区分所指为一个参与者还是一整件事、一个命题乃至更长语段。
+[R]
+陈述|Statements and tone|考察同一陈述语气在不同核部调型下怎样体现保留、坚持或试探。
+[I]
+解释原则|@Interpreting agency|从中介、施事与过程之间的关系说明同一事件如何表述为自行展开或由外力引发。
+[*]
+中动 middle|Middle|过程被构建为通过中介自身展开，如 The glass broke。
+受动 receptive~受动|Receptive|在有效小句中，中介充当主语，施事可以通过 by 短语引出，如 The glass was broken by Lee。
+有效 effective|Effective|过程被构建为由外在施事促成，并通过中介实现，如 Lee broke the glass。
+态度表达|@Expressions of attitude|考察哪些措辞体现情感、对人的行为的判断或对事物的鉴赏。
+语境证据|@Contextual evidence for appraisal|定位谁在评价、评价指向谁或什么，再检查否定等成分如何影响评价方向。
+语篇态度候选|@Candidate expressions of attitude in discourse|汇集文本中可能体现态度的表达，并结合其语境判断评价者、对象和方向。
+跨句关系|@Relations between appraisals across clauses|沿同一评价者与评价对象追踪多个判断，辨认态度的延续、修正或转变。
+形成语篇纹理|Texture|语篇各部分借助照应、连接、词汇联系等资源相互关联，形成可连续解读的整体。
+照应 reference|Reference|用人称、指示或比较形式引导听读者取得解释所需的指称信息。
+省略与替代|Ellipsis and substitution|省略借上下文补足可恢复的结构，替代用 one、do、so 等形式占据相应位置。
+连接 conjunction|Conjunction|以连接资源指明当前语段和其他语段之间的逻辑语义联系。
+判断与反应|@Judgements and reactions to a proposition|评注可表达某事多么出乎预期、有何判断依据、是否可取或是否值得关注。
+同阶小句联结 clause nexus|Clause nexus|两个小句通过并列或主从关系联结，并在意义上形成扩展或投射。
+小句的联结与降阶|@Clause nexus and embedding|考察小句如何在复合体中同阶联结，以及小句如何嵌入另一单位并在其中承担成分功能。
+投射 projection|Projection|一个言语或心理小句把另一小句呈现为说出的话或想到的内容。
+指示语气|Deictic mood|在名词组的特指系统中，区分说话者给出指认线索和向听者索取这条线索。
+指示／接近性|Demonstrative deixis|借助与言语情境或语境的关系确定所指，如 this book 以近指定位对象。
+部分 partial|Partial|在非特指系统中选取某一集合或物质的一部分，如 some students。
+陈示 · my / this|Declarative deixis|说话者凭所有者或指示关系给出识别对象的线索，如 my bag、this bag。
+功能位置|@Functional elements of the verbal group|考察限定成分、助动成分与事件怎样共同实现动词组，以及哪些功能融合在同一个词中。
+同阶复合|Group or phrase complex|两个或更多同级的组或短语相联，整体承担一个较高层级的功能。
+小句以下|Below the clause|从小句成分向下考察实现它们的组或短语，以及这些单位自身的功能结构。
+时态的递归|Tense recursion|后续时态以先前建立的时间点为参照，逐层定位事件，如 will have left 从将来的参照点回看离开的事件。
+经验功能序列|Experiential structure of the nominal group|名词组通过指示、数量、属性、分类、事物与限定等位置组织对事物的描述。
+及物|Transitive|物质过程把动作的影响从动作者延伸到目标，如 Lee opened the gate 中的 the gate。
+复杂现象 · 依感知类型进入|Macrophenomenon and metaphenomenon|心理过程可以把一个行动或一项事实作为感知对象，具体实现与心理过程的类别相关。
+现象的明确程度|@Specification of the Phenomenon|考察心理过程中是否明确表达被感知的现象，以及该现象呈现为事物、行动还是事实。
+实现方式|@Modes of realization|比较同一类意义的常规语法实现和隐喻性实现，如把发生的过程表达为一个事物。
+意义及其实现|Meaning and realization|由语义选择追踪到词汇语法及表达层，考察同一经验或人际意义可以怎样获得不同形式。
+隐喻的实现域|@Domains of grammatical metaphor|分别考察经验意义如何重新配置，以及情态或言语功能如何借另一种语法形式表达。
+否定 negative|Negative|考察否定作用于被评估的内容还是情态判断本身，如 likely not to 与 not likely to。
+外侧值 outer|Outer value|在情态量值中将高值与低值归为一支，两者各位于中值的一侧。
+情态 modality~情态|Modality|说话者对命题的概率或通常性、对提议的义务或意愿作出有程度差别的判断。
+情态化 modalization~情态化|Modalization|对命题所表达的信息作概率或通常性判断，如 probably 或 usually。
+意态调节 modulation~意态调节|Modulation|对行动提议赋予义务或意愿的程度，如 be required to 或 be willing to。
+表达的显隐|Explicitness of orientation|显式取向把情态判断单独表述出来，如 I think …；隐式取向把判断融入同一小句，如 perhaps。
+责任定位|Subjectivity and objectivity in modality|区分说话者以自身立场承担判断，或将判断呈现为事态本身所具有的可能性、必要性等。
+极性 POLARITY|Polarity|表示肯定或否定的选择，实际分析同时定位其作用的内容。
+依赖小句 bound|Bound clause|在语气自由度系统中依赖另一结构的小句，可进一步区分限定与非限定。
+呼语 VOCATIVE|Vocative|通过人名、称谓等直接称呼受话者，如 Sam, could you help? 中的 Sam。
+命题评估|Propositional assessment|说话者通过评注对整项命题或主语所指者的行为表明态度。
+情态 modal|Modal deixis|限定操作词以情态判断把命题或提议定位于当前交换中，如 must、may。
+有评估 assessed|Assessed|在所选评估维度上，小句用相应资源明确体现说话者的判断，如用 fortunately 评注命题。
+直陈 indicative|Indicative|以陈述式或疑问式组织交换的小句语气，典型地用于给予或索取信息。
+直陈子类|Declarative and interrogative|在直陈语气内部，依主语、限定成分和疑问成分的配置区分陈述式与疑问式。
+祈使 imperative|Imperative|典型地用于要求对方实施行动的语气，如 Close the door。
+自由小句 free|Free clause|具有独立言语功能潜势的小句，在语气类型上可选择直陈或祈使。
+自由度 FREEDOM|Freedom|从小句参与交换的独立性出发，区分自由小句与依赖小句。
+言语功能评估|Speech-functional assessment|说话者评注当前说或问这一行为，如 frankly 可说明说话采取的态度。
+评注的作用域|Scope of propositional assessment|区分评注覆盖整个命题，还是针对主语所指者做这件事的表现。
+评注的限定|Qualification of speech-functional assessment|区分对说话行为作总体评注与从表达方式、精确度、个人介入等特定角度加以限定。
+语气人称 MOOD PERSON|Mood person|区分语气结构中的人称指向交际双方还是交际双方以外的人或事物。
+语气类型 MOOD TYPE|Mood type|自由小句可选择直陈或祈使，直陈还可进一步选择陈述式或疑问式。
+语气附加语所表达的意义|@Meanings of mood Adjuncts|语气附加语对命题或提议作时间性、情态或强度方面的评估。
+附加问句|Tagging|在小句末附上简短问式以邀请对方回应，如 It is ready, isn’t it?。
+陈述式 declarative|Declarative|典型地用于给出信息；英语中主语通常位于限定成分之前，如 Mia can swim。
+限定 finite|Finite clause|小句含有将过程定位于时态或情态的限定成分，如 when she arrived 中的过去时。
+限定小句的评估资源|@Assessment in finite clauses|限定小句可通过语气附加语表达评估，并通过限定操作词体现时间或情态指示。
+限定指示 DEICTICITY|Deicticity|限定操作词通过时态或情态把当前命题或提议同言语情境联系起来。
+方向|Temporal direction|以说话时刻为参照，区分时间评估指向未来还是非未来。
+时限|Temporal limit|以预期的界点为参照，考察某种情形从何时起成立或持续到何时。
+相对当下|Relative to now|以当下为参照，从距离和方向描述某情形在时间上的位置。
+相对预期|Relative to expectation|将实际发生或持续的时间同预期比较，如 already 和 still。
+程度|Degree|语气附加语刻画实现或成立的程度，例如 almost 表示接近达到某界限。
+评估领域|@Domains of modal assessment|按附加语贡献的意义区分时间性、情态和强度。
+语气附加语 mood Adjunct|Mood Adjunct|表达与交换中语气成分密切相关的判断，如 usually 表通常性、already 表相对预期的时间。
+距离|Temporal distance|考察事件相对于言说时点的远近，如 recently 将其定位在近期。
+人际元功能|Interpersonal metafunction|人们借语言建立并协商社会关系，包括分配交际角色、承担立场和表达判断。
+情境与意义潜势|Context and meaning potential|社会活动、参与者关系与交流方式共同塑造特定情境中可供选择的意义资源。
+概念元功能|Ideational metafunction|语言通过经验功能建构过程及其参与者，通过逻辑功能组织经验配置之间的关系。
+语篇元功能|Textual metafunction|将经验与人际意义组织为适合语境的连贯消息，涉及主位、信息组织和衔接。
+语言作为社会符号系统|Language as social semiotic|语言是在社会情境中创造和交换意义的资源，文本体现了其中具体的选择。
+跨级阶与跨层实现|@Rank and stratified realization|级阶描述小句、组、词等单位的组成，层次描述语义如何由词汇语法等实现。
+环境成分 · 依具体构型出现|Circumstantial elements|经验构型中补充时间、地点、方式、原因等意义的成分，其出现与当前过程配置相关。
+经验构型|Figure|经验意义以过程为中心组织相关参与者及环境，整套配置在语法中典型地由小句实现。
+投射层面与方式的组合|Level and mode of projection|按所投射的是言辞还是思想，并结合引述或转述的方式，区分不同的投射配置。
+两套参与者功能|@Participant roles in identification|识别型小句同时配置符号与价值，以及被识别项与识别项，两套角色共同说明识别方向。
+依已选关系模式实现|@Assignment by relational mode|归属型关系可引入赋予属性者，识别型关系可引入促成识别者，角色取决于已选的关系模式。
+归属领域|Domain of attribution|考察赋予载体的属性属于物质经验领域还是符号意义领域。
+交换角色|Speech role|说话者可给予或索取，并为听者设定相应的回应位置。
+典型限定小句的人际结构|Mood and Residue|从人际功能看，典型限定小句由语气成分与剩余成分构成，前者包含主语与限定成分。
+发起动作与预期回应|Initiating and responding speech functions|一次交换由发起动作引出预期的回应，如陈述引出确认，提问引出回答。
+小句作为交换|Clause as exchange|把小句看作说话者与听者之间给予或索取信息、物品与服务的互动。
+索取信息 · 提问|Question|说话者要求听者补足信息或确认某事是否成立，预期回应是回答。
+索取物品与服务 · 命令|Command|说话者要求对方给出物品或采取行动，预期回应是执行或承诺执行。
+给予信息 · 陈述|Statement|说话者向听者提供信息，并为确认或反驳该信息留下回应位置。
+给予物品与服务 · 提供|Offer|说话者提出给出某物或提供服务，邀请对方接受或谢绝。
+言语交换 · SPEECH FUNCTION|Speech function|交际中的给予或索取与交换的信息或物品、服务相组合，形成四种基本言语功能。
+主位 Theme|Theme|说话者选择作为消息出发点的成分，英语通常把这一部分置于小句开头。
+主位的选择|Choice of Theme|考察什么成分被选为消息起点，以及这一选择在当前语气下是否为通常形式。
+信息单位|Information unit|把话语组织为具有信息焦点的单位，英语口语中典型地通过调群及其调核体现。
+小句作为消息|Clause as message|从消息如何起步和展开考察小句的主位与述位，并与信息组织相对读。
+动词组复合体|Verbal group complex|两个或更多动词组在组级发生依存和逻辑语义联系，整体在小句中承担动词组功能。
+增强 · 调节|Enhancement in the verbal group complex|通过时间、方式、原因等意义限定与之相联的过程，例见组级增强分支。
+延伸 · 尝试与能力|Extension in the verbal group complex|一个动词组为另一行动引入尝试、达成或能力方面的意义，如 managed to finish。
+详述 · 相位|Elaboration in the verbal group complex|一个动词组为另一过程标示时间相位或现实性相位，如 began to sing。
+[cohesion]
+类型 TYPE|Type of conjunction|区分连接相邻语段的详述、延伸与增强关系。
+取向 ORIENTATION|Orientation of conjunction|外部连接关联经验世界中的情形，内部连接关联论证或话语展开的步骤。
+[mood]
+类型|Modality type|按限定操作词表达对信息的判断还是对行动的调节，区分情态化与意态调节。
+[vgcomplex]
+投射|Projection in the verbal group complex|一个动词组把另一动词组所表示的过程呈现为思想或言辞的内容，如 Mia wanted to leave 中，离开是米娅希望实现的行动。

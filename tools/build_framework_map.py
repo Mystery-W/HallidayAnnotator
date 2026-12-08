@@ -7,6 +7,7 @@ import json
 import re
 from pathlib import Path
 
+from ifg_branches import branch_metadata
 from ifg_guide import EXAMPLE_NOTES, FAMILIES, MAP_SOURCES, R_TESTS, TABLES
 from ifg_networks import create_maps
 from ifg_readings import DEFINITIONS, PROBES
@@ -117,6 +118,7 @@ def build(output: Path, preview_dir: Path | None, local_book: Path | None = None
         info["refs"]=MAP_SOURCES[key].split()
         if set(info["refs"])-sources.keys():
             raise ValueError(info["refs"])
+    branches=branch_metadata(entries,FAMILIES,maps,sources)
     media={}
     if preview_dir:
         for key, src in sources.items():
@@ -127,7 +129,7 @@ def build(output: Path, preview_dir: Path | None, local_book: Path | None = None
                 if path.name not in media:
                     media[path.name]=data_uri(path)
                 src["preview"]=path.name
-    data=dict(maps=maps,codes=entries,families=FAMILIES,sources=sources,tables=TABLES,media=media,localBook=local_book.resolve(strict=True).as_uri() if local_book else "")
+    data=dict(maps=maps,codes=entries,branches=branches,families=FAMILIES,sources=sources,tables=TABLES,media=media,localBook=local_book.resolve(strict=True).as_uri() if local_book else "")
     payload=json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<",r"\u003c")
     html=(WEB/"network-reader.template.html").read_text("utf-8")
     html=html.replace("/*READER_CSS*/",(WEB/"network-reader.css").read_text("utf-8"))
