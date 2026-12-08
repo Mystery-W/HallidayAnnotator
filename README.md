@@ -4,7 +4,7 @@
 
 ## 第一次运行
 
-[下载 Windows 工作台与离线交互树](https://github.com/Mystery-W/HallidayAnnotator/releases/tag/v0.1.0) · [原创语篇准确性抽查及判分口径](docs/原创语篇准确性抽查/核对说明.md) · [逐条核对数据](docs/原创语篇准确性抽查/逐条核对.csv)
+[下载 Windows 工作台](https://github.com/Mystery-W/HallidayAnnotator/releases/tag/v0.2.0) · [评价层、词典及留出评测](docs/appraisal/README.md) · [原创语篇准确性抽查及判分口径](docs/原创语篇准确性抽查/核对说明.md) · [逐条核对数据](docs/原创语篇准确性抽查/逐条核对.csv)
 
 ### 横向标注工作台
 

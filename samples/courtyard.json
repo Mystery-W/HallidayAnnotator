@@ -1,13 +1,13 @@
 {
  "schema_version": "1.0",
- "software_version": "0.1.0",
+ "software_version": "0.2.0",
  "id": "document",
  "language": "en",
  "text": "In the narrow courtyard, both gates were painted by Anna. Mia said that they looked bright. However, one was already peeling.\n",
  "start": 0,
  "end": 126,
  "source_sha256": "9dc0d25bbb72b5a5b437bc01073096eb997439358fe0ca75c501fe953fe5ee93",
- "config_sha256": "c3bb695ba48247802bd6cbd09e8b87b77513df4ac03d6a0f23499be3a9e5ee75",
+ "config_sha256": "0cfbacba964a4eaf7a6f27d191d4dc39d733ef03e1bc1d610e51b6da6a91fb06",
  "configuration": {
   "model": "en_core_web_sm",
   "chunk_chars": 20000,
@@ -22,7 +22,9 @@
   "review": [],
   "token_rules": [],
   "source_sha256": null,
-  "pronunciations": true
+  "pronunciations": true,
+  "appraisal_lexicon": {},
+  "appraisal_window": 3
  },
  "passages": [
   {
@@ -3428,6 +3430,63 @@
     ]
    }
   ]
+ },
+ "appraisal": {
+  "version": "1.0",
+  "mentions": [
+   {
+    "id": "op1",
+    "clause": "c3",
+    "sentence": "s2",
+    "sentence_index": 1,
+    "passage": "p1",
+    "span": [
+     84,
+     90
+    ],
+    "expression": "bright",
+    "type": "attitude",
+    "base_polarity": "positive",
+    "polarity": "positive",
+    "negators": [],
+    "reading": "lexically_expressed",
+    "scope_span": [
+     84,
+     90
+    ],
+    "degree": [],
+    "target": {
+     "span": [
+      72,
+      76
+     ],
+     "head_span": [
+      72,
+      76
+     ],
+     "text": "they",
+     "key": "they",
+     "pos": "PRON"
+    },
+    "holder": {
+     "span": [
+      58,
+      61
+     ],
+     "head_span": [
+      58,
+      61
+     ],
+     "text": "Mia",
+     "key": "mia",
+     "pos": "PROPN"
+    },
+    "commitment": "asserted",
+    "lexicon": "pattern",
+    "status": "candidate"
+   }
+  ],
+  "changes": []
  },
  "book_features": [
   {

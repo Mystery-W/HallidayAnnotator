@@ -1,0 +1,491 @@
+{
+ "version": "0.2.0",
+ "n": 18,
+ "data_sha256": "ce18521f02019ea5aa92d8718000a3d32ee059daa6ed0f89bf80ed900371d43d",
+ "metrics": {
+  "signed_expression": {
+   "tp": 24,
+   "fp": 0,
+   "fn": 9,
+   "precision": 1.0,
+   "recall": 0.7273,
+   "f1": 0.8421
+  },
+  "expression_target_head": {
+   "tp": 23,
+   "fp": 1,
+   "fn": 10,
+   "precision": 0.9583,
+   "recall": 0.697,
+   "f1": 0.807
+  },
+  "negation": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 3,
+   "precision": 1.0,
+   "recall": 0.25,
+   "f1": 0.4
+  },
+  "change": {
+   "tp": 2,
+   "fp": 1,
+   "fn": 5,
+   "precision": 0.6667,
+   "recall": 0.2857,
+   "f1": 0.4
+  }
+ },
+ "by_document": [
+  {
+   "id": "weather-diary",
+   "counts": {
+    "signed_expression": [
+     1,
+     0,
+     1
+    ],
+    "expression_target_head": [
+     1,
+     0,
+     1
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "gallery",
+   "counts": {
+    "signed_expression": [
+     1,
+     0,
+     1
+    ],
+    "expression_target_head": [
+     1,
+     0,
+     1
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "two-voices",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "union-note",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "trial",
+   "counts": {
+    "signed_expression": [
+     1,
+     0,
+     1
+    ],
+    "expression_target_head": [
+     1,
+     0,
+     1
+    ],
+    "negation": [
+     0,
+     0,
+     1
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "field-notes",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "loan-desk",
+   "counts": {
+    "signed_expression": [
+     0,
+     0,
+     2
+    ],
+    "expression_target_head": [
+     0,
+     0,
+     2
+    ],
+    "negation": [
+     0,
+     0,
+     1
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "two-grants",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "question",
+   "counts": {
+    "signed_expression": [
+     0,
+     0,
+     2
+    ],
+    "expression_target_head": [
+     0,
+     0,
+     2
+    ],
+    "negation": [
+     0,
+     0,
+     1
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "stoneware",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     1,
+     0
+    ]
+   }
+  },
+  {
+   "id": "reference-letter",
+   "counts": {
+    "signed_expression": [
+     1,
+     0,
+     1
+    ],
+    "expression_target_head": [
+     1,
+     0,
+     1
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "system-update",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "recipe",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "ledger",
+   "counts": {
+    "signed_expression": [
+     0,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     0,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "equipment-return",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     1,
+     0,
+     0
+    ],
+    "change": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "theatre",
+   "counts": {
+    "signed_expression": [
+     1,
+     0,
+     1
+    ],
+    "expression_target_head": [
+     0,
+     1,
+     2
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "public-hearing",
+   "counts": {
+    "signed_expression": [
+     2,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     2,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "inventory",
+   "counts": {
+    "signed_expression": [
+     1,
+     0,
+     0
+    ],
+    "expression_target_head": [
+     1,
+     0,
+     0
+    ],
+    "negation": [
+     0,
+     0,
+     0
+    ],
+    "change": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

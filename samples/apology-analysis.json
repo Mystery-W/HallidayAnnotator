@@ -1,13 +1,13 @@
 {
  "schema_version": "1.0",
- "software_version": "0.1.0",
+ "software_version": "0.2.0",
  "id": "document",
  "language": "en",
  "text": "Well, I used to think that you are nothing but a despicable bastard, but you have proved that you're not such a bad guy. Anyway, I would apologize now. Sorry.",
  "start": 0,
  "end": 158,
  "source_sha256": "ffd99239b228d13664318dc4d56f67d4fc5d50b3234e1f8a242416df8990b5bf",
- "config_sha256": "c3bb695ba48247802bd6cbd09e8b87b77513df4ac03d6a0f23499be3a9e5ee75",
+ "config_sha256": "0cfbacba964a4eaf7a6f27d191d4dc39d733ef03e1bc1d610e51b6da6a91fb06",
  "configuration": {
   "model": "en_core_web_sm",
   "chunk_chars": 20000,
@@ -22,7 +22,9 @@
   "review": [],
   "token_rules": [],
   "source_sha256": null,
-  "pronunciations": true
+  "pronunciations": true,
+  "appraisal_lexicon": {},
+  "appraisal_window": 3
  },
  "passages": [
   {
@@ -1670,9 +1672,9 @@
      "value": "pre"
     },
     {
-     "code": "J-009",
-     "label": "Epithet: experiential",
-     "zh": "经验修饰语",
+     "code": "J-010",
+     "label": "Epithet: interpersonal",
+     "zh": "人际修饰语",
      "system_path": "经验结构",
      "status": "candidate",
      "evidence": "Nominal dependent amod: despicable",
@@ -3194,9 +3196,9 @@
      "value": "pre"
     },
     {
-     "code": "J-009",
-     "label": "Epithet: experiential",
-     "zh": "经验修饰语",
+     "code": "J-010",
+     "label": "Epithet: interpersonal",
+     "zh": "人际修饰语",
      "system_path": "经验结构",
      "status": "candidate",
      "evidence": "Nominal dependent amod: bad",
@@ -4569,6 +4571,192 @@
      "figure_c1",
      "figure_c4"
     ]
+   }
+  ]
+ },
+ "appraisal": {
+  "version": "1.0",
+  "mentions": [
+   {
+    "id": "op1",
+    "clause": "c3",
+    "sentence": "s1",
+    "sentence_index": 0,
+    "passage": "p1",
+    "span": [
+     49,
+     59
+    ],
+    "expression": "despicable",
+    "type": "judgement",
+    "base_polarity": "negative",
+    "polarity": "negative",
+    "negators": [],
+    "reading": "lexically_expressed",
+    "scope_span": [
+     49,
+     59
+    ],
+    "degree": [],
+    "target": {
+     "span": [
+      27,
+      30
+     ],
+     "head_span": [
+      27,
+      30
+     ],
+     "text": "you",
+     "key": "you@narrator",
+     "pos": "PRON"
+    },
+    "holder": {
+     "span": [
+      6,
+      7
+     ],
+     "head_span": [
+      6,
+      7
+     ],
+     "text": "I",
+     "key": "@narrator",
+     "pos": "PRON"
+    },
+    "commitment": "asserted",
+    "lexicon": "project",
+    "status": "candidate"
+   },
+   {
+    "id": "op2",
+    "clause": "c3",
+    "sentence": "s1",
+    "sentence_index": 0,
+    "passage": "p1",
+    "span": [
+     60,
+     67
+    ],
+    "expression": "bastard",
+    "type": "judgement",
+    "base_polarity": "negative",
+    "polarity": "negative",
+    "negators": [],
+    "reading": "lexically_expressed",
+    "scope_span": [
+     60,
+     67
+    ],
+    "degree": [],
+    "target": {
+     "span": [
+      27,
+      30
+     ],
+     "head_span": [
+      27,
+      30
+     ],
+     "text": "you",
+     "key": "you@narrator",
+     "pos": "PRON"
+    },
+    "holder": {
+     "span": [
+      6,
+      7
+     ],
+     "head_span": [
+      6,
+      7
+     ],
+     "text": "I",
+     "key": "@narrator",
+     "pos": "PRON"
+    },
+    "commitment": "asserted",
+    "lexicon": "project",
+    "status": "candidate"
+   },
+   {
+    "id": "op3",
+    "clause": "c5",
+    "sentence": "s1",
+    "sentence_index": 0,
+    "passage": "p1",
+    "span": [
+     112,
+     115
+    ],
+    "expression": "bad",
+    "type": "appreciation",
+    "base_polarity": "negative",
+    "polarity": "positive",
+    "negators": [
+     [
+      101,
+      104
+     ]
+    ],
+    "reading": "denied_negative",
+    "scope_span": [
+     101,
+     115
+    ],
+    "degree": [
+     {
+      "text": "such",
+      "span": [
+       105,
+       109
+      ]
+     }
+    ],
+    "target": {
+     "span": [
+      94,
+      97
+     ],
+     "head_span": [
+      94,
+      97
+     ],
+     "text": "you",
+     "key": "you@narrator",
+     "pos": "PRON"
+    },
+    "holder": {
+     "key": "@narrator",
+     "text": "narrator",
+     "span": null
+    },
+    "commitment": "asserted",
+    "lexicon": "project",
+    "status": "candidate"
+   }
+  ],
+  "changes": [
+   {
+    "from": "op2",
+    "to": "op3",
+    "from_span": [
+     60,
+     67
+    ],
+    "to_span": [
+     112,
+     115
+    ],
+    "target": "you@narrator",
+    "holder": "@narrator",
+    "cue_span": [
+     69,
+     72
+    ],
+    "cue": "but",
+    "direction": "negative_to_positive",
+    "status": "candidate"
    }
   ]
  },

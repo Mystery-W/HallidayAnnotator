@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from urllib.request import urlopen
 from urllib.error import URLError
 
-from halliday import annotate
+from halliday import annotate, __version__
 from halliday.common import catalogue
 
 ROOT = Path(__file__).resolve().parent
@@ -63,7 +63,7 @@ class Workbench(BaseHTTPRequestHandler):
         if path == "/api/setup":
             examples = {k:(ROOT/v).read_text(encoding="utf-8-sig") for k,v in EXAMPLES.items()}
             lesson = json.loads((ASSETS/"apology.json").read_text(encoding="utf-8"))
-            return self.reply({"catalogue":catalogue(), "examples":{"apology":lesson["text"], **examples},
+            return self.reply({"software_version":__version__, "catalogue":catalogue(), "examples":{"apology":lesson["text"], **examples},
                                "lesson":lesson})
         files = {"/":("index.html","text/html"), "/app.js":("app.js","text/javascript"),
                  "/style.css":("style.css","text/css"), "/reference":("reference.html","text/html")}
@@ -118,6 +118,8 @@ def main() -> None:
         except (URLError, ValueError, OSError):
             existing = False
         if existing:
+            if metadata.get("software_version") != __version__:
+                parser.exit(1, f"An older Halliday workbench is using port {args.port}. Stop it or run webapp.py --port {args.port+1} --open.\n")
             webbrowser.open(url)
             return
     with ThreadingHTTPServer(("127.0.0.1",args.port), Workbench) as server:

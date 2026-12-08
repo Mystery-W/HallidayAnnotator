@@ -70,12 +70,13 @@ function gather(s){
   const add=(track,label,ranges,raw,more={})=>items.push({track,label,ranges,raw,status:statuses[raw.status]??"结构记录",...more});
   addLesson(items,s);
   const signs={positive:"正向",negative:"负向"},kind={attitude:"态度",appreciation:"鉴赏",judgement:"判断",affect:"情感"};
+  const modes={asserted:"陈述",question:"疑问",conditional_or_modal:"条件或情态",negated_attribution:"转述立场被否定",multiple_negation:"多重否定"};
   for(const m of index.opinions.get(s.id)??[]){
     const parts=[m.span,...m.negators].sort((a,b)=>a[0]-b[0]);
     const label=signs[m.polarity]+" · "+kind[m.type];
     const target=m.target?.text??"未定", source=m.holder.text;
     const note="评价对象 "+target+"；观点来源 "+source+"；词典方向 "+signs[m.base_polarity]+
-      (m.negators.length?"；否定形式 "+surface(m.negators):"")+"；表述环境 "+m.commitment;
+      (m.negators.length?"；否定形式 "+surface(m.negators)+"（方向按否定读法估计）":"")+"；表述环境 "+(modes[m.commitment]??m.commitment);
     add("自动评价",label,parts,m,{evidence:note});
     if(m.target)add("评价对象",target+" ← "+m.expression,[m.target.span],m,{evidence:note});
   }
@@ -256,6 +257,11 @@ async function init(){
   for(const [id,name] of layers){const label=elem("label"),c=elem("input");c.type="checkbox";c.checked=true;c.value=id;label.append(c,name);$("layers").append(label);}
   $("editor").onsubmit=e=>{e.preventDefault();if(!$("submit").disabled)run();};
   $("editor").oninput=()=>{editVersion++;if(result)$("progress").textContent="输入或参数已修改，运行后更新结果";};
+  $("appraisalExample").onclick=()=>{
+    if($("custom").value.trim()&&!confirm("用领域评价词典示例替换编辑框中的配置？"))return;
+    $("custom").value=JSON.stringify({appraisal_window:3,appraisal_lexicon:{modular:{pos:"ADJ",type:"appreciation",polarity:"positive"}}},null,2);
+    editVersion++;$("progress").textContent="已填入评价词典，运行后生效";
+  };
   $("sample").onchange=()=>{if(setup){$("source").value=setup.examples[$("sample").value];$("progress").textContent="已载入例文，可调整参数后运行";}};
   $("dictionary").onclick=()=>{if($("custom").value.trim()&&!confirm("用评价词规则示例替换编辑框中的配置？"))return;
     $("custom").value=JSON.stringify({token_rules:[{code:"J-010",pattern:[{lemma:"despicable",pos:"ADJ"}],evidence:"自定义词典将 despicable 列为人际修饰语候选。"}]},null,2);
