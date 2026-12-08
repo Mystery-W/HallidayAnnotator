@@ -59,7 +59,7 @@ function makeIndex(){
   for(const f of result.realization_network?.figures??[])figures.set(f.clause,f);
   const opinions=new Map(), changes=new Map(), byID=new Map();
   for(const m of result.appraisal?.mentions??[]){byID.set(m.id,m);putMap(opinions,m.sentence,m);}
-  for(const change of result.appraisal?.changes??[]){
+  for(const change of [...(result.appraisal?.changes??[]),...(result.appraisal?.contrasts??[])]){
     const old=byID.get(change.from), current=byID.get(change.to);
     for(const sid of new Set([old.sentence,current.sentence]))putMap(changes,sid,{change,old,current});
   }
@@ -74,15 +74,17 @@ function gather(s){
   for(const m of index.opinions.get(s.id)??[]){
     const parts=[m.span,...m.negators].sort((a,b)=>a[0]-b[0]);
     const label=signs[m.polarity]+" · "+kind[m.type];
-    const target=m.target?.text??"未定", source=m.holder.text;
+    const targets=m.targets??(m.target?[m.target]:[]);
+    const target=targets.map(t=>t.text).join("、")||"未定", source=m.holder.text;
     const note="评价对象 "+target+"；观点来源 "+source+"；词典方向 "+signs[m.base_polarity]+
       (m.negators.length?"；否定形式 "+surface(m.negators)+"（方向按否定读法估计）":"")+"；表述环境 "+(modes[m.commitment]??m.commitment);
     add("自动评价",label,parts,m,{evidence:note});
-    if(m.target)add("评价对象",target+" ← "+m.expression,[m.target.span],m,{evidence:note});
+    for(const t of targets)add("评价对象",t.text+" ← "+m.expression,[t.span],m,{evidence:note});
   }
   for(const {change,old,current} of index.changes.get(s.id)??[]){
     const parts=[old,current].filter(m=>m.sentence===s.id).map(m=>m.span);
-    add("评价转变",signs[old.polarity]+" → "+signs[current.polarity],parts,change,
+    const names={holder_revision:"评价者修正看法",state_change:"对象状态变化",coexisting:"维度并存",temporal_contrast:"前后方向对照"};
+    add(change.relation_type==="coexisting"?"评价反差":"评价转变",(names[change.relation_type]??"评价转变")+" · "+signs[old.polarity]+" → "+signs[current.polarity],parts,change,
       {evidence:old.expression+" ("+old.sentence+") → "+current.expression+" ("+current.sentence+")；目标 "+change.target+"；线索 "+change.cue,
        link:{source:old.clause,target:current.clause,source_span:old.span,target_span:current.span}});
   }
@@ -180,7 +182,7 @@ function draw(){
   visibleItems=[];
   for(const item of items){const runs=runsFor(item,ts);if(!runs.length)continue;
     const k=visibleItems.push(item)-1;for(const [a,b] of runs)putMap(tracks,item.track,{a,b,item,k});}
-  const order=["自动评价","评价对象","评价转变","研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
+  const order=["自动评价","评价对象","评价转变","评价反差","研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
   for(const track of order){
     const bars=tracks.get(track);if(!bars)continue;
     const lanes=[];

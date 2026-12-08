@@ -1,5 +1,5 @@
 """Public API for the English IFG4 annotator. Model weights are loaded on the first call."""
-__version__ = "0.2.0"
+__version__ = "0.3.0rc1"
 
 
 def annotate(text: str, config: dict | None = None) -> dict:

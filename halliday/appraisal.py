@@ -5,6 +5,7 @@ import json
 from collections import defaultdict
 from functools import lru_cache
 from .common import DATA
+from . import literal
 
 # Conservative single-sense overrides, including familiar predicates and attitudinal nouns.
 # Other adjectives retain the generic category "attitude" when the subtype is not supported.
@@ -40,6 +41,9 @@ def lexicon() -> dict:
     mapping = {(w,"ADJ"):(p,"attitude","pattern") for w,p in terms.items()}
     for (pos,polarity,kind), words in SEEDS.items():
         mapping.update({(w,pos):(polarity,kind,"project") for w in words.split()})
+    for polarity, words in (("positive",literal.POSITIVE),("negative",literal.NEGATIVE)):
+        for word in words.split():
+            mapping.setdefault((word,"ADJ"),(polarity,"appreciation","literal"))
     return mapping
 
 
@@ -99,11 +103,11 @@ class Sentence:
         return {"span":[start,t["end"]],"head_span":span(t),"text":label,
                 "key":" ".join([*qualifiers,label.casefold()]),"pos":t["pos"]}
 
-    def target(self,t: dict,chain: list[dict],kind: str) -> dict | None:
+    def target(self,t: dict,chain: list[dict],kind: str, construction: bool=False) -> dict | None:
         """Resolve an appraised object from modification, affect verb objects or predication."""
         head=chain[1] if len(chain)>1 else t
         if t["pos"]=="VERB":
-            return self.child(t,OBJECT)
+            return self.child(t,SUBJECT if construction else OBJECT)
         if t["dep"]=="amod" and head["pos"] in NOMINAL:
             if head["lemma"].lower() not in PERSON or head["dep"] not in {"attr","pobj","oprd"}:
                 return head
@@ -124,7 +128,15 @@ class Sentence:
         for ancestor in chain:
             if ancestor["dep"]=="relcl":
                 return self.by.get(ancestor["head"])
+            if ancestor["dep"] in {"acl","amod"} and ancestor["start"]!=t["start"]:
+                noun=self.by.get(ancestor["head"])
+                if noun and noun["pos"] in NOMINAL:
+                    return noun
             if ancestor["lemma"].lower() in {"find","call","consider","deem","make","describe","regard"}:
+                obj=self.child(ancestor,OBJECT)
+                if obj:
+                    return obj
+            if ancestor["lemma"].lower() in {"dismiss","label","rate","judge","praise","criticize","blame"} and ancestor is not t:
                 obj=self.child(ancestor,OBJECT)
                 if obj:
                     return obj
@@ -136,6 +148,20 @@ class Sentence:
                 break
         return None
 
+    def targets(self,head: dict | None,t: dict) -> list[dict]:
+        """An evaluation predicated of a coordinated subject applies to each nominal conjunct."""
+        if not head:
+            return []
+        result=[self.entity(head)]
+        if head["dep"] in SUBJECT and t["dep"]!="amod":
+            pending=list(self.children[head["start"]])
+            while pending:
+                c=pending.pop(0)
+                if c["dep"]=="conj" and c["pos"] in NOMINAL:
+                    result.append(self.entity(c))
+                    pending.extend(self.children[c["start"]])
+        return result
+
     def scope(self,t: dict,chain: list[dict]) -> tuple[list, list, str]:
         """Attach negators to the expression through its local predicate or NP, stopping at clause/conj boundaries."""
         governors=[]
@@ -145,6 +171,16 @@ class Sentence:
                 break
             if ancestor["pos"] in {"VERB","AUX"} or ancestor["dep"] in {"conj","ccomp","advcl","relcl","xcomp"}:
                 break
+        # "not slow or unreliable" shares a negative predicate. Adversative
+        # coordination ("not slow but unreliable") starts a separate scope.
+        if t["dep"]=="conj" and len(chain)>1:
+            first=chain[1]
+            gap=self.text[first["end"]:t["start"]].casefold().split()
+            if "or" in gap or "nor" in gap:
+                for a in chain[1:]:
+                    governors.append(a)
+                    if a["pos"] in {"VERB","AUX"} or a["dep"] in {"ccomp","advcl","relcl"}:
+                        break
         cues={}; modifiers={}
         for governor in governors:
             for c in self.children[governor["start"]]:
@@ -194,7 +230,7 @@ class Sentence:
 
 def analyze(doc: dict,config: dict) -> dict:
     """Create explicit opinion mentions and licensed directional changes within a bounded discourse window."""
-    mentions,changes=[],[]
+    mentions=[]
     units={u["id"]:u for u in doc["units"]}
     # Keep history bounded by sentence distance; prohibit accidental cross-paragraph pronoun carryover.
     history=[]
@@ -208,19 +244,48 @@ def analyze(doc: dict,config: dict) -> dict:
         history=[m for m in history if si-m["sentence_index"]<=config["appraisal_window"]]
         recent_subjects=set()
         sentence_mentions=[]
+        frames=literal.constructions(sent.tokens,sent.children,doc["text"])
+        occupied=-1
         for t in sent.tokens:
             if t["dep"] in SUBJECT and t["pos"] in {"NOUN","PROPN"}:
                 recent_subjects.add(sent.entity(t)["key"])
-            entry=lookup(t,config["appraisal_lexicon"])
+            if t["start"]<occupied:
+                continue
+            custom=config["appraisal_lexicon"]
+            frame=frames.get(t["start"])
+            override=custom.get(t["lemma"].casefold()) or custom.get(t["text"].casefold())
+            if override and override["pos"]==t["pos"]:
+                frame=None
+            end=t["end"]
+            dimension=literal.DIMENSION.get(t["lemma"].casefold())
+            if frame:
+                end,sign,dimension,source=frame
+                entry=(sign,"appreciation",source)
+            else:
+                entry=lookup(t,custom)
             if not entry:
                 continue
             polarity,kind,origin=entry
             chain=sent.chain(t)
-            if t["pos"]=="VERB" and not sent.child(t,OBJECT):
+            if t["pos"]=="VERB" and not frame and not sent.child(t,OBJECT):
                 continue
-            target=sent.entity(sent.target(t,chain,kind))
+            head=sent.target(t,chain,kind,bool(frame))
+            targets=sent.targets(head,t)
+            target=targets[0] if targets else None
+            # Duration adjectives require an overt duration target; ordinary physical size is unresolved.
+            if not override and t["lemma"] in {"long","short"} and (not head or head["lemma"] not in literal.DURATION):
+                continue
+            occupied=end
             speaker=sent.owner[t["start"]].get("speaker")
             holder=sent.holder(t,chain,speaker,kind)
+            prior_voice=[o for o in history if o["passage"]==s["passage_id"] and si-o["sentence_index"]==1]
+            prior_keys={o["holder"]["key"] for o in prior_voice}
+            if holder["key"]=="@narrator" and len(prior_keys)==1 and "we@@narrator" in prior_keys and not holder["span"]:
+                holder={**holder,"key":"we@@narrator","basis":"continuing collective voice"}
+            elif holder["key"] in {"she","he"}:
+                names={o["holder"]["key"] for o in prior_voice if o["holder"].get("pos")=="PROPN"}
+                if len(names)==1 and not (last_subjects-names-{o["target"]["key"] for o in prior_voice if o["target"]}):
+                    holder={**holder,"key":next(iter(names)),"basis":"one preceding named viewpoint holder"}
             if target:
                 key=target["key"]
                 if key in {"you","i","we"}:
@@ -237,26 +302,21 @@ def analyze(doc: dict,config: dict) -> dict:
             effective=polarity if not len(neg)%2 else {"positive":"negative","negative":"positive"}[polarity]
             if len(neg)>1:
                 commit="multiple_negation"
-            cue=next((x for x in reversed(sent.tokens) if x["start"]<t["start"] and
-                      x["lemma"].lower() in CUES and (not sentence_mentions or x["start"]>=sentence_mentions[-1]["span"][1])),None)
             m={"id":f"op{len(mentions)+1}","clause":sent.owner[t["start"]]["id"],"sentence":s["id"],
-               "sentence_index":si,"passage":s["passage_id"],"span":span(t),"expression":t["text"],
+               "sentence_index":si,"passage":s["passage_id"],"span":[t["start"],end],"expression":doc["text"][t["start"]:end],
+               "dimension":dimension,"targets":targets,"expression_head_span":span(t),
                "type":kind,"base_polarity":polarity,"polarity":effective,"negators":neg,
                "reading":("denied_"+polarity if neg else "lexically_expressed"),
-               "scope_span":[min([t["start"]]+[r[0] for r in neg]),t["end"]],
+               "scope_span":[min([t["start"]]+[r[0] for r in neg]),end],
                "degree":[{"text":x["text"],"span":span(x)} for x in mods],"target":target,"holder":holder,
+               "attribution_negators":[span(x) for a in chain if commit=="negated_attribution" and
+                                      a["lemma"].lower() in REPORT for x in sent.children[a["start"]] if x["dep"]=="neg"],
                "commitment":commit,"lexicon":origin,"status":"candidate"}
-            if cue and target and target["key"] and commit=="asserted":
-                prior=next((old for old in reversed(history+sentence_mentions) if old["target"] and
-                            old["target"]["key"]==target["key"] and old["holder"]["key"]==holder["key"] and
-                            old["commitment"]=="asserted"),None)
-                if prior and prior["polarity"]!=effective:
-                    changes.append({"from":prior["id"],"to":m["id"],"from_span":prior["span"],"to_span":m["span"],
-                                    "target":target["key"],"holder":holder["key"],"cue_span":span(cue),"cue":cue["text"],
-                                    "direction":prior["polarity"]+"_to_"+effective,"status":"candidate"})
             mentions.append(m)
             sentence_mentions.append(m)
         history.extend(sentence_mentions)
         last_subjects=recent_subjects
-    return {"version":"1.0","mentions":mentions,"changes":changes}
+    edges=literal.link(mentions,doc["text"],config["appraisal_window"])
+    return {"version":"1.1","mentions":mentions,"changes":[e for e in edges if e["relation_type"]!="coexisting"],
+            "contrasts":[e for e in edges if e["relation_type"]=="coexisting"]}
 
