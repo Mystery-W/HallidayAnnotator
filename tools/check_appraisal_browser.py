@@ -48,6 +48,12 @@ def main() -> None:
         with page.expect_download() as download:
             page.locator("#download").click()
         assert json.loads(Path(download.value.path()).read_text("utf8"))["appraisal"]["mentions"]==[mention]
+        page.locator("#source").fill("The keyboard and touchpad are reliable but ugly.")
+        coordinated=submit()["appraisal"]
+        assert len(coordinated["contrasts"])==2
+        for target in ("keyboard","touchpad"):
+            assert page.locator(".band").filter(has_text=target+" ← reliable").count()==1
+        page.locator(".band").filter(has_text="维度并存").first.click()
         page.set_viewport_size({"width":375,"height":812})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
         assert not errors, errors

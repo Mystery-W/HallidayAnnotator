@@ -4,6 +4,8 @@
 
 ## 第一次运行
 
+[字面评价实验 0.3.0rc1 的使用、留出评测与逐篇错误](docs/appraisal/experiment-03/README.md)
+
 [下载 Windows 工作台](https://github.com/Mystery-W/HallidayAnnotator/releases/tag/v0.2.0) · [评价层、词典及留出评测](docs/appraisal/README.md) · [原创语篇准确性抽查及判分口径](docs/原创语篇准确性抽查/核对说明.md) · [逐条核对数据](docs/原创语篇准确性抽查/逐条核对.csv)
 
 ### 横向标注工作台
