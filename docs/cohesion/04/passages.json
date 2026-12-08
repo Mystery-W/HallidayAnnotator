@@ -1,0 +1,420 @@
+[
+  {
+    "id": "mill",
+    "genre": "written",
+    "text": "The mill reopened on Friday. The bakery, however, stayed shut. The village kept a record.",
+    "edges": [
+      [
+        [
+          "however"
+        ],
+        "N-015",
+        "The mill reopened on Friday.",
+        "The bakery, however, stayed shut."
+      ]
+    ]
+  },
+  {
+    "id": "rust",
+    "genre": "written",
+    "text": "The hinges had rusted. Accordingly, the doors stayed in storage.",
+    "edges": [
+      [
+        [
+          "Accordingly"
+        ],
+        "N-033",
+        "The hinges had rusted.",
+        "Accordingly, the doors stayed in storage."
+      ]
+    ]
+  },
+  {
+    "id": "pond",
+    "genre": "written",
+    "text": "An otter was seen at dawn. No cubs appeared, though. We marked the sighting on the map.",
+    "edges": [
+      [
+        [
+          "though"
+        ],
+        "N-039",
+        "An otter was seen at dawn.",
+        "No cubs appeared, though."
+      ]
+    ]
+  },
+  {
+    "id": "storm",
+    "genre": "written",
+    "text": "The roof held throughout the storm. Still water filled the cellar. The caretaker measured the depth.",
+    "edges": []
+  },
+  {
+    "id": "fees",
+    "genre": "written",
+    "text": "The club cut its fees. On the one hand, the decision attracted families. The secretary filed the vote. On the other hand, it reduced income.",
+    "edges": [
+      [
+        [
+          "On the one hand",
+          "On the other hand"
+        ],
+        "N-015",
+        "On the one hand, the decision attracted families.",
+        "On the other hand, it reduced income."
+      ]
+    ]
+  },
+  {
+    "id": "food",
+    "genre": "written",
+    "text": "The seal had cracked. Consequently the sample spoiled. In sum, the trial must be repeated.",
+    "edges": [
+      [
+        [
+          "Consequently"
+        ],
+        "N-034",
+        "The seal had cracked.",
+        "Consequently the sample spoiled."
+      ],
+      [
+        [
+          "In sum"
+        ],
+        "N-011",
+        "Consequently the sample spoiled.",
+        "In sum, the trial must be repeated."
+      ]
+    ]
+  },
+  {
+    "id": "quilt",
+    "genre": "written",
+    "text": "The blanket was damp. However carefully the staff folded it, the dye ran.",
+    "edges": []
+  },
+  {
+    "id": "arrays",
+    "genre": "written",
+    "text": "Two designs met the standard. To illustrate, the spiral used only three joints.",
+    "edges": [
+      [
+        [
+          "To illustrate"
+        ],
+        "N-005",
+        "Two designs met the standard.",
+        "To illustrate, the spiral used only three joints."
+      ]
+    ]
+  },
+  {
+    "id": "stone",
+    "genre": "written",
+    "text": "The cornerstone bears a date. That is the year of the second fire. The inscription survives.",
+    "edges": []
+  },
+  {
+    "id": "index",
+    "genre": "written",
+    "text": "The index covers mammals. Birds are absent. Amphibians are missing as well.",
+    "edges": [
+      [
+        [
+          "as well"
+        ],
+        "N-013",
+        "Birds are absent.",
+        "Amphibians are missing as well."
+      ]
+    ]
+  },
+  {
+    "id": "agenda",
+    "genre": "written",
+    "text": "The lease expires in June. The treasurer counted the ballots. To return to the lease, a renewal needs two signatures.",
+    "edges": [
+      [
+        [
+          "To return to"
+        ],
+        "N-010",
+        "The lease expires in June.",
+        "To return to the lease, a renewal needs two signatures."
+      ]
+    ]
+  },
+  {
+    "id": "doses",
+    "genre": "written",
+    "text": "The original label specified five drops. At least twenty drops entered the tube.",
+    "edges": []
+  },
+  {
+    "id": "lamp",
+    "genre": "written",
+    "text": "An indicator flashed; the switchboard, nevertheless, remained silent. The operator recorded the time.",
+    "edges": [
+      [
+        [
+          "nevertheless"
+        ],
+        "N-039",
+        "An indicator flashed",
+        "the switchboard, nevertheless, remained silent"
+      ]
+    ]
+  },
+  {
+    "id": "tower",
+    "genre": "written",
+    "text": "The tower was empty. In fact, nobody had entered for weeks.",
+    "edges": [
+      [
+        [
+          "In fact"
+        ],
+        "N-012",
+        "The tower was empty.",
+        "In fact, nobody had entered for weeks."
+      ]
+    ]
+  },
+  {
+    "id": "map",
+    "genre": "written",
+    "text": "Consider the canal first. Secondly, examine the narrow roads.",
+    "edges": [
+      [
+        [
+          "Secondly"
+        ],
+        "N-019",
+        "Consider the canal first.",
+        "Secondly, examine the narrow roads."
+      ]
+    ]
+  },
+  {
+    "id": "receipt",
+    "genre": "written",
+    "text": "A receipt was enclosed. After all, the grant requires proof of payment.",
+    "edges": [
+      [
+        [
+          "After all"
+        ],
+        "N-035",
+        "A receipt was enclosed.",
+        "After all, the grant requires proof of payment."
+      ]
+    ]
+  },
+  {
+    "id": "booth",
+    "genre": "dialogue",
+    "text": "Iris: I booked the morning slot.\nPax: Actually, the studio opens at noon.",
+    "edges": [
+      [
+        [
+          "Actually"
+        ],
+        "N-012",
+        "I booked the morning slot.",
+        "Actually, the studio opens at noon."
+      ]
+    ]
+  },
+  {
+    "id": "permit",
+    "genre": "dialogue",
+    "text": "Mina: The permit arrived.\nTeo: We can start, then.",
+    "edges": [
+      [
+        [
+          "then"
+        ],
+        "N-033",
+        "The permit arrived.",
+        "We can start, then."
+      ]
+    ]
+  },
+  {
+    "id": "map-fold",
+    "genre": "dialogue",
+    "text": "Nora: I marked the blue trail.\nAri: I mean the trail behind the orchard.\nNora: I see it.",
+    "edges": []
+  },
+  {
+    "id": "tool",
+    "genre": "dialogue",
+    "text": "Gus: The old clamp is bent.\nVal: Mind you, it still holds a pipe.",
+    "edges": [
+      [
+        [
+          "Mind you"
+        ],
+        "N-039",
+        "The old clamp is bent.",
+        "Mind you, it still holds a pipe."
+      ]
+    ]
+  },
+  {
+    "id": "ticket",
+    "genre": "dialogue",
+    "text": "Nell: I thought the tickets were free.\nLou: At least, that was the promise on the poster.",
+    "edges": [
+      [
+        [
+          "At least"
+        ],
+        "N-006",
+        "I thought the tickets were free.",
+        "At least, that was the promise on the poster."
+      ]
+    ]
+  },
+  {
+    "id": "dock",
+    "genre": "dialogue",
+    "text": "Cal: The ferry is late.\nJo: There are six people on the dock.\nCal: I counted seven.",
+    "edges": []
+  },
+  {
+    "id": "batch",
+    "genre": "dialogue",
+    "text": "Moe: The batch looked fine.\nKit: It smelled sour, however.\nMoe: I'll tell the cook.",
+    "edges": [
+      [
+        [
+          "however"
+        ],
+        "N-015",
+        "The batch looked fine.",
+        "It smelled sour, however."
+      ]
+    ]
+  },
+  {
+    "id": "fare",
+    "genre": "dialogue",
+    "text": "Liv: We could take the train.\nDan: On the one hand, we'd save fuel.\nLiv: Let me find the timetable.\nDan: On the other hand, we'd miss lunch.",
+    "edges": [
+      [
+        [
+          "On the one hand",
+          "On the other hand"
+        ],
+        "N-015",
+        "On the one hand, we'd save fuel.",
+        "On the other hand, we'd miss lunch."
+      ]
+    ]
+  },
+  {
+    "id": "queue",
+    "genre": "dialogue",
+    "text": "Ula: The queue is long.\nEli: All the same, I'm staying.\nUla: I'll get us some water.",
+    "edges": [
+      [
+        [
+          "All the same"
+        ],
+        "N-039",
+        "The queue is long.",
+        "All the same, I'm staying."
+      ]
+    ]
+  },
+  {
+    "id": "ledger",
+    "genre": "dialogue",
+    "text": "Zoe: The ledger is missing.\nIan: That said, we have a scan.",
+    "edges": [
+      [
+        [
+          "That said"
+        ],
+        "N-039",
+        "The ledger is missing.",
+        "That said, we have a scan."
+      ]
+    ]
+  },
+  {
+    "id": "before",
+    "genre": "dialogue",
+    "text": "Cam: Where did the guests sit?\nBea: Here by the stove.\nCam: I'll move the bench.",
+    "edges": []
+  },
+  {
+    "id": "bread",
+    "genre": "dialogue",
+    "text": "May: The bread is still warm.\nRob: Besides, the oven is full.",
+    "edges": [
+      [
+        [
+          "Besides"
+        ],
+        "N-013",
+        "The bread is still warm.",
+        "Besides, the oven is full."
+      ]
+    ]
+  },
+  {
+    "id": "call",
+    "genre": "dialogue",
+    "text": "Wes: The first call went unanswered.\nAl: The second one did too, by the way.",
+    "edges": [
+      [
+        [
+          "by the way"
+        ],
+        "N-007",
+        "The first call went unanswered.",
+        "The second one did too, by the way."
+      ]
+    ]
+  },
+  {
+    "id": "drive",
+    "genre": "dialogue",
+    "text": "Tia: We need an alternative.\nBo: In that case, I'll drive.",
+    "edges": [
+      [
+        [
+          "In that case"
+        ],
+        "N-037",
+        "We need an alternative.",
+        "In that case, I'll drive."
+      ]
+    ]
+  },
+  {
+    "id": "rent",
+    "genre": "dialogue",
+    "text": "Kay: Rent is the sticking point.\nLex: The lights use very little power.\nKay: Anyway, rent comes first.",
+    "edges": [
+      [
+        [
+          "Anyway"
+        ],
+        "N-008",
+        "The lights use very little power.",
+        "Anyway, rent comes first."
+      ]
+    ]
+  },
+  {
+    "id": "scale",
+    "genre": "dialogue",
+    "text": "Sue: Is the reading stable?\nRay: However often I check it, the scale jumps.",
+    "edges": []
+  }
+]
