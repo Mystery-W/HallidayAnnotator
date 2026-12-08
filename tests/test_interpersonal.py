@@ -34,6 +34,49 @@ def fixture(prefix: str) -> dict:
 class FunctionalGrammarTests(unittest.TestCase):
     """Assertions refer to linguistic output rather than counts of all annotations."""
 
+    def test_terms_of_address_and_thematic_position(self) -> None:
+        """Score exact spans and status across positions and ordinary titles."""
+        samples = [
+            ("Mia, close the door.", "Mia", True),
+            ("Well, Mia close the door.", "Mia", True),
+            ("Doctor Smith, please sit down.", "Doctor Smith", True),
+            ("Mum you're late.", "Mum", True),
+            ("Can you, Mia, close the door?", "Mia", False),
+            ("Can, sir, you hear me?", "sir", True),
+            ("Come here, my dear friend.", "my dear friend", False),
+            ("Wait, Dr. Green.", "Dr. Green", False),
+            ("Yes, sir.", "sir", False), ("Mia!", "Mia", False),
+            ("You there!", "You there", False),
+        ]
+        for text, name, thematic in samples:
+            with self.subTest(text=text):
+                rows=[a for u in process(text)["units"] for a in u["annotations"]]
+                for code, spans in (("D-021",[name]),("C-010",[name] if thematic else [])):
+                    hits=[a for a in rows if a["code"]==code]
+                    self.assertEqual([text[a["start"]:a["end"]] for a in hits],spans)
+                    self.assertTrue(all(a["status"]=="candidate" for a in hits))
+                if text in {"Mia!","You there!","Yes, sir."}:
+                    self.assertTrue(any(a["code"]=="C-030" for a in rows))
+                    self.assertFalse(any(a["code"]=="C-001" for a in rows))
+                if text.startswith("Can you"):
+                    subject=[text[a["start"]:a["end"]] for a in rows if a["code"]=="D-012"]
+                    self.assertEqual(subject,["you"])
+                    address=text.index(name)
+                    for a in rows:
+                        if a["code"] in {"D-011","D-012","D-014","D-016","C-003"}:
+                            spans=a.get("segments",[[a["start"],a["end"]]])
+                            self.assertFalse(any(start<=address<end for start,end in spans))
+
+    def test_non_address_nominal_groups(self) -> None:
+        """Protect subjects, reported names, locations, apposition and short answers."""
+        for text in ("Mia closes the door.", "Mia, the pilot, left.", "I thanked John.",
+                     "The doctor, tired, went home.", "London, we have a problem.",
+                     "London, Ontario, is cold.", "In Paris, we met.", "Mia, she left early.",
+                     "Mia and John wait here every day.", "A: Who called?\nB: Mia!"):
+            with self.subTest(text=text):
+                rows=[a for u in process(text)["units"] for a in u["annotations"]]
+                self.assertFalse(any(a["code"] in {"D-021","C-010"} for a in rows))
+
     def test_serial_tense(self) -> None:
         """All 36 constructions occur in the three connected clock rehearsals."""
         for offset, prefix in enumerate(("29", "30", "31")):

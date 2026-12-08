@@ -1,0 +1,543 @@
+{
+  "coast": {
+    "baseline": {
+      "D-021": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 6,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "errors": {
+          "extra": [],
+          "missed": [
+            [
+              21,
+              28,
+              "friends"
+            ],
+            [
+              65,
+              69,
+              "lady"
+            ],
+            [
+              185,
+              192,
+              "sailors"
+            ],
+            [
+              318,
+              323,
+              "madam"
+            ],
+            [
+              903,
+              908,
+              "madam"
+            ],
+            [
+              1926,
+              1933,
+              "captain"
+            ]
+          ]
+        }
+      },
+      "C-010": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "errors": {
+          "extra": [],
+          "missed": []
+        }
+      }
+    },
+    "revised": {
+      "D-021": {
+        "TP": 3,
+        "FP": 0,
+        "FN": 3,
+        "precision": 1.0,
+        "recall": 0.5,
+        "F1": 0.6666666666666666,
+        "errors": {
+          "extra": [],
+          "missed": [
+            [
+              65,
+              69,
+              "lady"
+            ],
+            [
+              185,
+              192,
+              "sailors"
+            ],
+            [
+              318,
+              323,
+              "madam"
+            ]
+          ]
+        }
+      },
+      "C-010": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "precision": null,
+        "recall": null,
+        "F1": null,
+        "errors": {
+          "extra": [],
+          "missed": []
+        }
+      }
+    }
+  },
+  "players": {
+    "baseline": {
+      "D-021": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 18,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "errors": {
+          "extra": [
+            [
+              422,
+              427,
+              "Marry"
+            ]
+          ],
+          "missed": [
+            [
+              307,
+              324,
+              "good Peter Quince"
+            ],
+            [
+              581,
+              598,
+              "good Peter Quince"
+            ],
+            [
+              638,
+              645,
+              "Masters"
+            ],
+            [
+              696,
+              719,
+              "Nick Bottom, the weaver"
+            ],
+            [
+              787,
+              798,
+              "Nick Bottom"
+            ],
+            [
+              1496,
+              1529,
+              "Francis Flute, the bellows-mender"
+            ],
+            [
+              1544,
+              1556,
+              "Peter Quince"
+            ],
+            [
+              1566,
+              1571,
+              "Flute"
+            ],
+            [
+              1970,
+              1989,
+              "Pyramus, lover dear"
+            ],
+            [
+              2068,
+              2073,
+              "Flute"
+            ],
+            [
+              2118,
+              2146,
+              "Robin Starveling, the tailor"
+            ],
+            [
+              2166,
+              2178,
+              "Peter Quince"
+            ],
+            [
+              2188,
+              2204,
+              "Robin Starveling"
+            ],
+            [
+              2237,
+              2258,
+              "Tom Snout, the tinker"
+            ],
+            [
+              2273,
+              2285,
+              "Peter Quince"
+            ],
+            [
+              2342,
+              2358,
+              "Snug, the joiner"
+            ],
+            [
+              2972,
+              2979,
+              "friends"
+            ],
+            [
+              3784,
+              3791,
+              "masters"
+            ]
+          ]
+        }
+      },
+      "C-010": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "errors": {
+          "extra": [
+            [
+              422,
+              427,
+              "Marry"
+            ]
+          ],
+          "missed": [
+            [
+              307,
+              324,
+              "good Peter Quince"
+            ],
+            [
+              581,
+              598,
+              "good Peter Quince"
+            ],
+            [
+              638,
+              645,
+              "Masters"
+            ],
+            [
+              1566,
+              1571,
+              "Flute"
+            ],
+            [
+              2068,
+              2073,
+              "Flute"
+            ],
+            [
+              2188,
+              2204,
+              "Robin Starveling"
+            ],
+            [
+              3784,
+              3791,
+              "masters"
+            ]
+          ]
+        }
+      }
+    },
+    "revised": {
+      "D-021": {
+        "TP": 10,
+        "FP": 6,
+        "FN": 8,
+        "precision": 0.625,
+        "recall": 0.5555555555555556,
+        "F1": 0.5882352941176471,
+        "errors": {
+          "extra": [
+            [
+              422,
+              427,
+              "Marry"
+            ],
+            [
+              696,
+              707,
+              "Nick Bottom"
+            ],
+            [
+              1496,
+              1509,
+              "Francis Flute"
+            ],
+            [
+              2118,
+              2134,
+              "Robin Starveling"
+            ],
+            [
+              2237,
+              2246,
+              "Tom Snout"
+            ],
+            [
+              2837,
+              2843,
+              "ladies"
+            ]
+          ],
+          "missed": [
+            [
+              638,
+              645,
+              "Masters"
+            ],
+            [
+              696,
+              719,
+              "Nick Bottom, the weaver"
+            ],
+            [
+              1496,
+              1529,
+              "Francis Flute, the bellows-mender"
+            ],
+            [
+              1970,
+              1989,
+              "Pyramus, lover dear"
+            ],
+            [
+              2118,
+              2146,
+              "Robin Starveling, the tailor"
+            ],
+            [
+              2237,
+              2258,
+              "Tom Snout, the tinker"
+            ],
+            [
+              2342,
+              2358,
+              "Snug, the joiner"
+            ],
+            [
+              3784,
+              3791,
+              "masters"
+            ]
+          ]
+        }
+      },
+      "C-010": {
+        "TP": 4,
+        "FP": 5,
+        "FN": 3,
+        "precision": 0.4444444444444444,
+        "recall": 0.5714285714285714,
+        "F1": 0.5,
+        "errors": {
+          "extra": [
+            [
+              422,
+              427,
+              "Marry"
+            ],
+            [
+              696,
+              707,
+              "Nick Bottom"
+            ],
+            [
+              1496,
+              1509,
+              "Francis Flute"
+            ],
+            [
+              2118,
+              2134,
+              "Robin Starveling"
+            ],
+            [
+              2237,
+              2246,
+              "Tom Snout"
+            ]
+          ],
+          "missed": [
+            [
+              638,
+              645,
+              "Masters"
+            ],
+            [
+              2068,
+              2073,
+              "Flute"
+            ],
+            [
+              3784,
+              3791,
+              "masters"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "conversation": {
+    "baseline": {
+      "D-021": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 2,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "errors": {
+          "extra": [],
+          "missed": [
+            [
+              466,
+              470,
+              "dear"
+            ],
+            [
+              1150,
+              1156,
+              "Harold"
+            ]
+          ]
+        }
+      },
+      "C-010": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "precision": null,
+        "recall": 0.0,
+        "F1": 0.0,
+        "errors": {
+          "extra": [],
+          "missed": [
+            [
+              1150,
+              1156,
+              "Harold"
+            ]
+          ]
+        }
+      }
+    },
+    "revised": {
+      "D-021": {
+        "TP": 1,
+        "FP": 1,
+        "FN": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "F1": 0.5,
+        "errors": {
+          "extra": [
+            [
+              4282,
+              4288,
+              "my God"
+            ]
+          ],
+          "missed": [
+            [
+              1150,
+              1156,
+              "Harold"
+            ]
+          ]
+        }
+      },
+      "C-010": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0,
+        "errors": {
+          "extra": [
+            [
+              4282,
+              4288,
+              "my God"
+            ]
+          ],
+          "missed": [
+            [
+              1150,
+              1156,
+              "Harold"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "total": {
+    "baseline": {
+      "D-021": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 26,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0
+      },
+      "C-010": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "F1": 0.0
+      }
+    },
+    "revised": {
+      "D-021": {
+        "TP": 14,
+        "FP": 7,
+        "FN": 12,
+        "precision": 0.6666666666666666,
+        "recall": 0.5384615384615384,
+        "F1": 0.5957446808510638
+      },
+      "C-010": {
+        "TP": 4,
+        "FP": 6,
+        "FN": 4,
+        "precision": 0.4,
+        "recall": 0.5,
+        "F1": 0.4444444444444444
+      }
+    }
+  }
+}
