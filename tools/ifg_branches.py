@@ -46,10 +46,20 @@ def branch_metadata(entries: dict, families: dict, maps: dict, sources: dict) ->
     """Resolve every clickable parent before delivery. Missing definitions fail the build."""
     terms = read_glossary()
     missing = set()
+    # A coded choice may now open a subsystem. Use its existing entry when
+    # the same family has exactly one code with that label (e.g. C-001 Theme).
+    choices = {}
+    for code, entry in entries.items():
+        key = (code.split("-")[0], entry["zh"])
+        choices.setdefault(key, []).append(entry)
 
     def resolve(scope: str, label: str) -> dict:
         """Prefer the current domain when a Chinese label names several concepts."""
         term = terms.get((scope, label)) or terms.get(("*", label))
+        candidates = choices.get((scope, label), [])
+        if term is None and len(candidates) == 1:
+            entry = candidates[0]
+            term = dict(en=entry["en"], definition=entry["definition"], editorial=False, refs=entry["refs"])
         if term is None:
             missing.add((scope, label))
             return {}

@@ -55,6 +55,10 @@ def diagram_links(family: str, number: int) -> list[str]:
             return ["f4-25"]
     if family == "D" and number <= 10:
         return ["t4-2","t4-1","f4-1"]
+    if family == "D" and 11 <= number <= 17:
+        return ["f4-2","f4-6","t4-7"] if number==17 else ["f4-2","f4-6"]
+    if family == "D" and number == 26:
+        return ["f3-6","f4-17","f4-13"]
     if family == "D" and 22 <= number <= 30:
         return ["f4-13","f4-24"]
     if family == "J" and 2 <= number <= 6:
@@ -65,6 +69,14 @@ def diagram_links(family: str, number: int) -> list[str]:
         return ["f7-3"]
     if family == "L" and number <= 11:
         return ["f7-19","t7-17","t7-18"]
+    if family == "H" and number == 23:
+        return ["t5-31","t5-32","t5-29"]
+    if family == "I" and number == 10:
+        return ["f5-42","f5-41"]
+    if family == "G" and number in (18,19):
+        return ["f5-17"]
+    if family == "M" and 24 <= number <= 29:
+        return ["f8-9","f8-11","t8-6"]
     if family == "M" and number >= 9:
         return ["f8-15"]
     return {"I":["f5-41","f5-46"],"JT":["f6-19","t6-15"],"N":["f9-3","t9-6"]}.get(family,[])

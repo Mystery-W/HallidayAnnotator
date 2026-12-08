@@ -13,7 +13,7 @@
 投射|Projection|从言说或思考的角度限定小句，交代所涉及的事项、信息的来源或判断所依据的观点。|**According to Mira**, the bridge is safe. 这里的来源由小句内部的环境成分实现。|t5-28
 话题|Matter|标明言说、叙述或思考所涉及的事项；典型的提问是 what about?。|They argued **about the route**. 所争论的事项是路线。|t5-28
 角度|Angle|指定信息来自谁或什么来源，或从谁的观点看待当前命题。|**According to the report**, the bridge is safe. 表来源；**in Mira’s view** 表观点。|t5-28
-位置细化|@Further distinctions in location|在已定位的时间或地点内，进一步描述其参照点以及定位是否涉及方向或运动。|from the station 给出运动的起点；at the station 给出静止位置。|t5-29
+位置细化|@Further distinctions in location|在已定位的时间或地点内，进一步描述其参照点以及定位是否涉及方向或运动。|from the station 给出运动的起点；at the station 给出静止位置。|t5-31 t5-32
 [*]
 理论维度与级阶|@Dimensions of language and rank|从层次、级阶、轴向、精密度和实例化等维度确定一个分析对象在语言系统中的位置。
 全局维度|@Global dimensions|从语言系统整体考察意义如何分层、分化为元功能，并在具体语篇中实现。
@@ -422,4 +422,25 @@ System I|Tense system I|按第四版表6-15整理的英语限定动词组时态�
 [mood]
 类型|Modality type|按限定操作词表达对信息的判断还是对行动的调节，区分情态化与意态调节。
 [vgcomplex]
+非使动构式|Non-causative hypotactic verbal group complex|一个过程通过两个相依的事件展开。可用相位、尝试或调节扩展行动，也可把行动呈现为思想或言辞的内容。||f8-15
 投射|Projection in the verbal group complex|一个动词组把另一动词组所表示的过程呈现为思想或言辞的内容，如 Mia wanted to leave 中，离开是米娅希望实现的行动。
+[D]
+直陈|Indicative|选择陈述或提问的语气，项目目录从此进入陈述式与疑问式。||f4-13
+疑问式|Interrogative|以疑问结构组织小句，典型地向听者索取信息，可询问极性或某个待确定的要素。||f4-13
+[G]
+范围角色|Scope|在物质过程中说明行动所涉及的领域或行动本身，可区分实体范围与过程范围。||f5-12
+[JT]
+首选将来|@Primary tense selection: future|从言说时点向后定位。到此结束形成单一将来时，也可再相对于这个将来时点作次级选择。||f6-15 t6-15
+首选现在|@Primary tense selection: present|以言说时刻为首层参照，可在这一层结束，也可继续选择相对时间。||f6-15 t6-15
+首选过去|@Primary tense selection: past|从言说时点向前定位，可在此结束，或以过去参照点为基础继续构建时态。||f6-15 t6-15
+[N]
+连接类型|Type of conjunction|从两段话的逻辑语义联系判断它们属于详述、延伸或增强；另由连接取向标示联系的对象是经验事件还是论述步骤。||f9-2 f9-3 t9-6
+[O]
+内指|Endophoric reference|在语篇内部寻找所指；根据解释线索相对于照应项的位置，区分向前文和向后文的照应。||t9-8
+[M]
+尝试与成败|Conation|一个动词组将另一行动表述为尝试或达成，try to 与 manage to 对结果承担的承诺不同。||f8-4 f8-15
+投射|Projection at group rank|一个动词组把另一过程呈现为意愿、言说等的内容，可交叉区分言辞／思想与提议／命题。||f8-15 t8-7
+[J]
+限定、助动与事件|Experiential structure of the verbal group|动词组以事件成分表达过程，用限定及助动成分定位时间、情态等意义；多个功能可以融合在一个词中。||f6-13
+[E]
+程度|Degree|在语气附加语的强度系统中，表示完全、较高或较低的程度。||f4-25

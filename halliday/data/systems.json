@@ -13,7 +13,7 @@
   "pdf_pages": "PDF 22–51"
  },
  "A-002": {
-  "path": "全局维度>实例化",
+  "path": "全局维度",
   "en": "Instantiation",
   "zh": "实例化",
   "constraint": "理论维度/单位说明；通常作为元数据，不作互斥话语功能标签",
@@ -104,7 +104,7 @@
   "pdf_pages": "PDF 22–51"
  },
  "A-009": {
-  "path": "局部维度>精密度",
+  "path": "局部维度",
   "en": "Delicacy",
   "zh": "精密度",
   "constraint": "理论维度/单位说明；通常作为元数据，不作互斥话语功能标签",
@@ -117,7 +117,7 @@
   "pdf_pages": "PDF 22–51"
  },
  "A-010": {
-  "path": "局部维度>级阶",
+  "path": "局部维度",
   "en": "Rank",
   "zh": "级阶",
   "constraint": "理论维度/单位说明；通常作为元数据，不作互斥话语功能标签",
@@ -130,7 +130,7 @@
   "pdf_pages": "PDF 22–51"
  },
  "A-011": {
-  "path": "词汇语法级阶",
+  "path": "局部维度>级阶>词汇语法级阶",
   "en": "Clause",
   "zh": "小句",
   "constraint": "理论维度/单位说明；通常作为元数据，不作互斥话语功能标签",
@@ -143,7 +143,7 @@
   "pdf_pages": "PDF 22–51"
  },
  "A-012": {
-  "path": "词汇语法级阶",
+  "path": "局部维度>级阶>词汇语法级阶",
   "en": "Group / phrase",
   "zh": "词组/短语",
   "constraint": "理论维度/单位说明；通常作为元数据，不作互斥话语功能标签",
@@ -156,7 +156,7 @@
   "pdf_pages": "PDF 22–51"
  },
  "A-013": {
-  "path": "词汇语法级阶",
+  "path": "局部维度>级阶>词汇语法级阶",
   "en": "Word / morpheme",
   "zh": "词/语素",
   "constraint": "理论维度/单位说明；通常作为元数据，不作互斥话语功能标签",
@@ -429,7 +429,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-004": {
-  "path": "活动>阐释",
+  "path": "语域变量>语场>活动>阐释",
   "en": "Expounding: explaining",
   "zh": "阐释：解释",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -442,7 +442,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-005": {
-  "path": "活动>阐释",
+  "path": "语域变量>语场>活动>阐释",
   "en": "Expounding: categorizing",
   "zh": "阐释：分类",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -455,7 +455,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-006": {
-  "path": "活动>报道",
+  "path": "语域变量>语场>活动>报道",
   "en": "Reporting: inventorying",
   "zh": "报道：清点",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -468,7 +468,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-007": {
-  "path": "活动>报道",
+  "path": "语域变量>语场>活动>报道",
   "en": "Reporting: surveying",
   "zh": "报道：概览",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -481,7 +481,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-008": {
-  "path": "活动>报道",
+  "path": "语域变量>语场>活动>报道",
   "en": "Reporting: chronicling",
   "zh": "报道：记述",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -494,7 +494,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-009": {
-  "path": "活动>再现",
+  "path": "语域变量>语场>活动>再现",
   "en": "Recreating: narrating",
   "zh": "再现：叙事",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -507,7 +507,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-010": {
-  "path": "活动>再现",
+  "path": "语域变量>语场>活动>再现",
   "en": "Recreating: dramatizing",
   "zh": "再现：戏剧化",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -520,7 +520,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-011": {
-  "path": "活动>分享",
+  "path": "语域变量>语场>活动>分享",
   "en": "Sharing experiences",
   "zh": "分享经历",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -533,7 +533,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-012": {
-  "path": "活动>分享",
+  "path": "语域变量>语场>活动>分享",
   "en": "Sharing values",
   "zh": "分享价值",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -546,7 +546,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-013": {
-  "path": "活动>行动",
+  "path": "语域变量>语场>活动>行动",
   "en": "Doing: directing",
   "zh": "行动：指挥",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -559,7 +559,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-014": {
-  "path": "活动>行动",
+  "path": "语域变量>语场>活动>行动",
   "en": "Doing: collaborating",
   "zh": "行动：协作",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -572,7 +572,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-015": {
-  "path": "活动>使能",
+  "path": "语域变量>语场>活动>使能",
   "en": "Enabling: instructing",
   "zh": "使能：指导操作",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -585,7 +585,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-016": {
-  "path": "活动>使能",
+  "path": "语域变量>语场>活动>使能",
   "en": "Enabling: regulating",
   "zh": "使能：规约",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -598,7 +598,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-017": {
-  "path": "活动>建议",
+  "path": "语域变量>语场>活动>建议",
   "en": "Recommending: advising",
   "zh": "建议：劝告",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -611,7 +611,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-018": {
-  "path": "活动>建议",
+  "path": "语域变量>语场>活动>建议",
   "en": "Recommending: promoting",
   "zh": "建议：推介",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -624,7 +624,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-019": {
-  "path": "活动>探讨",
+  "path": "语域变量>语场>活动>探讨",
   "en": "Exploring: reviewing",
   "zh": "探讨：评议",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -637,7 +637,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-020": {
-  "path": "活动>探讨",
+  "path": "语域变量>语场>活动>探讨",
   "en": "Exploring: arguing",
   "zh": "探讨：论辩",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -650,7 +650,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-021": {
-  "path": "媒介与轮次",
+  "path": "语域变量>语式>媒介与轮次",
   "en": "Spoken / written",
   "zh": "口语/书面",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -663,7 +663,7 @@
   "pdf_pages": "PDF 51–60"
  },
  "B-022": {
-  "path": "媒介与轮次",
+  "path": "语域变量>语式>媒介与轮次",
   "en": "Monologic / dialogic",
   "zh": "独白/对话",
   "constraint": "语场、语旨、语式并行；活动标签按片段判主类型，连续/混合情形写说明",
@@ -702,7 +702,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-003": {
-  "path": "经验主位",
+  "path": "主位结构>主位",
   "en": "Topical Theme",
   "zh": "话题/经验主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -715,7 +715,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-004": {
-  "path": "主位构成",
+  "path": "主位结构>主位>主位构成",
   "en": "Simple Theme",
   "zh": "单项主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -728,7 +728,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-005": {
-  "path": "主位构成",
+  "path": "主位结构>主位>主位构成",
   "en": "Multiple Theme",
   "zh": "多重主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -741,7 +741,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-006": {
-  "path": "语篇主位",
+  "path": "主位结构>主位>语篇主位",
   "en": "Continuative",
   "zh": "延续语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -754,7 +754,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-007": {
-  "path": "语篇主位",
+  "path": "主位结构>主位>语篇主位",
   "en": "Structural conjunction",
   "zh": "结构连接成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -767,7 +767,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-008": {
-  "path": "语篇主位",
+  "path": "主位结构>主位>语篇主位",
   "en": "Conjunctive Adjunct",
   "zh": "连接附加语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -780,7 +780,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-009": {
-  "path": "人际主位",
+  "path": "主位结构>主位>人际主位",
   "en": "Modal / comment Adjunct",
   "zh": "情态/评论主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -793,7 +793,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-010": {
-  "path": "人际主位",
+  "path": "主位结构>主位>人际主位",
   "en": "Vocative",
   "zh": "呼语主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -806,7 +806,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-011": {
-  "path": "人际主位",
+  "path": "主位结构>主位>人际主位",
   "en": "Finite verbal operator",
   "zh": "限定操作词主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -819,7 +819,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-012": {
-  "path": "主位标记性>陈述式",
+  "path": "主位结构>主位>主位标记性>陈述式",
   "en": "Unmarked declarative Theme",
   "zh": "无标记陈述主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -832,7 +832,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-013": {
-  "path": "主位标记性>陈述式",
+  "path": "主位结构>主位>主位标记性>陈述式",
   "en": "Marked declarative Theme",
   "zh": "有标记陈述主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -845,7 +845,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-014": {
-  "path": "疑问句主位",
+  "path": "主位结构>主位>疑问句主位",
   "en": "Wh- Theme",
   "zh": "疑问词主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -858,7 +858,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-015": {
-  "path": "祈使句主位",
+  "path": "主位结构>主位>祈使句主位",
   "en": "Imperative Theme",
   "zh": "祈使主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -871,7 +871,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-016": {
-  "path": "感叹句主位",
+  "path": "主位结构>主位>感叹句主位",
   "en": "Exclamative Theme",
   "zh": "感叹主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -884,7 +884,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-017": {
-  "path": "主位突出",
+  "path": "主位结构>主位>主位突出",
   "en": "Thematic equative",
   "zh": "主位等同式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -897,7 +897,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-018": {
-  "path": "主位突出",
+  "path": "主位结构>主位>主位突出",
   "en": "Predicated Theme",
   "zh": "主位述谓化/分裂结构",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -910,7 +910,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-019": {
-  "path": "主位突出",
+  "path": "主位结构>主位>主位突出",
   "en": "Theme predication versus thematic equative",
   "zh": "分裂式与等同式区分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -923,7 +923,7 @@
   "pdf_pages": "PDF 107–133"
  },
  "C-020": {
-  "path": "主位突出",
+  "path": "主位结构>主位>主位突出",
   "en": "Theme reprise / absolute Theme",
   "zh": "主位复现/独立主位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -949,7 +949,7 @@
   "pdf_pages": "PDF 133–152"
  },
  "C-022": {
-  "path": "信息结构",
+  "path": "信息结构>信息单位",
   "en": "Given",
   "zh": "已知信息",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -962,7 +962,7 @@
   "pdf_pages": "PDF 133–152"
  },
  "C-023": {
-  "path": "信息结构",
+  "path": "信息结构>信息单位",
   "en": "New",
   "zh": "新信息",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -975,7 +975,7 @@
   "pdf_pages": "PDF 133–152"
  },
  "C-024": {
-  "path": "信息焦点",
+  "path": "信息结构>信息单位>信息焦点",
   "en": "Unmarked focus",
   "zh": "无标记信息焦点",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -988,7 +988,7 @@
   "pdf_pages": "PDF 133–152"
  },
  "C-025": {
-  "path": "信息焦点",
+  "path": "信息结构>信息单位>信息焦点",
   "en": "Marked focus",
   "zh": "有标记信息焦点",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1209,7 +1209,7 @@
   "pdf_pages": "PDF 153–158"
  },
  "D-011": {
-  "path": "Mood结构",
+  "path": "典型限定小句的人际结构",
   "en": "Mood",
   "zh": "语气成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1222,7 +1222,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-012": {
-  "path": "Mood结构",
+  "path": "典型限定小句的人际结构>语气成分",
   "en": "Subject",
   "zh": "主语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1235,7 +1235,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-013": {
-  "path": "Mood结构",
+  "path": "典型限定小句的人际结构>语气成分",
   "en": "Finite",
   "zh": "限定成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1248,7 +1248,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-014": {
-  "path": "Residue结构",
+  "path": "典型限定小句的人际结构",
   "en": "Residue",
   "zh": "剩余成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1261,7 +1261,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-015": {
-  "path": "Residue结构",
+  "path": "典型限定小句的人际结构>剩余成分",
   "en": "Predicator",
   "zh": "述谓成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1274,7 +1274,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-016": {
-  "path": "Residue结构",
+  "path": "典型限定小句的人际结构>剩余成分",
   "en": "Complement",
   "zh": "补语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1297,7 +1297,10 @@
   "confusion": "介词短语可作参与者，不应一律归入此类。",
   "unit": "小句或语气成分",
   "reference": "§4.2–4.7；图4-13；表4-7–4-9；印刷页 139–200",
-  "pdf_pages": "PDF 158–219"
+  "pdf_pages": "PDF 158–219",
+  "other_paths": [
+   "典型限定小句的人际结构>剩余成分"
+  ]
  },
  "D-018": {
   "path": "附加语",
@@ -1352,7 +1355,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-022": {
-  "path": "语气类型",
+  "path": "语气类型>直陈",
   "en": "Indicative: declarative",
   "zh": "直陈：陈述式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1365,7 +1368,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-023": {
-  "path": "语气类型",
+  "path": "语气类型>直陈>疑问式",
   "en": "Interrogative: yes/no",
   "zh": "疑问：是非式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1378,7 +1381,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-024": {
-  "path": "语气类型",
+  "path": "语气类型>直陈>疑问式",
   "en": "Interrogative: wh-",
   "zh": "疑问：特指式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1404,7 +1407,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-026": {
-  "path": "语气细类",
+  "path": "语气类型>直陈>直陈：陈述式",
   "en": "Exclamative",
   "zh": "感叹式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1482,7 +1485,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-032": {
-  "path": "特殊Subject",
+  "path": "典型限定小句的人际结构>语气成分>主语>特殊Subject",
   "en": "Embedded clause as Subject",
   "zh": "嵌入小句作主语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1495,7 +1498,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "D-033": {
-  "path": "特殊Subject",
+  "path": "典型限定小句的人际结构>语气成分>主语>特殊Subject",
   "en": "Anticipatory it",
   "zh": "先行/预期it",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1521,7 +1524,7 @@
   "pdf_pages": "PDF 158–219"
  },
  "E-001": {
-  "path": "情态类型",
+  "path": "情态类型>情态化",
   "en": "Modalization: probability",
   "zh": "情态化：概率",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1534,7 +1537,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-002": {
-  "path": "情态类型",
+  "path": "情态类型>情态化",
   "en": "Modalization: usuality",
   "zh": "情态化：通常性",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1547,7 +1550,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-003": {
-  "path": "情态类型",
+  "path": "情态类型>意态调节",
   "en": "Modulation: obligation",
   "zh": "意态/调节：义务",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1560,7 +1563,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-004": {
-  "path": "情态类型",
+  "path": "情态类型>意态调节",
   "en": "Modulation: inclination",
   "zh": "意态/调节：意愿",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1677,7 +1680,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-013": {
-  "path": "语气评价>强度",
+  "path": "语气评价>强度>程度",
   "en": "Degree: total",
   "zh": "程度：完全",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1690,7 +1693,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-014": {
-  "path": "语气评价>强度",
+  "path": "语气评价>强度>程度",
   "en": "Degree: high",
   "zh": "程度：高",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1703,7 +1706,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-015": {
-  "path": "语气评价>强度",
+  "path": "语气评价>强度>程度",
   "en": "Degree: low",
   "zh": "程度：低",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1716,7 +1719,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-016": {
-  "path": "语气评价>反预期",
+  "path": "语气评价>强度>反预期",
   "en": "Counterexpectancy: exceeding",
   "zh": "反预期：超出",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1729,7 +1732,7 @@
   "pdf_pages": "PDF 191–212"
  },
  "E-017": {
-  "path": "语气评价>反预期",
+  "path": "语气评价>强度>反预期",
   "en": "Counterexpectancy: limiting",
   "zh": "反预期：限缩",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -1937,7 +1940,7 @@
   "pdf_pages": "PDF 203–212"
  },
  "E-033": {
-  "path": "评注附加语>命题评注>主体行为>典型性",
+  "path": "评注附加语>命题评注>主体行为",
   "en": "Typicality",
   "zh": "典型性",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -2895,7 +2898,7 @@
   "pdf_pages": "PDF 243–374"
  },
  "G-003": {
-  "path": "物质",
+  "path": "物质>范围角色",
   "en": "Scope: entity",
   "zh": "范围：实体",
   "constraint": "同一参与者可并标不同元功能；同一及物性配置内按实际角色判定",
@@ -2908,7 +2911,7 @@
   "pdf_pages": "PDF 243–374"
  },
  "G-004": {
-  "path": "物质",
+  "path": "物质>范围角色",
   "en": "Scope: process",
   "zh": "范围：过程",
   "constraint": "同一参与者可并标不同元功能；同一及物性配置内按实际角色判定",
@@ -3100,7 +3103,10 @@
   "confusion": "与物质Initiator依过程配置区分。",
   "unit": "参与者跨度",
   "reference": "§5.2–5.5、§5.7；表5-27、5-41；印刷页 224–355",
-  "pdf_pages": "PDF 243–374"
+  "pdf_pages": "PDF 243–374",
+  "other_paths": [
+   "关系过程>归属型>内涵型 ∧ 有赋予"
+  ]
  },
  "G-019": {
   "path": "关系过程>内涵型 ∧ 有赋予>识别型",
@@ -3113,7 +3119,10 @@
   "confusion": "不能从作者评价推断所有识别句均有Assigner。",
   "unit": "参与者跨度",
   "reference": "§5.2–5.5、§5.7；表5-27、5-41；印刷页 224–355",
-  "pdf_pages": "PDF 243–374"
+  "pdf_pages": "PDF 243–374",
+  "other_paths": [
+   "关系过程>识别型>内涵型 ∧ 有赋予"
+  ]
  },
  "G-020": {
   "path": "行为",
@@ -3493,7 +3502,7 @@
   "pdf_pages": "PDF 329–351"
  },
  "H-023": {
-  "path": "位置细化",
+  "path": "增强>位置>位置细化",
   "en": "Absolute / relative; rest / motion",
   "zh": "绝对/相对；静止/运动定位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3584,7 +3593,7 @@
   "pdf_pages": "PDF 351–374"
  },
  "I-007": {
-  "path": "语态",
+  "path": "施事性>有效/使动型>语态",
   "en": "Operative",
   "zh": "施动式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3597,7 +3606,7 @@
   "pdf_pages": "PDF 351–374"
  },
  "I-008": {
-  "path": "语态",
+  "path": "施事性>有效/使动型>语态",
   "en": "Receptive",
   "zh": "受动式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3610,7 +3619,7 @@
   "pdf_pages": "PDF 351–374"
  },
  "I-009": {
-  "path": "受动施事显现",
+  "path": "施事性>有效/使动型>语态>受动式",
   "en": "Agentive / non-agentive receptive",
   "zh": "有施事/无施事受动式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3675,7 +3684,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-002": {
-  "path": "名词组>指示",
+  "path": "词组类型>名词组>指示",
   "en": "Deictic: specific",
   "zh": "特指指示成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3688,7 +3697,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-003": {
-  "path": "名词组>指示",
+  "path": "词组类型>名词组>指示",
   "en": "Deictic: non-specific",
   "zh": "非特指指示成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3701,7 +3710,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-004": {
-  "path": "名词组>指示>特指指示成分>指示类型",
+  "path": "词组类型>名词组>指示>特指指示成分>指示类型",
   "en": "Demonstrative / possessive",
   "zh": "指示性/领属性",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3714,7 +3723,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-005": {
-  "path": "名词组>指示>非特指指示成分",
+  "path": "词组类型>名词组>指示>非特指指示成分",
   "en": "Total / partial; selective / non-selective",
   "zh": "指示范围与选择性",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3726,11 +3735,11 @@
   "reference": "§6.2；图6-2；表6-3",
   "pdf_pages": "PDF 380–415",
   "other_paths": [
-   "名词组>指示>特指指示成分>指示性 ∧ 陈示式"
+   "词组类型>名词组>指示>特指指示成分>指示性 ∧ 陈示式"
   ]
  },
  "J-006": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Post-Deictic",
   "zh": "后指示成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3743,7 +3752,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-007": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Numerative: quantitative",
   "zh": "数量成分：基数",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3756,7 +3765,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-008": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Numerative: ordinative",
   "zh": "数量成分：序数",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3769,7 +3778,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-009": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Epithet: experiential",
   "zh": "经验修饰语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3782,7 +3791,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-010": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Epithet: interpersonal",
   "zh": "人际修饰语",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3795,7 +3804,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-011": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Classifier",
   "zh": "分类成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3808,7 +3817,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-012": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Thing",
   "zh": "事物核心",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3821,7 +3830,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-013": {
-  "path": "经验结构",
+  "path": "词组类型>名词组>经验结构",
   "en": "Qualifier",
   "zh": "限定成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3834,7 +3843,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-014": {
-  "path": "逻辑结构",
+  "path": "词组类型>名词组>逻辑结构",
   "en": "Head",
   "zh": "核心",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3847,7 +3856,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-015": {
-  "path": "逻辑结构",
+  "path": "词组类型>名词组>逻辑结构",
   "en": "Premodifier / Postmodifier",
   "zh": "前修饰/后修饰",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3860,7 +3869,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-016": {
-  "path": "逻辑结构",
+  "path": "词组类型>名词组>逻辑结构",
   "en": "Submodification",
   "zh": "次级修饰",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3873,7 +3882,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-017": {
-  "path": "特殊结构",
+  "path": "词组类型>名词组>特殊结构",
   "en": "Measure expression",
   "zh": "量度表达",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3886,7 +3895,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-018": {
-  "path": "特殊结构",
+  "path": "词组类型>名词组>特殊结构",
   "en": "Facet expression",
   "zh": "侧面表达",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3899,7 +3908,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-019": {
-  "path": "人称与数",
+  "path": "词组类型>名词组",
   "en": "Person / number",
   "zh": "人称与数",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3912,7 +3921,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-020": {
-  "path": "指称范围",
+  "path": "词组类型>名词组>指称范围",
   "en": "Particular / general",
   "zh": "特定成员/一般类别",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3925,7 +3934,7 @@
   "pdf_pages": "PDF 380–415"
  },
  "J-021": {
-  "path": "动词组结构",
+  "path": "词组类型>动词组>限定、助动与事件",
   "en": "Finite",
   "zh": "限定成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3938,7 +3947,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-022": {
-  "path": "动词组结构",
+  "path": "词组类型>动词组>限定、助动与事件",
   "en": "Auxiliary",
   "zh": "助动成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3951,7 +3960,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-023": {
-  "path": "动词组结构",
+  "path": "词组类型>动词组>限定、助动与事件",
   "en": "Event",
   "zh": "事件成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3964,7 +3973,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-024": {
-  "path": "动词组>限定性",
+  "path": "词组类型>动词组",
   "en": "Finite / non-finite verbal group",
   "zh": "限定/非限定动词组",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3977,7 +3986,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-025": {
-  "path": "动词组>限定性>非限定>体",
+  "path": "词组类型>动词组>限定/非限定动词组>非限定>体",
   "en": "Perfective / imperfective",
   "zh": "完整体/非完整体",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -3990,7 +3999,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-026": {
-  "path": "动词组>限定性>非限定>不定式",
+  "path": "词组类型>动词组>限定/非限定动词组>非限定>不定式",
   "en": "To / zero infinitive",
   "zh": "带to/零不定式",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4003,7 +4012,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-027": {
-  "path": "时态指示",
+  "path": "词组类型>动词组>时态系统>时态指示",
   "en": "Primary tense: past / present / future",
   "zh": "基本时态：过去/现在/将来",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4016,7 +4025,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-028": {
-  "path": "次级时态",
+  "path": "词组类型>动词组>时态系统>次级时态",
   "en": "Present in ...",
   "zh": "参照时中的现在",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4029,7 +4038,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-029": {
-  "path": "次级时态",
+  "path": "词组类型>动词组>时态系统>次级时态",
   "en": "Past in ...",
   "zh": "参照时之前",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4042,7 +4051,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-030": {
-  "path": "次级时态",
+  "path": "词组类型>动词组>时态系统>次级时态",
   "en": "Future in ...",
   "zh": "参照时之后",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4055,7 +4064,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-031": {
-  "path": "时态系统",
+  "path": "词组类型>动词组>时态系统",
   "en": "Serial tense recursion",
   "zh": "连续时态递归",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4068,7 +4077,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-032": {
-  "path": "时态系统",
+  "path": "词组类型>动词组>时态系统",
   "en": "System I / II / III",
   "zh": "三套时态系统",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4081,7 +4090,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-033": {
-  "path": "动词组>语态",
+  "path": "词组类型>动词组",
   "en": "Active / passive",
   "zh": "主动/被动",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4094,7 +4103,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-034": {
-  "path": "动词组>语态>被动",
+  "path": "词组类型>动词组>主动/被动>被动",
   "en": "Neutral / mutative",
   "zh": "中性/变化型被动",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4107,7 +4116,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-035": {
-  "path": "对比",
+  "path": "词组类型>动词组>对比",
   "en": "Contrast in deixis / polarity",
   "zh": "指示/极性对比",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4120,7 +4129,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-036": {
-  "path": "省略",
+  "path": "词组类型>动词组>省略",
   "en": "Lexical / operator ellipsis",
   "zh": "词汇/操作词省略",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4133,7 +4142,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-037": {
-  "path": "词汇结构",
+  "path": "词组类型>动词组>词汇结构",
   "en": "Phrasal verb",
   "zh": "短语动词",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4146,7 +4155,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-038": {
-  "path": "词汇结构",
+  "path": "词组类型>动词组>词汇结构",
   "en": "Stretched verb construction",
   "zh": "伸展动词结构",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4159,7 +4168,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-039": {
-  "path": "其他词组",
+  "path": "词组类型",
   "en": "Adverbial group",
   "zh": "副词组",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4172,7 +4181,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-040": {
-  "path": "其他词组",
+  "path": "词组类型",
   "en": "Conjunction group",
   "zh": "连词组",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4185,7 +4194,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-041": {
-  "path": "其他词组",
+  "path": "词组类型",
   "en": "Preposition group",
   "zh": "介词组",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4211,7 +4220,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "J-043": {
-  "path": "短语结构",
+  "path": "短语>介词短语",
   "en": "Minor Process / Range",
   "zh": "小型过程/范围",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -4237,7 +4246,7 @@
   "pdf_pages": "PDF 415–446"
  },
  "JT-001": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "future",
   "zh": "将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4250,7 +4259,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-002": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "future in future",
   "zh": "将来中的将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4263,7 +4272,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-003": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "present in future",
   "zh": "将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4276,7 +4285,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-004": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "past in future",
   "zh": "将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4289,7 +4298,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-005": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "present in future in future",
   "zh": "将来中的将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4302,7 +4311,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-006": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "past in future in future",
   "zh": "将来中的将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4315,7 +4324,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-007": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "present in past in future in future",
   "zh": "将来中的将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4328,7 +4337,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-008": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "future in past in future",
   "zh": "将来中的过去中的将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4341,7 +4350,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-009": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "present in past in future",
   "zh": "将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4354,7 +4363,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-010": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "present in future in past in future",
   "zh": "将来中的过去中的将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4367,7 +4376,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-011": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "past in future in past in future",
   "zh": "将来中的过去中的将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4380,7 +4389,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-012": {
-  "path": "System I>将来",
+  "path": "System I>首选将来",
   "en": "present in past in future in past in future",
   "zh": "将来中的过去中的将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4393,7 +4402,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-013": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present",
   "zh": "现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4406,7 +4415,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-014": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "future in present",
   "zh": "现在中的将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4419,7 +4428,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-015": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present in present",
   "zh": "现在中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4432,7 +4441,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-016": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "past in present",
   "zh": "现在中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4445,7 +4454,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-017": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present in future in present",
   "zh": "现在中的将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4458,7 +4467,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-018": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "past in future in present",
   "zh": "现在中的将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4471,7 +4480,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-019": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present in past in future in present",
   "zh": "现在中的将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4484,7 +4493,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-020": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "future in past in present",
   "zh": "现在中的过去中的将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4497,7 +4506,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-021": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present in past in present",
   "zh": "现在中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4510,7 +4519,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-022": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present in future in past in present",
   "zh": "现在中的过去中的将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4523,7 +4532,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-023": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "past in future in past in present",
   "zh": "现在中的过去中的将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4536,7 +4545,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-024": {
-  "path": "System I>现在",
+  "path": "System I>首选现在",
   "en": "present in past in future in past in present",
   "zh": "现在中的过去中的将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4549,7 +4558,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-025": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "past",
   "zh": "过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4562,7 +4571,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-026": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "future in past",
   "zh": "过去中的将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4575,7 +4584,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-027": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "present in past",
   "zh": "过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4588,7 +4597,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-028": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "past in past",
   "zh": "过去中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4601,7 +4610,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-029": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "present in future in past",
   "zh": "过去中的将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4614,7 +4623,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-030": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "past in future in past",
   "zh": "过去中的将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4627,7 +4636,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-031": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "present in past in future in past",
   "zh": "过去中的将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4640,7 +4649,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-032": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "future in past in past",
   "zh": "过去中的过去中的将来",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4653,7 +4662,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-033": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "present in past in past",
   "zh": "过去中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4666,7 +4675,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-034": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "present in future in past in past",
   "zh": "过去中的过去中的将来中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4679,7 +4688,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-035": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "past in future in past in past",
   "zh": "过去中的过去中的将来中的过去",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -4692,7 +4701,7 @@
   "pdf_pages": "PDF 417–428"
  },
  "JT-036": {
-  "path": "System I>过去",
+  "path": "System I>首选过去",
   "en": "present in past in future in past in past",
   "zh": "过去中的过去中的将来中的过去中的现在",
   "constraint": "同一动词组选择实际组合；不把内部层次重复计为多个动词组",
@@ -5261,7 +5270,10 @@
   "confusion": "不是同一说话者未加框架的直接命令。",
   "unit": "投射联结或嵌入内容",
   "reference": "§7.5；表7-17、7-18、7-25–7-29；印刷页 508–549",
-  "pdf_pages": "PDF 527–568"
+  "pdf_pages": "PDF 527–568",
+  "other_paths": [
+   "投射方式>并列引述>言辞投射"
+  ]
  },
  "L-006": {
   "path": "投射层次>言辞投射>转述",
@@ -5274,7 +5286,10 @@
   "confusion": "被投射内容不同于Verbiage名词组。",
   "unit": "投射联结或嵌入内容",
   "reference": "§7.5；表7-17、7-18、7-25–7-29；印刷页 508–549",
-  "pdf_pages": "PDF 527–568"
+  "pdf_pages": "PDF 527–568",
+  "other_paths": [
+   "投射方式>主从转述>言辞投射"
+  ]
  },
  "L-007": {
   "path": "投射层次>思想投射>引述",
@@ -5287,7 +5302,10 @@
   "confusion": "原书认为此组合相对少见，不应预先禁用。",
   "unit": "投射联结或嵌入内容",
   "reference": "§7.5；表7-17、7-18、7-25–7-29；印刷页 508–549",
-  "pdf_pages": "PDF 527–568"
+  "pdf_pages": "PDF 527–568",
+  "other_paths": [
+   "投射方式>并列引述>思想投射"
+  ]
  },
  "L-008": {
   "path": "投射层次>思想投射>转述",
@@ -5300,7 +5318,10 @@
   "confusion": "与事实Phenomenon区分。",
   "unit": "投射联结或嵌入内容",
   "reference": "§7.5；表7-17、7-18、7-25–7-29；印刷页 508–549",
-  "pdf_pages": "PDF 527–568"
+  "pdf_pages": "PDF 527–568",
+  "other_paths": [
+   "投射方式>主从转述>思想投射"
+  ]
  },
  "L-009": {
   "path": "投射言语功能>主要小句",
@@ -5339,7 +5360,10 @@
   "confusion": "不能自由转成普通间接报告。",
   "unit": "投射联结或嵌入内容",
   "reference": "§7.5；表7-17、7-18、7-25–7-29；印刷页 508–549",
-  "pdf_pages": "PDF 527–568"
+  "pdf_pages": "PDF 527–568",
+  "other_paths": [
+   "投射方式>并列引述>言辞投射>小型话语"
+  ]
  },
  "L-012": {
   "path": "混合方式",
@@ -5381,7 +5405,7 @@
   "pdf_pages": "PDF 527–568"
  },
  "L-015": {
-  "path": "事实环境",
+  "path": "事实>事实小句>事实环境",
   "en": "Fact as Phenomenon",
   "zh": "事实作现象",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5394,7 +5418,7 @@
   "pdf_pages": "PDF 527–568"
  },
  "L-016": {
-  "path": "事实环境",
+  "path": "事实>事实小句>事实环境",
   "en": "Fact as Subject / Attribute-related",
   "zh": "事实作主语等",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5537,7 +5561,7 @@
   "pdf_pages": "PDF 576–585"
  },
  "M-009": {
-  "path": "详述>时间相位",
+  "path": "主从>动词组>扩展>详述>时间相位",
   "en": "Durative",
   "zh": "持续",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5550,7 +5574,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-010": {
-  "path": "详述>时间相位",
+  "path": "主从>动词组>扩展>详述>时间相位",
   "en": "Inceptive / conclusive",
   "zh": "起始/终止",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5563,7 +5587,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-011": {
-  "path": "详述>时间相位",
+  "path": "主从>动词组>扩展>详述>时间相位",
   "en": "Inceptive-durative",
   "zh": "开始并持续",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5576,7 +5600,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-012": {
-  "path": "详述>现实相位",
+  "path": "主从>动词组>扩展>详述>现实相位",
   "en": "Apparent",
   "zh": "表象",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5589,7 +5613,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-013": {
-  "path": "详述>现实相位",
+  "path": "主从>动词组>扩展>详述>现实相位",
   "en": "Realized",
   "zh": "实现/证实",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5602,7 +5626,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-014": {
-  "path": "延伸>尝试",
+  "path": "主从>动词组>扩展>延伸>尝试与成败",
   "en": "Conative",
   "zh": "尝试",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5615,7 +5639,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-015": {
-  "path": "延伸>尝试",
+  "path": "主从>动词组>扩展>延伸>尝试与成败",
   "en": "Reussive",
   "zh": "成败",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5628,7 +5652,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-016": {
-  "path": "延伸>潜能",
+  "path": "主从>动词组>扩展>延伸>潜能",
   "en": "Potential",
   "zh": "具备能力",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5641,7 +5665,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-017": {
-  "path": "延伸>潜能",
+  "path": "主从>动词组>扩展>延伸>潜能",
   "en": "Achieval",
   "zh": "获得能力",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5654,7 +5678,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-018": {
-  "path": "增强>调节",
+  "path": "主从>动词组>扩展>增强>调节",
   "en": "Time",
   "zh": "时间调节",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5667,7 +5691,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-019": {
-  "path": "增强>调节",
+  "path": "主从>动词组>扩展>增强>调节",
   "en": "Manner: quality",
   "zh": "方式性质调节",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5680,7 +5704,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-020": {
-  "path": "增强>调节",
+  "path": "主从>动词组>扩展>增强>调节",
   "en": "Cause: reason",
   "zh": "原因调节",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5693,7 +5717,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-021": {
-  "path": "增强>调节",
+  "path": "主从>动词组>扩展>增强>调节",
   "en": "Cause: purpose",
   "zh": "目的调节",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5706,7 +5730,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-022": {
-  "path": "增强>调节",
+  "path": "主从>动词组>扩展>增强>调节",
   "en": "Contingency: concession",
   "zh": "让步调节",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5719,7 +5743,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-023": {
-  "path": "增强>调节",
+  "path": "主从>动词组>扩展>增强>调节",
   "en": "Accompaniment",
   "zh": "伴随调节",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5732,7 +5756,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-024": {
-  "path": "使动>详述",
+  "path": "主从>动词组>使动>详述",
   "en": "Causative phase",
   "zh": "使动相位",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5745,7 +5769,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-025": {
-  "path": "使动>延伸",
+  "path": "主从>动词组>使动>延伸",
   "en": "Causative conation / potentiality",
   "zh": "使动尝试/潜能",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5758,7 +5782,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-026": {
-  "path": "使动>增强",
+  "path": "主从>动词组>使动>增强",
   "en": "Agency: high",
   "zh": "高强度使动",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5771,7 +5795,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-027": {
-  "path": "使动>增强",
+  "path": "主从>动词组>使动>增强",
   "en": "Agency: median",
   "zh": "中强度使动",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5784,7 +5808,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-028": {
-  "path": "使动>增强",
+  "path": "主从>动词组>使动>增强",
   "en": "Agency: low",
   "zh": "低强度使动",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5797,7 +5821,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-029": {
-  "path": "使动>增强",
+  "path": "主从>动词组>使动>增强",
   "en": "Causative reason",
   "zh": "原因型使动",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5810,7 +5834,7 @@
   "pdf_pages": "PDF 586–602"
  },
  "M-030": {
-  "path": "思想提议",
+  "path": "主从>动词组>投射>思想提议",
   "en": "Desideration",
   "zh": "欲望",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5823,7 +5847,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-031": {
-  "path": "思想提议",
+  "path": "主从>动词组>投射>思想提议",
   "en": "Intention: resolving / considering",
   "zh": "意图：决定/考虑",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5836,7 +5860,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-032": {
-  "path": "思想提议",
+  "path": "主从>动词组>投射>思想提议",
   "en": "Expectation",
   "zh": "期待",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5849,7 +5873,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-033": {
-  "path": "思想提议",
+  "path": "主从>动词组>投射>思想提议",
   "en": "Need",
   "zh": "需要",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5862,7 +5886,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-034": {
-  "path": "思想提议",
+  "path": "主从>动词组>投射>思想提议",
   "en": "Fear",
   "zh": "惧怕",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5875,7 +5899,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-035": {
-  "path": "言辞提议",
+  "path": "主从>动词组>投射>言辞提议",
   "en": "Demand",
   "zh": "请求",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5888,7 +5912,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-036": {
-  "path": "言辞提议",
+  "path": "主从>动词组>投射>言辞提议",
   "en": "Consent",
   "zh": "同意/拒绝",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5901,7 +5925,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-037": {
-  "path": "言辞提议",
+  "path": "主从>动词组>投射>言辞提议",
   "en": "Promise",
   "zh": "承诺/威胁",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5914,7 +5938,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-038": {
-  "path": "思想命题",
+  "path": "主从>动词组>投射>思想命题",
   "en": "Pretence",
   "zh": "假装",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5927,7 +5951,7 @@
   "pdf_pages": "PDF 603–611"
  },
  "M-039": {
-  "path": "言辞命题",
+  "path": "主从>动词组>投射>言辞命题",
   "en": "Claim / hearsay",
   "zh": "声称/传闻",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -5979,7 +6003,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-004": {
-  "path": "详述>同位",
+  "path": "连接类型>详述>同位",
   "en": "Expository",
   "zh": "重述",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -5992,7 +6016,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-005": {
-  "path": "详述>同位",
+  "path": "连接类型>详述>同位",
   "en": "Exemplifying",
   "zh": "举例",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6005,7 +6029,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-006": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Corrective",
   "zh": "修正",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6018,7 +6042,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-007": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Distractive",
   "zh": "插说",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6031,7 +6055,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-008": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Dismissive",
   "zh": "搁置",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6044,7 +6068,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-009": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Particularizing",
   "zh": "特别指出",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6057,7 +6081,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-010": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Resumptive",
   "zh": "恢复",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6070,7 +6094,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-011": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Summative",
   "zh": "总结",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6083,7 +6107,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-012": {
-  "path": "详述>澄清",
+  "path": "连接类型>详述>澄清",
   "en": "Verificative / verifactive",
   "zh": "核实",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6096,7 +6120,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-013": {
-  "path": "延伸>增加",
+  "path": "连接类型>延伸>增加",
   "en": "Additive: positive",
   "zh": "肯定附加",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6109,7 +6133,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-014": {
-  "path": "延伸>增加",
+  "path": "连接类型>延伸>增加",
   "en": "Additive: negative",
   "zh": "否定附加",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6122,7 +6146,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-015": {
-  "path": "延伸>对立",
+  "path": "连接类型>延伸>增加",
   "en": "Adversative",
   "zh": "对立",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6135,7 +6159,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-016": {
-  "path": "延伸>变更",
+  "path": "连接类型>延伸>变更",
   "en": "Replacive",
   "zh": "替换",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6148,7 +6172,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-017": {
-  "path": "延伸>变更",
+  "path": "连接类型>延伸>变更",
   "en": "Subtractive",
   "zh": "排除",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6161,7 +6185,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-018": {
-  "path": "延伸>变更",
+  "path": "连接类型>延伸>变更",
   "en": "Alternative",
   "zh": "备选",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6174,7 +6198,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-019": {
-  "path": "增强>时间简单",
+  "path": "连接类型>增强>时间简单",
   "en": "Following",
   "zh": "后续",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6187,7 +6211,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-020": {
-  "path": "增强>时间简单",
+  "path": "连接类型>增强>时间简单",
   "en": "Simultaneous",
   "zh": "同时",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6200,7 +6224,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-021": {
-  "path": "增强>时间简单",
+  "path": "连接类型>增强>时间简单",
   "en": "Preceding",
   "zh": "此前",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6213,7 +6237,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-022": {
-  "path": "增强>时间简单",
+  "path": "连接类型>增强>时间简单",
   "en": "Conclusive",
   "zh": "终结",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6226,7 +6250,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-023": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Immediate",
   "zh": "立即",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6239,7 +6263,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-024": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Interrupted",
   "zh": "间隔后",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6252,7 +6276,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-025": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Repetitive",
   "zh": "重复场合",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6265,7 +6289,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-026": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Specific",
   "zh": "特定间隔/时点",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6278,7 +6302,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-027": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Durative",
   "zh": "持续期间",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6291,7 +6315,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-028": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Terminal",
   "zh": "直到终点",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6304,7 +6328,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-029": {
-  "path": "增强>时间复杂",
+  "path": "连接类型>增强>时间复杂",
   "en": "Punctiliar",
   "zh": "特定瞬间",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6317,7 +6341,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-030": {
-  "path": "增强>方式",
+  "path": "连接类型>增强>方式",
   "en": "Comparison: positive",
   "zh": "正向比较",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6330,7 +6354,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-031": {
-  "path": "增强>方式",
+  "path": "连接类型>增强>方式",
   "en": "Comparison: negative",
   "zh": "差异比较",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6343,7 +6367,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-032": {
-  "path": "增强>方式",
+  "path": "连接类型>增强>方式",
   "en": "Means",
   "zh": "手段",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6356,7 +6380,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-033": {
-  "path": "增强>因果",
+  "path": "连接类型>增强>因果",
   "en": "General causal",
   "zh": "一般因果",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6369,7 +6393,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-034": {
-  "path": "增强>因果",
+  "path": "连接类型>增强>因果",
   "en": "Result",
   "zh": "结果",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6382,7 +6406,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-035": {
-  "path": "增强>因果",
+  "path": "连接类型>增强>因果",
   "en": "Reason",
   "zh": "理由/原因",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6395,7 +6419,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-036": {
-  "path": "增强>因果",
+  "path": "连接类型>增强>因果",
   "en": "Purpose",
   "zh": "目的",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6408,7 +6432,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-037": {
-  "path": "增强>条件",
+  "path": "连接类型>增强>条件",
   "en": "Positive",
   "zh": "肯定条件",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6421,7 +6445,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-038": {
-  "path": "增强>条件",
+  "path": "连接类型>增强>条件",
   "en": "Negative",
   "zh": "否定条件",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6434,7 +6458,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-039": {
-  "path": "增强>条件",
+  "path": "连接类型>增强>条件",
   "en": "Concessive",
   "zh": "让步",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6447,7 +6471,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-040": {
-  "path": "增强>事项",
+  "path": "连接类型>增强>事项",
   "en": "Respective: positive",
   "zh": "同一事项/方面",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6460,7 +6484,7 @@
   "pdf_pages": "PDF 612–641"
  },
  "N-041": {
-  "path": "增强>事项",
+  "path": "连接类型>增强>事项",
   "en": "Respective: negative",
   "zh": "其他事项/方面",
   "constraint": "每条衔接边选末级连接类型并另选内部/外部取向；同词不固定对应单一代码",
@@ -6486,7 +6510,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-002": {
-  "path": "指向位置",
+  "path": "指向位置>内指",
   "en": "Endophora: anaphora",
   "zh": "内指：前文照应",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -6499,7 +6523,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-003": {
-  "path": "指向位置",
+  "path": "指向位置>内指",
   "en": "Endophora: cataphora",
   "zh": "内指：后文照应",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -6551,7 +6575,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-007": {
-  "path": "比较照应>一般",
+  "path": "指称形式>比较照应>一般",
   "en": "Identity",
   "zh": "同一",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -6564,7 +6588,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-008": {
-  "path": "比较照应>一般",
+  "path": "指称形式>比较照应>一般",
   "en": "Similarity",
   "zh": "相似",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -6577,7 +6601,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-009": {
-  "path": "比较照应>一般",
+  "path": "指称形式>比较照应>一般",
   "en": "Difference",
   "zh": "差异",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -6590,7 +6614,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-010": {
-  "path": "比较照应>特殊",
+  "path": "指称形式>比较照应>特殊",
   "en": "Quantity",
   "zh": "数量比较",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -6603,7 +6627,7 @@
   "pdf_pages": "PDF 642–654"
  },
  "O-011": {
-  "path": "比较照应>特殊",
+  "path": "指称形式>比较照应>特殊",
   "en": "Quality",
   "zh": "性质比较",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7110,7 +7134,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-014": {
-  "path": "人际隐喻",
+  "path": "人际隐喻>语气隐喻",
   "en": "Proposal as proposition",
   "zh": "提议实现为命题",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7149,7 +7173,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-017": {
-  "path": "序列>单边降阶",
+  "path": "语义级阶>序列>单边降阶",
   "en": "Expansion: one figure as circumstance",
   "zh": "一图式降为环境",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7162,7 +7186,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-018": {
-  "path": "序列>单边降阶",
+  "path": "语义级阶>序列>单边降阶",
   "en": "Projection: figure as Range",
   "zh": "投射内容降为范围",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7175,7 +7199,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-019": {
-  "path": "序列>双边降阶",
+  "path": "语义级阶>序列>双边降阶",
   "en": "Relator as Process",
   "zh": "关系实现为过程",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7188,7 +7212,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-020": {
-  "path": "序列>双边降阶",
+  "path": "语义级阶>序列>双边降阶",
   "en": "Relator as Thing",
   "zh": "关系实现为事物",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7201,7 +7225,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-021": {
-  "path": "序列>名词组内",
+  "path": "语义级阶>序列>名词组内",
   "en": "Sequence within nominal group",
   "zh": "序列压缩进名词组",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7214,7 +7238,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-022": {
-  "path": "图式>过程替换",
+  "path": "语义级阶>图式/事件构型>过程替换",
   "en": "Figure repackaged in clause",
   "zh": "图式重新包装为小句",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7227,7 +7251,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-023": {
-  "path": "元素>过程",
+  "path": "语义级阶>元素>过程",
   "en": "Process to Thing",
   "zh": "过程转为事物",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7240,7 +7264,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-024": {
-  "path": "元素>性质",
+  "path": "语义级阶>元素>性质",
   "en": "Quality to Thing",
   "zh": "性质转为事物",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7253,7 +7277,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-025": {
-  "path": "元素>参与者",
+  "path": "语义级阶>元素>参与者",
   "en": "Participant to Modifier",
   "zh": "参与者转为修饰成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",
@@ -7266,7 +7290,7 @@
   "pdf_pages": "PDF 717–750"
  },
  "Q-026": {
-  "path": "元素>环境",
+  "path": "语义级阶>元素>环境",
   "en": "Circumstance to Modifier",
   "zh": "环境转为修饰成分",
   "constraint": "同一系统的末级选择通常互斥；不同系统可并标",

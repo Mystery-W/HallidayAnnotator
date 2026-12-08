@@ -21,6 +21,8 @@ class HierarchyTests(unittest.TestCase):
         taxis = network["children"][0]
         self.assertIn("M-006",taxis["children"][0]["codes"])
         self.assertNotIn("M-006",taxis["children"][1]["codes"])
+        self.assertEqual([n["label"] for n in taxis["children"][1]["children"]],
+                         ["非使动构式", "使动"])
 
     def test_clause_complex_expansion_paths(self) -> None:
         """Keep all three types under expansion and distinguish embedded clauses and recursion."""
@@ -39,6 +41,51 @@ class HierarchyTests(unittest.TestCase):
         self.assertEqual(codes["K-011"]["path"], "结构递归")
         for number in range(34, 39):
             self.assertTrue(codes[f"K-{number:03d}"]["path"].startswith("降阶／嵌入>"))
+
+    def test_shared_labels_identify_a_single_choice_or_a_documented_intersection(self) -> None:
+        """Detect a coded option whose children accidentally start under a second parent.
+
+        L crosses level with mode. M reuses logical relations at different ranks,
+        taxis values and causation choices. K reuses expansion under embedding,
+        and parataxis can intersect elaboration.
+        """
+        branches, choices = {}, {}
+        for code, row in catalogue().items():
+            family = code.split("-")[0]
+            for path in (row["path"], *row.get("other_paths", [])):
+                parts = path.split(">")
+                for depth, label in enumerate(parts, 1):
+                    branches.setdefault((family, label), set()).add(tuple(parts[:depth]))
+                choices.setdefault((family, row["zh"]), set()).add((*parts, row["zh"]))
+        exceptions = {
+            ("K", "详述"), ("K", "增强"), ("K", "并列"),
+            ("L", "言辞投射"), ("L", "思想投射"),
+            ("M", "延伸"), ("M", "增强"), ("M", "投射"),
+        }
+        remaining = {key for key in branches.keys() & choices.keys()
+                     if branches[key] - choices[key]}
+        self.assertEqual(remaining, exceptions)
+
+    def test_rank_and_entry_conditions(self) -> None:
+        """Guard near-synonyms, joint entries, and the special locative receptive."""
+        codes = catalogue()
+        def under(child: str, parent: str) -> bool:
+            """Compare whole segments so similarly named choices stay distinct."""
+            ancestor = codes[parent]["path"] + ">" + codes[parent]["zh"]
+            path = codes[child]["path"]
+            return path == ancestor or path.startswith(ancestor + ">")
+        for child, parent in [("B-005","B-001"), ("C-024","C-021"), ("D-013","D-011"),
+                              ("D-032","D-012"), ("I-009","I-008"), ("I-008","I-006"),
+                              ("J-002","J-001"), ("J-025","J-024"), ("J-034","J-033"),
+                              ("J-043","J-042"), ("L-015","L-014"), ("Q-023","Q-005")]:
+            with self.subTest(child=child):
+                self.assertTrue(under(child,parent))
+        self.assertFalse(under("I-010","I-006"))
+        self.assertNotEqual(codes["J-013"]["path"], codes["J-021"]["path"])
+        self.assertEqual(codes["N-013"]["path"], codes["N-015"]["path"])
+        for code in ("F-021","F-027","F-028","G-018","G-019","J-005","D-017",
+                     "L-005","L-006","L-007","L-008","L-011"):
+            self.assertEqual(len(codes[code]["other_paths"]),1,code)
 
     def test_licensed_outputs(self):
         """Retain the J-005 ID and surface spelling while recording which entry was actually used."""

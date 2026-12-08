@@ -24,9 +24,9 @@ TABLES = {
 MAP_SOURCES = {
 "overview":"t1-4 t2-7","speech":"t4-1 t4-2 f4-1 f4-3 f4-10 f4-12 f4-13","mood":"f4-24 f4-13 f4-25 f4-26 t4-10",
 "modality":"f4-23 f10-5 f10-7 t10-8 t10-9","comment":"f4-26 t4-10 t4-14","process":"f5-4 f5-46 t5-12",
-"agency":"f5-41 f5-46","theme":"f3-12 t3-2","groups":"f6-1 f6-19 t6-13 t6-15 t8-1","complex":"f7-3 f7-19 t7-17 t7-12",
+"agency":"f5-41 f5-42 f5-46","theme":"f3-12 t3-2","groups":"f6-1 f6-19 t6-13 t6-15 t8-1","complex":"f7-3 f7-19 t7-17 t7-12",
 "cohesion":"f9-2 f9-3 t9-5 t9-6 t9-8 t9-14 t9-17","metaphor":"f10-2 f10-5 f10-7 t10-8 t10-9","appraisal":""}
-MAP_SOURCES.update(moodadj="f4-25 t4-11 t4-12 t4-13",material="f5-10 t5-5",mental="f5-16",relation="f5-17 f5-22 t5-12",determination="f6-2 t6-3",projection="f7-19 t7-17 t7-18",vgcomplex="f8-15 t8-1")
+MAP_SOURCES.update(moodadj="f4-25 t4-11 t4-12 t4-13",material="f5-10 t5-5",mental="f5-16",relation="f5-17 f5-22 t5-12",determination="f6-2 t6-3",projection="f7-19 t7-17 t7-18",vgcomplex="f8-15 t8-1 t8-6 f8-11")
 R_TESTS="定位调核并听取音高从核部向低处移动。|从调核听辨向较高音区的移动。|比较核后低平延续与小幅上扬。|在同一轮廓中依次记录下降和回升。|沿同一调核记录先升后降的转折。|定位前后两个突显音节，分别记录降与低平或低升。|定位前后两个突显音节，分别记录升降与低平或低升。|将陈述式与核部的无标记调型对读。|结合转折处和前后话轮，判断哪项断言附带保留。|定位重申同一断言的语段并听取调核。|核对陈述措辞怎样借语调向听者试探确认。|结合前一发言定位遭到抗议的内容，比较调型。|先定位待填的 WH 项，再记录其所在调群。|将试探的信息请求与同一问句的无标记读法对照。|定位重现前文的 WH 项并记录突显。|用录音对照是非问的未标记调型。|从话轮中辨认催促立即回答的位置并听核部变化。|固定祈使措辞，比较调型怎样体现命令。|观察邀请接受的行动并听取祈使措辞的调型。|定位请求中被突显的极性并结合核重音判断。|结合请求的重复、话轮与核部音高解释恳求读法。".split("|")
 # Explain the specific spans in these catalogue examples; all explanations are editorial.
 EXAMPLE_NOTES = {

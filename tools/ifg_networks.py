@@ -101,7 +101,7 @@ def create_maps():
             enter("存在 existential",leaf("存在者","G-026"),codes="F-006")),
         group("环境成分 · 依具体构型出现",*items("范围与位置|H-001 H-004 H-005\n方式、原因与条件|H-006 H-010 H-013\n伴随、角色、事项与角度|H-016 H-018 H-020 H-021")),
         jump("同一构型的作格解释","agency")))
-    put("agency","施事性与语态","图5-41、5-46；§5.7","从过程赖以实现的中介出发，观察是否另设外部施事；语态选择将作格角色映射到人际结构中的主语等成分。",choice("施事性 AGENCY",
+    put("agency","施事性与语态","图5-41、5-42、5-46；§5.7","图5-41 在有效型下区分施动与受动，再区分施事是否显现。环境受动另见图5-42：地点等环境可作主语，这种构式也见于中动小句。",choice("施事性 AGENCY",
         choice("中动 middle",leaf("无范围成分 non-ranged"),leaf("带范围成分 ranged","I-003"),codes="I-005 I-001"),
         choice("有效 effective",leaf("施动 operative","I-007 I-002 I-001","施事通常作主语，中介作补语。"),choice("受动 receptive",leaf("施事隐去","I-009 I-001"),leaf("施事显现","I-009 I-002 I-001","中介作主语，施事可用 by 短语体现。"),codes="I-008"),codes="I-006")))
     put("theme","主位与信息","图3-12；§3.1–3.9","区分小句的消息出发点与信息单位的重心。语篇、人际主位均可在首个经验成分之前出现。",group("小句作为消息",
@@ -178,9 +178,20 @@ def create_maps():
             choice("思想 idea",enter("引述",leaf("引述思想","L-007"),codes="L-003"),enter("转述",leaf("转述思想","L-008"),codes="L-004"),codes="L-002")),
         group("被投射的言语功能",choice("主要小句",leaf("命题","L-009"),leaf("提议","L-010")),
               leaf("小型话语 · 限于言辞引述","L-011",note="表7-18 的小型话语只占言辞引述一格。")),codes="K-007"))
-    put("vgcomplex","动词组复合","图8-15；表8-1；第8章","先确定组级联结的依存，再考察在组级实现的扩展或投射。相位表达使后一个行动呈现开始、持续或显现等意义。",parallel("动词组复合体",
-        choice("依存地位",leaf("并列 · 共享小句位置","M-006"),leaf("主从 · 如持续相位","M-009")),choice("逻辑语义",choice("扩展",group("详述 · 相位",leaf("时间相位","M-009 M-010 M-011"),leaf("现实性相位","M-012 M-013")),group("延伸 · 尝试与能力",leaf("尝试／达成","M-014 M-015"),leaf("能力／获得能力","M-016 M-017")),group("增强 · 调节",leaf("时间与方式","M-018 M-019"),leaf("原因与伴随","M-020 M-023"))),
-        group("投射",leaf("思想与言辞","M-030 M-035"),leaf("提议与命题","M-036 M-037 M-038 M-039"))),choice("递归",leaf("结束"),leaf("继续"))))
+    expansion = choice("扩展",
+        group("详述 · 相位",leaf("时间相位","M-009 M-010 M-011"),leaf("现实性相位","M-012 M-013")),
+        group("延伸 · 尝试与能力",leaf("尝试／达成","M-014 M-015"),leaf("能力／获得能力","M-016 M-017")),
+        group("增强 · 调节",leaf("时间与方式","M-018 M-019"),leaf("原因、目的、让步与伴随","M-020 M-021 M-022 M-023")))
+    projection = parallel("投射",
+        choice("投射层次",leaf("思想","M-030 M-031 M-032 M-033 M-034 M-038"),leaf("言辞","M-035 M-036 M-037 M-039")),
+        choice("被投射的言语功能",leaf("提议","M-030 M-031 M-032 M-033 M-034 M-035 M-036 M-037"),leaf("命题","M-038 M-039")))
+    dependent = group("主从",
+        choice("非使动构式",expansion,projection),
+        group("使动",leaf("使动相位","M-024"),leaf("使动尝试与能力","M-025"),leaf("使动调节","M-026 M-027 M-028 M-029")))
+    put("vgcomplex","动词组复合","图8-15；表8-1、8-6；第8章",
+        "先判定依存地位。主从动词组的非使动配置见图8-15，使动配置另见§8.7及表8-6。",
+        parallel("动词组复合体",choice("依存地位",leaf("并列 · 共享小句位置","M-006"),dependent),
+                 choice("递归",leaf("结束"),leaf("继续"))))
     for owner, destinations in {"mood":["moodadj"],"process":["material","mental","relation"],"groups":["determination","vgcomplex"],"complex":["projection"]}.items():
         # Cross-figure continuation is kept apart from formal sibling branches.
         maps[owner]["routes"]=destinations
