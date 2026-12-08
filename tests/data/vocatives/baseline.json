@@ -1,0 +1,35 @@
+{
+  "coast": {
+    "sha256": "94e247722ba8934c7b36bfde520e68cd0f212f7f147ee85e0a7365c85298da31",
+    "predictions": []
+  },
+  "players": {
+    "sha256": "4d7da230aa5ece44f95f3ceeabfa8c85b8dafc4e34664f33c2605aed95c522cd",
+    "predictions": [
+      [
+        "D-021",
+        422,
+        427
+      ],
+      [
+        "C-010",
+        422,
+        427
+      ],
+      [
+        "D-021",
+        1948,
+        1954
+      ],
+      [
+        "C-010",
+        1948,
+        1954
+      ]
+    ]
+  },
+  "conversation": {
+    "sha256": "f6f6bebecff2d5a051da36b1a3484969edea527dde97a38a91f72f53bfdecc9b",
+    "predictions": []
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "reference": "Each row gives the one-based turn, literal phrase, and reading. Exclude speaker labels. Only thematic also licenses C-010.",
+  "docs": {
+    "coast": [
+      [
+        1,
+        "friends",
+        "medial"
+      ],
+      [
+        2,
+        "lady",
+        "final"
+      ],
+      [
+        3,
+        "sailors",
+        "final"
+      ],
+      [
+        6,
+        "madam",
+        "final"
+      ],
+      [
+        8,
+        "madam",
+        "medial"
+      ],
+      [
+        19,
+        "captain",
+        "final"
+      ]
+    ],
+    "players": [
+      [
+        4,
+        "good Peter Quince",
+        "thematic"
+      ],
+      [
+        6,
+        "good Peter Quince",
+        "thematic"
+      ],
+      [
+        6,
+        "Masters",
+        "thematic"
+      ],
+      [
+        7,
+        "Nick Bottom, the weaver",
+        "call"
+      ],
+      [
+        9,
+        "Nick Bottom",
+        "medial"
+      ],
+      [
+        13,
+        "Francis Flute, the bellows-mender",
+        "call"
+      ],
+      [
+        14,
+        "Peter Quince",
+        "final"
+      ],
+      [
+        15,
+        "Flute",
+        "thematic"
+      ],
+      [
+        20,
+        "Pyramus, lover dear",
+        "call"
+      ],
+      [
+        21,
+        "Flute",
+        "thematic"
+      ],
+      [
+        23,
+        "Robin Starveling, the tailor",
+        "call"
+      ],
+      [
+        24,
+        "Peter Quince",
+        "final"
+      ],
+      [
+        25,
+        "Robin Starveling",
+        "thematic"
+      ],
+      [
+        25,
+        "Tom Snout, the tinker",
+        "call"
+      ],
+      [
+        26,
+        "Peter Quince",
+        "final"
+      ],
+      [
+        27,
+        "Snug, the joiner",
+        "call"
+      ],
+      [
+        33,
+        "friends",
+        "medial"
+      ],
+      [
+        38,
+        "masters",
+        "thematic"
+      ]
+    ],
+    "conversation": [
+      [
+        8,
+        "dear",
+        "final"
+      ],
+      [
+        13,
+        "Harold",
+        "thematic"
+      ]
+    ]
+  },
+  "excluded": {
+    "players": [
+      [
+        20,
+        "Thisne, Thisne"
+      ]
+    ]
+  },
+  "sources": {
+    "coast": "https://shakespeare.mit.edu/twelfth_night/twelfth_night.1.2.html",
+    "players": "https://shakespeare.mit.edu/midsummer/midsummer.1.2.html",
+    "conversation": "https://raw.githubusercontent.com/UniversalDependencies/UD_English-GUM/r2.17/en_gum-ud-test.conllu"
+  }
+}
