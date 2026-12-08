@@ -1,0 +1,735 @@
+[
+  {
+    "id": "repair-log",
+    "text": "The lift was unreliable. After the repair the lift became dependable. We signed the certificate.",
+    "mentions": [
+      {
+        "expression": "unreliable",
+        "polarity": "negative",
+        "targets": [
+          [
+            "lift",
+            0
+          ]
+        ],
+        "entities": [
+          "lift"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "dependable",
+        "polarity": "positive",
+        "targets": [
+          [
+            "lift",
+            1
+          ]
+        ],
+        "entities": [
+          "lift"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "state_change"
+      ]
+    ]
+  },
+  {
+    "id": "panel-minutes",
+    "text": "We thought the sketch was ugly. On reflection we found the sketch beautiful. The panel kept both minutes.",
+    "mentions": [
+      {
+        "expression": "ugly",
+        "polarity": "negative",
+        "targets": [
+          [
+            "sketch",
+            0
+          ]
+        ],
+        "entities": [
+          "panel"
+        ],
+        "holder": "we",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "beautiful",
+        "polarity": "positive",
+        "targets": [
+          [
+            "sketch",
+            1
+          ]
+        ],
+        "entities": [
+          "panel"
+        ],
+        "holder": "we",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "holder_revision"
+      ]
+    ]
+  },
+  {
+    "id": "field-note",
+    "text": "The cabin was attractive but uncomfortable. We slept there for one night.",
+    "mentions": [
+      {
+        "expression": "attractive",
+        "polarity": "positive",
+        "targets": [
+          "cabin"
+        ],
+        "entities": [
+          "cabin"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "uncomfortable",
+        "polarity": "negative",
+        "targets": [
+          "cabin"
+        ],
+        "entities": [
+          "cabin"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "coexisting"
+      ]
+    ]
+  },
+  {
+    "id": "ticket",
+    "text": "The mouse and keyboard are faulty. The technician opened a ticket.",
+    "mentions": [
+      {
+        "expression": "faulty",
+        "polarity": "negative",
+        "targets": [
+          "mouse",
+          "keyboard"
+        ],
+        "entities": [
+          "mouse",
+          "keyboard"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "archive",
+    "text": "The register lists eight entries. A photocopy is on the shelf.",
+    "mentions": [],
+    "relations": []
+  },
+  {
+    "id": "telephone",
+    "text": "Mia: Is the route unsafe?\nSol: The route is safe. I checked the map.",
+    "mentions": [
+      {
+        "expression": "unsafe",
+        "polarity": "negative",
+        "targets": [
+          [
+            "route",
+            0
+          ]
+        ],
+        "entities": [
+          "route"
+        ],
+        "holder": "mia",
+        "commitment": "question"
+      },
+      {
+        "expression": "safe",
+        "polarity": "positive",
+        "targets": [
+          [
+            "route",
+            1
+          ]
+        ],
+        "entities": [
+          "route"
+        ],
+        "holder": "sol",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "buyer",
+    "text": "The subscription was a waste of money. I cancelled it in June.",
+    "mentions": [
+      {
+        "expression": "waste of money",
+        "polarity": "negative",
+        "targets": [
+          "subscription"
+        ],
+        "entities": [
+          "subscription"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "editor",
+    "text": "The editor did not say the headline was misleading. The minutes record silence.",
+    "mentions": [
+      {
+        "expression": "misleading",
+        "polarity": "negative",
+        "targets": [
+          "headline"
+        ],
+        "entities": [
+          "headline"
+        ],
+        "holder": "editor",
+        "commitment": "negated_attribution"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "conditions",
+    "text": "If the hinges are fragile, pack them separately. The clerk copied the instruction.",
+    "mentions": [
+      {
+        "expression": "fragile",
+        "polarity": "negative",
+        "targets": [
+          "hinges"
+        ],
+        "entities": [
+          "hinges"
+        ],
+        "holder": "@narrator",
+        "commitment": "conditional_or_modal"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "walkthrough",
+    "text": "The menu is not confusing. The instructions are not helpful. I filed two comments.",
+    "mentions": [
+      {
+        "expression": "confusing",
+        "polarity": "positive",
+        "targets": [
+          "menu"
+        ],
+        "entities": [
+          "menu"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": [
+          "not",
+          0
+        ]
+      },
+      {
+        "expression": "helpful",
+        "polarity": "negative",
+        "targets": [
+          "instructions"
+        ],
+        "entities": [
+          "instructions"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": [
+          "not",
+          1
+        ]
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "curator",
+    "text": "I used to believe the carving was hideous. I was wrong: the carving is elegant. Its label stays.",
+    "mentions": [
+      {
+        "expression": "hideous",
+        "polarity": "negative",
+        "targets": [
+          [
+            "carving",
+            0
+          ]
+        ],
+        "entities": [
+          "carving"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "elegant",
+        "polarity": "positive",
+        "targets": [
+          [
+            "carving",
+            1
+          ]
+        ],
+        "entities": [
+          "carving"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "holder_revision"
+      ]
+    ]
+  },
+  {
+    "id": "room",
+    "text": "The hall was noisy. After the renovation the hall was quiet. The tour resumed.",
+    "mentions": [
+      {
+        "expression": "noisy",
+        "polarity": "negative",
+        "targets": [
+          [
+            "hall",
+            0
+          ]
+        ],
+        "entities": [
+          "hall"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "quiet",
+        "polarity": "positive",
+        "targets": [
+          [
+            "hall",
+            1
+          ]
+        ],
+        "entities": [
+          "hall"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "state_change"
+      ]
+    ]
+  },
+  {
+    "id": "screening",
+    "text": "The guide is not only clear but also practical. The class took a copy.",
+    "mentions": [
+      {
+        "expression": "clear",
+        "polarity": "positive",
+        "targets": [
+          "guide"
+        ],
+        "entities": [
+          "guide"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "practical",
+        "polarity": "positive",
+        "targets": [
+          "guide"
+        ],
+        "entities": [
+          "guide"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "reception",
+    "text": "I never liked the poster. I kept the invitation anyway.",
+    "mentions": [
+      {
+        "expression": "liked",
+        "polarity": "negative",
+        "targets": [
+          "poster"
+        ],
+        "entities": [
+          "poster"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": "never"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "mixed",
+    "text": "The chair is comfortable yet ugly. It stayed in the lobby.",
+    "mentions": [
+      {
+        "expression": "comfortable",
+        "polarity": "positive",
+        "targets": [
+          "chair"
+        ],
+        "entities": [
+          "chair"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "ugly",
+        "polarity": "negative",
+        "targets": [
+          "chair"
+        ],
+        "entities": [
+          "chair"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "coexisting"
+      ]
+    ]
+  },
+  {
+    "id": "observer",
+    "text": "Eva thought the bridge was dangerous. Hugo said the bridge was safe. Both statements went into the log.",
+    "mentions": [
+      {
+        "expression": "dangerous",
+        "polarity": "negative",
+        "targets": [
+          [
+            "bridge",
+            0
+          ]
+        ],
+        "entities": [
+          "bridge"
+        ],
+        "holder": "eva",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "safe",
+        "polarity": "positive",
+        "targets": [
+          [
+            "bridge",
+            1
+          ]
+        ],
+        "entities": [
+          "bridge"
+        ],
+        "holder": "hugo",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "mechanic",
+    "text": "The motor overheated. We switched it off and waited.",
+    "mentions": [
+      {
+        "expression": "overheated",
+        "polarity": "negative",
+        "targets": [
+          "motor"
+        ],
+        "entities": [
+          "motor"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "classroom",
+    "text": "The tutor was neither rude nor careless. The lesson ended at noon.",
+    "mentions": [
+      {
+        "expression": "rude",
+        "polarity": "positive",
+        "targets": [
+          "tutor"
+        ],
+        "entities": [
+          "tutor"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": "neither"
+      },
+      {
+        "expression": "careless",
+        "polarity": "positive",
+        "targets": [
+          "tutor"
+        ],
+        "entities": [
+          "tutor"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": "nor"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "mail",
+    "text": "I found the pamphlet hard to use. My colleague collected it.",
+    "mentions": [
+      {
+        "expression": "hard to use",
+        "polarity": "negative",
+        "targets": [
+          "pamphlet"
+        ],
+        "entities": [
+          "pamphlet"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "committee",
+    "text": "At first I judged the policy unfair. After hearing the appeal I changed my mind and called the policy fair.",
+    "mentions": [
+      {
+        "expression": "unfair",
+        "polarity": "negative",
+        "targets": [
+          [
+            "policy",
+            0
+          ]
+        ],
+        "entities": [
+          "policy"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "fair",
+        "polarity": "positive",
+        "targets": [
+          [
+            "policy",
+            1
+          ]
+        ],
+        "entities": [
+          "policy"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "holder_revision"
+      ]
+    ]
+  },
+  {
+    "id": "dispatch",
+    "text": "The switch was defective. A technician replaced its contacts. The switch is now reliable.",
+    "mentions": [
+      {
+        "expression": "defective",
+        "polarity": "negative",
+        "targets": [
+          [
+            "switch",
+            0
+          ]
+        ],
+        "entities": [
+          "switch"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "reliable",
+        "polarity": "positive",
+        "targets": [
+          [
+            "switch",
+            1
+          ]
+        ],
+        "entities": [
+          "switch"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "state_change"
+      ]
+    ]
+  },
+  {
+    "id": "studio",
+    "text": "The microphone is not noisy or unreliable. We recorded one verse.",
+    "mentions": [
+      {
+        "expression": "noisy",
+        "polarity": "positive",
+        "targets": [
+          "microphone"
+        ],
+        "entities": [
+          "microphone"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": "not"
+      },
+      {
+        "expression": "unreliable",
+        "polarity": "positive",
+        "targets": [
+          "microphone"
+        ],
+        "entities": [
+          "microphone"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted",
+        "negator": "not"
+      }
+    ],
+    "relations": []
+  },
+  {
+    "id": "seminar",
+    "text": "The lecture was long. It lasted ninety minutes. The notes give no verdict.",
+    "mentions": [],
+    "relations": []
+  },
+  {
+    "id": "audit",
+    "text": "The dashboard is sleek, whereas the dashboard is awkward to operate. The audit records both observations.",
+    "mentions": [
+      {
+        "expression": "sleek",
+        "polarity": "positive",
+        "targets": [
+          [
+            "dashboard",
+            0
+          ]
+        ],
+        "entities": [
+          "dashboard"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      },
+      {
+        "expression": "awkward",
+        "polarity": "negative",
+        "targets": [
+          [
+            "dashboard",
+            1
+          ]
+        ],
+        "entities": [
+          "dashboard"
+        ],
+        "holder": "@narrator",
+        "commitment": "asserted"
+      }
+    ],
+    "relations": [
+      [
+        0,
+        1,
+        "coexisting"
+      ]
+    ]
+  }
+]
