@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "halliday-ifg-annotator"
-version = "0.3.0rc1"
+version = "0.4.0rc1"
 description = "Evidence-linked, English systemic-functional text annotation"
 requires-python = ">=3.10"
 dependencies = ["spacy>=3.8,<3.9"]

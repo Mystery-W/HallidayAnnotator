@@ -11,36 +11,15 @@ from bisect import bisect_right
 
 from .common import add
 from .discourse_inventory import NOMINALS, QUALITIES, SAY, THINK
-from .message_inventory import expanded
+from .message_context import contextual_messages
 from .discourse_lexical import lexical, statistics
-from .discourse_structure import Record, by_length, prefix, relation, root_of, span, structure, surface, words
+from .discourse_structure import Record, relation, root_of, span, structure, surface, words
 
-MESSAGE_CUES=by_length(expanded())
 PERSONAL=set("i me my mine we us our ours you your yours he him his she her hers it its they them their theirs".split())
 POINTERS=set("this that these those".split())
 FIRST_SECOND=set("i me my mine we us our ours you your yours".split())
 HUMAN_PRONOUNS=set("he him his she her hers".split())
 EMBEDDED={"embedding_candidate","embedded","group_complex_member","conjunctive_expression"}
-
-
-def _message(doc: Record, old: Record, new: Record) -> None:
-    """Link successive messages when an overt initial conjunctive Adjunct is present."""
-    tokens=words(new)
-    cue=prefix(tokens,MESSAGE_CUES)
-    if not cue:
-        return
-    code,marker,area=cue
-    if marker=="so" and len(tokens)>1 and (tokens[1]["tag"]=="MD" or tokens[1]["lemma"] in {"be","do","have"}):
-        return
-    low=surface(tokens)
-    orient="undetermined"
-    if code in {"N-004","N-005","N-006","N-007","N-009","N-010","N-011","N-040","N-041"} or marker in {"moreover","furthermore"}:
-        orient="N-003"
-    elif code in {"N-019","N-021","N-022","N-023","N-024","N-026","N-027","N-028"}:
-        orient="N-003" if any(v in low.split() for v in {"consider","argue","recall","discuss","examine"}) else "N-002"
-    relation(doc,code,old,new,"Initial connective with an available preceding message: "+marker,
-             "message_conjunction",marker_span=area,orientation_candidate=orient,cohesion_code="N-001",
-             source_role="prior message",target_role="continuing message")
 
 
 def _ellipsis(doc: Record, old: Record, new: Record) -> None:
@@ -287,6 +266,7 @@ def analyze(doc: Record, config: Record) -> None:
     for unit in units:
         sentences[unit["sentence_id"]].append(unit)
         _metaphor(doc,unit)
+    contextual_messages(doc,sentences.values(),config["cohesion_window"])
     old_message=None
     old_unit=None
     for group in sentences.values():
@@ -294,7 +274,6 @@ def analyze(doc: Record, config: Record) -> None:
         first=min(ranked,key=lambda u:u["start"])
         last=max(ranked,key=lambda u:max(t["end"] for t in u["tokens"] if t["text"].strip()))
         if old_message:
-            _message(doc,old_message,first)
             _extended_reference(doc,old_message,first)
             oldroot=root_of(old_message)
             current=words(first)
