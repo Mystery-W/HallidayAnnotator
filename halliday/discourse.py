@@ -10,11 +10,12 @@ from collections import Counter, defaultdict, deque
 from bisect import bisect_right
 
 from .common import add
-from .discourse_inventory import MESSAGE_MARKERS, NOMINALS, QUALITIES, SAY, THINK
+from .discourse_inventory import NOMINALS, QUALITIES, SAY, THINK
+from .message_inventory import expanded
 from .discourse_lexical import lexical, statistics
 from .discourse_structure import Record, by_length, prefix, relation, root_of, span, structure, surface, words
 
-MESSAGE_CUES=by_length(MESSAGE_MARKERS)
+MESSAGE_CUES=by_length(expanded())
 PERSONAL=set("i me my mine we us our ours you your yours he him his she her hers it its they them their theirs".split())
 POINTERS=set("this that these those".split())
 FIRST_SECOND=set("i me my mine we us our ours you your yours".split())
