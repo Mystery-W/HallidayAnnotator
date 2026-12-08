@@ -1,0 +1,438 @@
+[
+  {
+    "id": "weather-diary",
+    "text": "On Monday the forecast seemed absurd. By Friday the same forecast seemed sensible. I filed both bulletins.",
+    "mentions": [
+      [
+        "absurd",
+        "negative",
+        [
+          "forecast",
+          0
+        ],
+        null
+      ],
+      [
+        "sensible",
+        "positive",
+        [
+          "forecast",
+          1
+        ],
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "absurd",
+        "sensible"
+      ]
+    ]
+  },
+  {
+    "id": "gallery",
+    "text": "The curator called the portrait crude. After the cleaning, however, she called it magnificent. Visitors can see it upstairs.",
+    "mentions": [
+      [
+        "crude",
+        "negative",
+        "portrait",
+        null
+      ],
+      [
+        "magnificent",
+        "positive",
+        [
+          "it",
+          0
+        ],
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "crude",
+        "magnificent"
+      ]
+    ]
+  },
+  {
+    "id": "two-voices",
+    "text": "Alice: The ferry is dreadful.\nBea: But the ferry is wonderful. I take it twice a week.",
+    "mentions": [
+      [
+        "dreadful",
+        "negative",
+        [
+          "ferry",
+          0
+        ],
+        null
+      ],
+      [
+        "wonderful",
+        "positive",
+        [
+          "ferry",
+          1
+        ],
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "union-note",
+    "text": "We thought the rota was fair. Now the rota seems cruel. The night staff have asked to meet.",
+    "mentions": [
+      [
+        "fair",
+        "positive",
+        [
+          "rota",
+          0
+        ],
+        null
+      ],
+      [
+        "cruel",
+        "negative",
+        [
+          "rota",
+          1
+        ],
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "fair",
+        "cruel"
+      ]
+    ]
+  },
+  {
+    "id": "trial",
+    "text": "The hinge was not fragile. The latch was flimsy, however. We recorded both measurements.",
+    "mentions": [
+      [
+        "fragile",
+        "positive",
+        "hinge",
+        "not"
+      ],
+      [
+        "flimsy",
+        "negative",
+        "latch",
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "field-notes",
+    "text": "I detested the jingle on the first broadcast. Now I love it. I catch myself humming it on the way home.",
+    "mentions": [
+      [
+        "detested",
+        "negative",
+        "jingle",
+        null
+      ],
+      [
+        "love",
+        "positive",
+        [
+          "it",
+          0
+        ],
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "detested",
+        "love"
+      ]
+    ]
+  },
+  {
+    "id": "loan-desk",
+    "text": "A helpful volunteer opened the door. The clerk was not helpful. We left the form with the volunteer.",
+    "mentions": [
+      [
+        [
+          "helpful",
+          0
+        ],
+        "positive",
+        [
+          "volunteer",
+          0
+        ],
+        null
+      ],
+      [
+        [
+          "helpful",
+          1
+        ],
+        "negative",
+        "clerk",
+        "not"
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "two-grants",
+    "text": "The first proposal was excellent. But the second proposal was terrible. Both went to the same committee.",
+    "mentions": [
+      [
+        "excellent",
+        "positive",
+        [
+          "proposal",
+          0
+        ],
+        null
+      ],
+      [
+        "terrible",
+        "negative",
+        [
+          "proposal",
+          1
+        ],
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "question",
+    "text": "Is the bridge unsafe? The bridge was not unsafe when we inspected it. The inspector signed the log.",
+    "mentions": [
+      [
+        [
+          "unsafe",
+          0
+        ],
+        "negative",
+        [
+          "bridge",
+          0
+        ],
+        null
+      ],
+      [
+        [
+          "unsafe",
+          1
+        ],
+        "positive",
+        [
+          "bridge",
+          1
+        ],
+        "not"
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "stoneware",
+    "text": "The bowl is ugly but useful. I keep it by the stove. It holds all my wooden spoons.",
+    "mentions": [
+      [
+        "ugly",
+        "negative",
+        "bowl",
+        null
+      ],
+      [
+        "useful",
+        "positive",
+        "bowl",
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "reference-letter",
+    "text": "Jon said the apprentice was lazy. I found the apprentice diligent. Our reports went into the same file.",
+    "mentions": [
+      [
+        "lazy",
+        "negative",
+        [
+          "apprentice",
+          0
+        ],
+        null
+      ],
+      [
+        "diligent",
+        "positive",
+        [
+          "apprentice",
+          1
+        ],
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "system-update",
+    "text": "The interface was confusing. After the redesign it became intuitive. The help desk took fewer calls.",
+    "mentions": [
+      [
+        "confusing",
+        "negative",
+        "interface",
+        null
+      ],
+      [
+        "intuitive",
+        "positive",
+        "it",
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "confusing",
+        "intuitive"
+      ]
+    ]
+  },
+  {
+    "id": "recipe",
+    "text": "The sauce is not only delicious but affordable. We put its recipe on the noticeboard.",
+    "mentions": [
+      [
+        "delicious",
+        "positive",
+        "sauce",
+        null
+      ],
+      [
+        "affordable",
+        "positive",
+        "sauce",
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "ledger",
+    "text": "Two envelopes lay on the desk. The courier signed the receipt and took the larger envelope downstairs.",
+    "mentions": [],
+    "changes": []
+  },
+  {
+    "id": "equipment-return",
+    "text": "At first the motor was dependable. Now it is not dependable. We sent the whole assembly back.",
+    "mentions": [
+      [
+        [
+          "dependable",
+          0
+        ],
+        "positive",
+        "motor",
+        null
+      ],
+      [
+        [
+          "dependable",
+          1
+        ],
+        "negative",
+        "it",
+        "not"
+      ]
+    ],
+    "changes": [
+      [
+        [
+          "dependable",
+          0
+        ],
+        [
+          "dependable",
+          1
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "theatre",
+    "text": "The understudy was a revelation. Yesterday I had dismissed her as mediocre. Tonight I stood to applaud.",
+    "mentions": [
+      [
+        "revelation",
+        "positive",
+        "understudy",
+        null
+      ],
+      [
+        "mediocre",
+        "negative",
+        "her",
+        null
+      ]
+    ],
+    "changes": [
+      [
+        "mediocre",
+        "revelation"
+      ]
+    ]
+  },
+  {
+    "id": "public-hearing",
+    "text": "If the barrier were dangerous, we would close the trail. But the barrier is safe. The vote was unanimous.",
+    "mentions": [
+      [
+        "dangerous",
+        "negative",
+        [
+          "barrier",
+          0
+        ],
+        null
+      ],
+      [
+        "safe",
+        "positive",
+        [
+          "barrier",
+          1
+        ],
+        null
+      ]
+    ],
+    "changes": []
+  },
+  {
+    "id": "inventory",
+    "text": "I did not replace the elegant lamp. I packed the lamp in a box and wrote the address on the lid.",
+    "mentions": [
+      [
+        "elegant",
+        "positive",
+        [
+          "lamp",
+          0
+        ],
+        null
+      ]
+    ],
+    "changes": []
+  }
+]
