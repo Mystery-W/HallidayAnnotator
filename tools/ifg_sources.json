@@ -1,0 +1,3648 @@
+{
+ "f1-1": {
+  "id": "f1-1",
+  "title": "Example of phonological constituency",
+  "page": 25,
+  "pages": [
+   25
+  ],
+  "chapter": 1
+ },
+ "f1-2": {
+  "id": "f1-2",
+  "title": "Examples of graphological constituency: sentence, sub-sentence and word",
+  "page": 25,
+  "pages": [
+   25
+  ],
+  "chapter": 1
+ },
+ "f1-3": {
+  "id": "f1-3",
+  "title": "Example of grammatical constituency",
+  "page": 27,
+  "pages": [
+   27
+  ],
+  "chapter": 1
+ },
+ "f1-4": {
+  "id": "f1-4",
+  "title": "Analogic patterning of units across content (lexicogrammar) and expression (phonology, graphology)",
+  "page": 35,
+  "pages": [
+   35
+  ],
+  "chapter": 1
+ },
+ "f1-5": {
+  "id": "f1-5",
+  "title": "System network for prosodic systems in English phonology",
+  "page": 37,
+  "pages": [
+   37
+  ],
+  "chapter": 1
+ },
+ "f1-6": {
+  "id": "f1-6",
+  "title": "The dimensions in language",
+  "page": 40,
+  "pages": [
+   40
+  ],
+  "chapter": 1
+ },
+ "f1-7": {
+  "id": "f1-7",
+  "title": "The system of POLARITY",
+  "page": 41,
+  "pages": [
+   41
+  ],
+  "chapter": 1
+ },
+ "f1-8": {
+  "id": "f1-8",
+  "title": "The system of POLARITY, next step in delicacy",
+  "page": 42,
+  "pages": [
+   42
+  ],
+  "chapter": 1
+ },
+ "f1-9": {
+  "id": "f1-9",
+  "title": "The MOOD system network",
+  "page": 43,
+  "pages": [
+   43
+  ],
+  "chapter": 1
+ },
+ "f1-10": {
+  "id": "f1-10",
+  "title": "Stratification",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "chapter": 1
+ },
+ "f1-11": {
+  "id": "f1-11",
+  "title": "The cline of instantiation",
+  "page": 47,
+  "pages": [
+   47
+  ],
+  "chapter": 1
+ },
+ "f1-12": {
+  "id": "f1-12",
+  "title": "Metafunction",
+  "page": 50,
+  "pages": [
+   50
+  ],
+  "chapter": 1
+ },
+ "f1-13": {
+  "id": "f1-13",
+  "title": "Field – socio-semiotic process (activity) represented as a topology",
+  "page": 56,
+  "pages": [
+   56
+  ],
+  "chapter": 1
+ },
+ "f1-14": {
+  "id": "f1-14",
+  "title": "Semantics as an ‘interlevel’ between context and lexicogrammar",
+  "page": 64,
+  "pages": [
+   64
+  ],
+  "chapter": 1
+ },
+ "f1-15": {
+  "id": "f1-15",
+  "title": "Gesturing accompanying linguistic meaning and wording in context",
+  "page": 66,
+  "pages": [
+   66
+  ],
+  "chapter": 1
+ },
+ "f1-16": {
+  "id": "f1-16",
+  "title": "Matrices defined by the semiotic dimensions: the lexicogrammatical function-rank",
+  "page": 69,
+  "pages": [
+   69
+  ],
+  "chapter": 1
+ },
+ "f1-17": {
+  "id": "f1-17",
+  "title": "Theoretical dimensions of lexicogrammar: hierarchy of rank, spectrum of metafunctions and cline of delicacy",
+  "page": 74,
+  "pages": [
+   74
+  ],
+  "chapter": 1
+ },
+ "t1-1": {
+  "id": "t1-1",
+  "title": "Notational conventions for representing lexicogrammatical constituency",
+  "page": 29,
+  "pages": [
+   29
+  ],
+  "chapter": 1
+ },
+ "t1-2": {
+  "id": "t1-2",
+  "title": "The phonological rank scale",
+  "page": 30,
+  "pages": [
+   30
+  ],
+  "chapter": 1
+ },
+ "t1-3": {
+  "id": "t1-3",
+  "title": "Notational conventions for higher phonological units",
+  "page": 36,
+  "pages": [
+   36
+  ],
+  "chapter": 1
+ },
+ "t1-4": {
+  "id": "t1-4",
+  "title": "The dimensions (forms of order) in language and their ordering principles",
+  "page": 39,
+  "pages": [
+   39
+  ],
+  "chapter": 1
+ },
+ "t1-5": {
+  "id": "t1-5",
+  "title": "Compositional hierarchies in English",
+  "page": 40,
+  "pages": [
+   40
+  ],
+  "chapter": 1
+ },
+ "t1-6": {
+  "id": "t1-6",
+  "title": "From eco-social environment to soundwaves: speaker perspective",
+  "page": 45,
+  "pages": [
+   45
+  ],
+  "chapter": 1
+ },
+ "t1-7": {
+  "id": "t1-7",
+  "title": "The global and local semiotic dimensions of language in context",
+  "page": 51,
+  "pages": [
+   51
+  ],
+  "chapter": 1
+ },
+ "t1-8": {
+  "id": "t1-8",
+  "title": "Matrix of socio-semiotic activity types intersected with turn and medium, with classification of text samples used in this book (examples of ‘genres’ in italics)",
+  "page": 58,
+  "pages": [
+   58,
+   59
+  ],
+  "chapter": 1
+ },
+ "f2-1": {
+  "id": "f2-1",
+  "title": "Some lexical patterns in the Mandela extract (Note shift in sense of land: (1) = country, (2) = soil)",
+  "page": 80,
+  "pages": [
+   80
+  ],
+  "chapter": 2
+ },
+ "f2-2": {
+  "id": "f2-2",
+  "title": "The system of PERSON",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "chapter": 2
+ },
+ "f2-3": {
+  "id": "f2-3",
+  "title": "The system of NUMBER",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "chapter": 2
+ },
+ "f2-4": {
+  "id": "f2-4",
+  "title": "The system of PLURALITY",
+  "page": 82,
+  "pages": [
+   82
+  ],
+  "chapter": 2
+ },
+ "f2-5": {
+  "id": "f2-5",
+  "title": "Semantic relationships in Mandela text construed by grammatical systems",
+  "page": 83,
+  "pages": [
+   83
+  ],
+  "chapter": 2
+ },
+ "f2-6": {
+  "id": "f2-6",
+  "title": "The lexicogrammar cline",
+  "page": 83,
+  "pages": [
+   83
+  ],
+  "chapter": 2
+ },
+ "f2-7": {
+  "id": "f2-7",
+  "title": "Extension of the grammar of transitivity in delicacy towards lexis: a fragment of the lexicogrammar of the verbal process type (subtype ‘imperating’: see Table 5-25)",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "chapter": 2
+ },
+ "f2-8": {
+  "id": "f2-8",
+  "title": "Word classes recognized in a functional grammar of English",
+  "page": 94,
+  "pages": [
+   94
+  ],
+  "chapter": 2
+ },
+ "f2-9": {
+  "id": "f2-9",
+  "title": "Function structure of clause with syntagm of classes realizing functions",
+  "page": 95,
+  "pages": [
+   95
+  ],
+  "chapter": 2
+ },
+ "f2-10": {
+  "id": "f2-10",
+  "title": "Example illustrating class-function correspondences",
+  "page": 96,
+  "pages": [
+   96
+  ],
+  "chapter": 2
+ },
+ "f2-11": {
+  "id": "f2-11",
+  "title": "Same item functioning as psychological, grammatical and logical Subject",
+  "page": 99,
+  "pages": [
+   99
+  ],
+  "chapter": 2
+ },
+ "f2-12": {
+  "id": "f2-12",
+  "title": "Psychological, grammatical and logical Subject realized by different items",
+  "page": 99,
+  "pages": [
+   99
+  ],
+  "chapter": 2
+ },
+ "f2-13": {
+  "id": "f2-13",
+  "title": "Theme, Subject and Actor",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "chapter": 2
+ },
+ "f2-14": {
+  "id": "f2-14",
+  "title": "Different conflations of Subject, Actor and Theme",
+  "page": 100,
+  "pages": [
+   100
+  ],
+  "chapter": 2
+ },
+ "f2-15": {
+  "id": "f2-15",
+  "title": "Narrative embodying different conflations of Subject, Actor and Theme",
+  "page": 101,
+  "pages": [
+   101
+  ],
+  "chapter": 2
+ },
+ "t2-1": {
+  "id": "t2-1",
+  "title": "Systems of PERSON and NUMBER intersected",
+  "page": 81,
+  "pages": [
+   81
+  ],
+  "chapter": 2
+ },
+ "t2-2": {
+  "id": "t2-2",
+  "title": "Combinations of selections in process type and in expansion in Mandela’s Inaugural",
+  "page": 82,
+  "pages": [
+   82
+  ],
+  "chapter": 2
+ },
+ "t2-3": {
+  "id": "t2-3",
+  "title": "Some verbs of saying differentiated by the delicate verbal process type systems in Figure 2-7",
+  "page": 84,
+  "pages": [
+   84
+  ],
+  "chapter": 2
+ },
+ "t2-4": {
+  "id": "t2-4",
+  "title": "Tools for automatic and manual analysis of texts and corpuses",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "chapter": 2
+ },
+ "t2-5": {
+  "id": "t2-5",
+  "title": "Corpuses and text archive used for description and exemplification in IFG",
+  "page": 90,
+  "pages": [
+   90
+  ],
+  "chapter": 2
+ },
+ "t2-6": {
+  "id": "t2-6",
+  "title": "Classical definitions of word classes",
+  "page": 93,
+  "pages": [
+   93
+  ],
+  "chapter": 2
+ },
+ "t2-7": {
+  "id": "t2-7",
+  "title": "Three lines of meaning in the clause",
+  "page": 102,
+  "pages": [
+   102
+  ],
+  "chapter": 2
+ },
+ "t2-8": {
+  "id": "t2-8",
+  "title": "Metafunctions and their reflexes in the grammar",
+  "page": 104,
+  "pages": [
+   104
+  ],
+  "chapter": 2
+ },
+ "t2-9": {
+  "id": "t2-9",
+  "title": "Function-rank matrix: the systems of lexicogrammar",
+  "page": 106,
+  "pages": [
+   106
+  ],
+  "chapter": 2
+ },
+ "f3-1": {
+  "id": "f3-1",
+  "title": "Theme-Rheme structure",
+  "page": 109,
+  "pages": [
+   109
+  ],
+  "chapter": 3
+ },
+ "f3-2": {
+  "id": "f3-2",
+  "title": "Group complex or phrase complex as Theme",
+  "page": 111,
+  "pages": [
+   111
+  ],
+  "chapter": 3
+ },
+ "f3-3": {
+  "id": "f3-3",
+  "title": "Thematic equatives",
+  "page": 113,
+  "pages": [
+   113
+  ],
+  "chapter": 3
+ },
+ "f3-4": {
+  "id": "f3-4",
+  "title": "Marked thematic equatives (nominalization as Rheme)",
+  "page": 114,
+  "pages": [
+   114
+  ],
+  "chapter": 3
+ },
+ "f3-5": {
+  "id": "f3-5",
+  "title": "Further examples of thematic equatives",
+  "page": 115,
+  "pages": [
+   115
+  ],
+  "chapter": 3
+ },
+ "f3-6": {
+  "id": "f3-6",
+  "title": "Theme in exclamative clauses",
+  "page": 120,
+  "pages": [
+   120
+  ],
+  "chapter": 3
+ },
+ "f3-7": {
+  "id": "f3-7",
+  "title": "Theme in WH- interrogative",
+  "page": 121,
+  "pages": [
+   121
+  ],
+  "chapter": 3
+ },
+ "f3-8": {
+  "id": "f3-8",
+  "title": "Theme in yes/no interrogative",
+  "page": 121,
+  "pages": [
+   121
+  ],
+  "chapter": 3
+ },
+ "f3-9": {
+  "id": "f3-9",
+  "title": "Marked Theme in interrogative clauses",
+  "page": 122,
+  "pages": [
+   122
+  ],
+  "chapter": 3
+ },
+ "f3-10": {
+  "id": "f3-10",
+  "title": "Theme in imperative clauses",
+  "page": 123,
+  "pages": [
+   123
+  ],
+  "chapter": 3
+ },
+ "f3-11": {
+  "id": "f3-11",
+  "title": "Examples of marked Theme in declarative clauses",
+  "page": 124,
+  "pages": [
+   124
+  ],
+  "chapter": 3
+ },
+ "f3-12": {
+  "id": "f3-12",
+  "title": "The system of THEME",
+  "page": 125,
+  "pages": [
+   125
+  ],
+  "chapter": 3
+ },
+ "f3-13": {
+  "id": "f3-13",
+  "title": "Wh- element (interrogative) as Theme",
+  "page": 131,
+  "pages": [
+   131
+  ],
+  "chapter": 3
+ },
+ "f3-14": {
+  "id": "f3-14",
+  "title": "Wh- element (relative) as Theme (Text 7)",
+  "page": 131,
+  "pages": [
+   131
+  ],
+  "chapter": 3
+ },
+ "f3-15": {
+  "id": "f3-15",
+  "title": "Unit with New element only",
+  "page": 136,
+  "pages": [
+   136
+  ],
+  "chapter": 3
+ },
+ "f3-16": {
+  "id": "f3-16",
+  "title": "Unit with Given and New elements",
+  "page": 136,
+  "pages": [
+   136
+  ],
+  "chapter": 3
+ },
+ "f3-17": {
+  "id": "f3-17",
+  "title": "Rhythmic indications of information structure",
+  "page": 136,
+  "pages": [
+   136
+  ],
+  "chapter": 3
+ },
+ "f3-18": {
+  "id": "f3-18",
+  "title": "Marked information structure",
+  "page": 137,
+  "pages": [
+   137
+  ],
+  "chapter": 3
+ },
+ "f3-19": {
+  "id": "f3-19",
+  "title": "Theme and information (1)",
+  "page": 139,
+  "pages": [
+   139
+  ],
+  "chapter": 3
+ },
+ "f3-20": {
+  "id": "f3-20",
+  "title": "Theme and information (2)",
+  "page": 140,
+  "pages": [
+   140
+  ],
+  "chapter": 3
+ },
+ "f3-21": {
+  "id": "f3-21",
+  "title": "Theme and information (3)",
+  "page": 140,
+  "pages": [
+   140
+  ],
+  "chapter": 3
+ },
+ "f3-22": {
+  "id": "f3-22",
+  "title": "Thematic structure of clause with predicated Theme",
+  "page": 143,
+  "pages": [
+   143
+  ],
+  "chapter": 3
+ },
+ "f3-23": {
+  "id": "f3-23",
+  "title": "Theme in finite bound clauses (with conjunctions)",
+  "page": 145,
+  "pages": [
+   145
+  ],
+  "chapter": 3
+ },
+ "f3-24": {
+  "id": "f3-24",
+  "title": "Theme in finite bound clauses (with WH- elements)",
+  "page": 146,
+  "pages": [
+   146
+  ],
+  "chapter": 3
+ },
+ "f3-25": {
+  "id": "f3-25",
+  "title": "Theme in non-finite dependent clauses",
+  "page": 146,
+  "pages": [
+   146
+  ],
+  "chapter": 3
+ },
+ "f3-26": {
+  "id": "f3-26",
+  "title": "Theme in elliptical clauses",
+  "page": 147,
+  "pages": [
+   147
+  ],
+  "chapter": 3
+ },
+ "t3-1": {
+  "id": "t3-1",
+  "title": "Examples of Theme in declarative clause. Theme-Rheme boundary is shown by #.",
+  "page": 119,
+  "pages": [
+   119
+  ],
+  "chapter": 3
+ },
+ "t3-2": {
+  "id": "t3-2",
+  "title": "MOOD TYPE and unmarked Theme selection",
+  "page": 123,
+  "pages": [
+   123
+  ],
+  "chapter": 3
+ },
+ "t3-3": {
+  "id": "t3-3",
+  "title": "Textual and interpersonal Themes",
+  "page": 126,
+  "pages": [
+   126
+  ],
+  "chapter": 3
+ },
+ "t3-4": {
+  "id": "t3-4",
+  "title": "Conjunctive adjuncts",
+  "page": 127,
+  "pages": [
+   127
+  ],
+  "chapter": 3
+ },
+ "t3-5": {
+  "id": "t3-5",
+  "title": "Modal Adjuncts",
+  "page": 128,
+  "pages": [
+   128
+  ],
+  "chapter": 3
+ },
+ "t3-6": {
+  "id": "t3-6",
+  "title": "Relatives",
+  "page": 132,
+  "pages": [
+   132
+  ],
+  "chapter": 3
+ },
+ "t3-7": {
+  "id": "t3-7",
+  "title": "TH-items and WH-items",
+  "page": 132,
+  "pages": [
+   132
+  ],
+  "chapter": 3
+ },
+ "t3-8": {
+  "id": "t3-8",
+  "title": "Examples of nominal TH-items and WH-items",
+  "page": 133,
+  "pages": [
+   133
+  ],
+  "chapter": 3
+ },
+ "t3-9": {
+  "id": "t3-9",
+  "title": "Given and New elements in the North Star text",
+  "page": 138,
+  "pages": [
+   138
+  ],
+  "chapter": 3
+ },
+ "f4-1": {
+  "id": "f4-1",
+  "title": "The semantic system of SPEECH FUNCTION",
+  "page": 155,
+  "pages": [
+   155
+  ],
+  "chapter": 4
+ },
+ "f4-2": {
+  "id": "f4-2",
+  "title": "Subject and Finite",
+  "page": 160,
+  "pages": [
+   160
+  ],
+  "chapter": 4
+ },
+ "f4-3": {
+  "id": "f4-3",
+  "title": "Subject and Finite: further examples",
+  "page": 161,
+  "pages": [
+   161
+  ],
+  "chapter": 4
+ },
+ "f4-4": {
+  "id": "f4-4",
+  "title": "Structure of declarative and yes/no interrogative",
+  "page": 162,
+  "pages": [
+   162
+  ],
+  "chapter": 4
+ },
+ "f4-5": {
+  "id": "f4-5",
+  "title": "Variation of Subject in declarative clauses",
+  "page": 166,
+  "pages": [
+   166
+  ],
+  "chapter": 4
+ },
+ "f4-6": {
+  "id": "f4-6",
+  "title": "Structure of the Residue",
+  "page": 170,
+  "pages": [
+   170
+  ],
+  "chapter": 4
+ },
+ "f4-7": {
+  "id": "f4-7",
+  "title": "Discontinuous verbal group",
+  "page": 171,
+  "pages": [
+   171
+  ],
+  "chapter": 4
+ },
+ "f4-8": {
+  "id": "f4-8",
+  "title": "Degree of interpersonal ‘elevation’ in the clause",
+  "page": 174,
+  "pages": [
+   174
+  ],
+  "chapter": 4
+ },
+ "f4-9": {
+  "id": "f4-9",
+  "title": "Related clauses with same item as (a) Subject, (b) Complement in prepositional phrase",
+  "page": 175,
+  "pages": [
+   175
+  ],
+  "chapter": 4
+ },
+ "f4-10": {
+  "id": "f4-10",
+  "title": "Discontinuous Residue",
+  "page": 175,
+  "pages": [
+   175
+  ],
+  "chapter": 4
+ },
+ "f4-11": {
+  "id": "f4-11",
+  "title": "Clause with conjunctive Adjunct",
+  "page": 178,
+  "pages": [
+   178
+  ],
+  "chapter": 4
+ },
+ "f4-12": {
+  "id": "f4-12",
+  "title": "The interpersonal structure of the clause in relation to the textual and experiential structures",
+  "page": 180,
+  "pages": [
+   180
+  ],
+  "chapter": 4
+ },
+ "f4-13": {
+  "id": "f4-13",
+  "title": "The system network of MOOD",
+  "page": 181,
+  "pages": [
+   181
+  ],
+  "chapter": 4
+ },
+ "f4-14": {
+  "id": "f4-14",
+  "title": "WH- element conflated with Subject",
+  "page": 182,
+  "pages": [
+   182
+  ],
+  "chapter": 4
+ },
+ "f4-15": {
+  "id": "f4-15",
+  "title": "WH- element conflated with (a) Complement, (b) Adjunct",
+  "page": 182,
+  "pages": [
+   182
+  ],
+  "chapter": 4
+ },
+ "f4-16": {
+  "id": "f4-16",
+  "title": "WH- clause having question related to the process",
+  "page": 182,
+  "pages": [
+   182
+  ],
+  "chapter": 4
+ },
+ "f4-17": {
+  "id": "f4-17",
+  "title": "Exclamative clause",
+  "page": 184,
+  "pages": [
+   184
+  ],
+  "chapter": 4
+ },
+ "f4-18": {
+  "id": "f4-18",
+  "title": "Imperative clauses",
+  "page": 186,
+  "pages": [
+   186
+  ],
+  "chapter": 4
+ },
+ "f4-19": {
+  "id": "f4-19",
+  "title": "Yes and no as mood Adjunct",
+  "page": 194,
+  "pages": [
+   194
+  ],
+  "chapter": 4
+ },
+ "f4-20": {
+  "id": "f4-20",
+  "title": "Continuatives yes and no: mood and theme structure",
+  "page": 195,
+  "pages": [
+   195
+  ],
+  "chapter": 4
+ },
+ "f4-21": {
+  "id": "f4-21",
+  "title": "Modal Adjunct of polarity in finite and non-finite clauses",
+  "page": 196,
+  "pages": [
+   196
+  ],
+  "chapter": 4
+ },
+ "f4-22": {
+  "id": "f4-22",
+  "title": "The systems of VALUE and POLARITY",
+  "page": 199,
+  "pages": [
+   199
+  ],
+  "chapter": 4
+ },
+ "f4-23": {
+  "id": "f4-23",
+  "title": "System network of MODALITY",
+  "page": 201,
+  "pages": [
+   201
+  ],
+  "chapter": 4
+ },
+ "f4-24": {
+  "id": "f4-24",
+  "title": "Systems of MODAL ASSESSMENT (PROPOSITIONAL ASSESSMENT, SPEECH-FUNCTIONAL ASSESSMENT, MOOD ASSESSMENT & DEICTICITY: modal) in relation to MOOD and other interpersonal systems of the clause",
+  "page": 204,
+  "pages": [
+   204
+  ],
+  "chapter": 4
+ },
+ "f4-25": {
+  "id": "f4-25",
+  "title": "System of mood Adjuncts",
+  "page": 208,
+  "pages": [
+   208
+  ],
+  "chapter": 4
+ },
+ "f4-26": {
+  "id": "f4-26",
+  "title": "System of comment Adjuncts",
+  "page": 209,
+  "pages": [
+   209
+  ],
+  "chapter": 4
+ },
+ "f4-27": {
+  "id": "f4-27",
+  "title": "(a) Substitution and ellipsis of the Residue (yes/no response); (b) Ellipsis of other presupposed elements (WH- response)",
+  "page": 213,
+  "pages": [
+   213
+  ],
+  "chapter": 4
+ },
+ "f4-28": {
+  "id": "f4-28",
+  "title": "Embedded clause as Subject",
+  "page": 217,
+  "pages": [
+   217
+  ],
+  "chapter": 4
+ },
+ "f4-29": {
+  "id": "f4-29",
+  "title": "Embedded clause Subject with anticipatory it",
+  "page": 217,
+  "pages": [
+   217
+  ],
+  "chapter": 4
+ },
+ "f4-30": {
+  "id": "f4-30",
+  "title": "Subject in Theme predication",
+  "page": 219,
+  "pages": [
+   219
+  ],
+  "chapter": 4
+ },
+ "t4-1": {
+  "id": "t4-1",
+  "title": "Giving or demanding, goods-&-services or information",
+  "page": 155,
+  "pages": [
+   155
+  ],
+  "chapter": 4
+ },
+ "t4-2": {
+  "id": "t4-2",
+  "title": "Speech functions and responses",
+  "page": 156,
+  "pages": [
+   156
+  ],
+  "chapter": 4
+ },
+ "t4-3": {
+  "id": "t4-3",
+  "title": "Typical realizations in grammar of speech functions",
+  "page": 156,
+  "pages": [
+   156
+  ],
+  "chapter": 4
+ },
+ "t4-4": {
+  "id": "t4-4",
+  "title": "Finite elements in simple present and past tenses",
+  "page": 159,
+  "pages": [
+   159
+  ],
+  "chapter": 4
+ },
+ "t4-5": {
+  "id": "t4-5",
+  "title": "Finite verbal operators",
+  "page": 164,
+  "pages": [
+   164
+  ],
+  "chapter": 4
+ },
+ "t4-6": {
+  "id": "t4-6",
+  "title": "Simple past and present forms of be and have",
+  "page": 172,
+  "pages": [
+   172
+  ],
+  "chapter": 4
+ },
+ "t4-7": {
+  "id": "t4-7",
+  "title": "Metafunction and type of Adjunct",
+  "page": 176,
+  "pages": [
+   176
+  ],
+  "chapter": 4
+ },
+ "t4-8": {
+  "id": "t4-8",
+  "title": "The primary tones of spoken English",
+  "page": 187,
+  "pages": [
+   187
+  ],
+  "chapter": 4
+ },
+ "t4-9": {
+  "id": "t4-9",
+  "title": "‘Bound’ clauses – function and finiteness",
+  "page": 191,
+  "pages": [
+   191
+  ],
+  "chapter": 4
+ },
+ "t4-10": {
+  "id": "t4-10",
+  "title": "Types of modal assessment and forms of realization",
+  "page": 205,
+  "pages": [
+   205
+  ],
+  "chapter": 4
+ },
+ "t4-11": {
+  "id": "t4-11",
+  "title": "Adverbs serving as mood Adjuncts of temporality",
+  "page": 207,
+  "pages": [
+   207
+  ],
+  "chapter": 4
+ },
+ "t4-12": {
+  "id": "t4-12",
+  "title": "Adverbs serving as mood Adjuncts of modality",
+  "page": 208,
+  "pages": [
+   208
+  ],
+  "chapter": 4
+ },
+ "t4-13": {
+  "id": "t4-13",
+  "title": "Adverbs serving as mood Adjuncts of intensity",
+  "page": 208,
+  "pages": [
+   208
+  ],
+  "chapter": 4
+ },
+ "t4-14": {
+  "id": "t4-14",
+  "title": "Examples of realizations of comment Adjunct",
+  "page": 210,
+  "pages": [
+   210
+  ],
+  "chapter": 4
+ },
+ "t4-15": {
+  "id": "t4-15",
+  "title": "Summary of Subjects and Finites in the text",
+  "page": 224,
+  "pages": [
+   224
+  ],
+  "chapter": 4
+ },
+ "f5-1": {
+  "id": "f5-1",
+  "title": "Clause with three metafunctional lines of meaning",
+  "page": 231,
+  "pages": [
+   231
+  ],
+  "chapter": 5
+ },
+ "f5-2": {
+  "id": "f5-2",
+  "title": "Relative frequency of selection of terms in the system of PROCESS TYPE in a registerially mixed sample of texts (n = 8425 clauses)",
+  "page": 234,
+  "pages": [
+   234
+  ],
+  "chapter": 5
+ },
+ "f5-3": {
+  "id": "f5-3",
+  "title": "The grammar of experience: types of process in English",
+  "page": 235,
+  "pages": [
+   235
+  ],
+  "chapter": 5
+ },
+ "f5-4": {
+  "id": "f5-4",
+  "title": "TRANSITIVITY: PROCESS TYPE represented as system network",
+  "page": 238,
+  "pages": [
+   238
+  ],
+  "chapter": 5
+ },
+ "f5-5": {
+  "id": "f5-5",
+  "title": "Central and peripheral elements in the experiential structure of the clause",
+  "page": 241,
+  "pages": [
+   241
+  ],
+  "chapter": 5
+ },
+ "f5-6": {
+  "id": "f5-6",
+  "title": "Clause as process, participants and circumstances",
+  "page": 242,
+  "pages": [
+   242
+  ],
+  "chapter": 5
+ },
+ "f5-7": {
+  "id": "f5-7",
+  "title": "Happening represented by an ‘intransitive’ material clause (a) and doing represented by a ‘transitive’ material clause (b)",
+  "page": 245,
+  "pages": [
+   245
+  ],
+  "chapter": 5
+ },
+ "f5-8": {
+  "id": "f5-8",
+  "title": "Operative transitive material clause",
+  "page": 247,
+  "pages": [
+   247
+  ],
+  "chapter": 5
+ },
+ "f5-9": {
+  "id": "f5-9",
+  "title": "Receptive transitive material clause, with Process realized by passive verbal group",
+  "page": 247,
+  "pages": [
+   247
+  ],
+  "chapter": 5
+ },
+ "f5-10": {
+  "id": "f5-10",
+  "title": "Material clause systems",
+  "page": 248,
+  "pages": [
+   248
+  ],
+  "chapter": 5
+ },
+ "f5-11": {
+  "id": "f5-11",
+  "title": "Material clause with Recipient",
+  "page": 258,
+  "pages": [
+   258
+  ],
+  "chapter": 5
+ },
+ "f5-12": {
+  "id": "f5-12",
+  "title": "Examples of Scope: entity and Scope: process",
+  "page": 260,
+  "pages": [
+   260
+  ],
+  "chapter": 5
+ },
+ "f5-13": {
+  "id": "f5-13",
+  "title": "Operative and receptive in abstract material clauses",
+  "page": 263,
+  "pages": [
+   263
+  ],
+  "chapter": 5
+ },
+ "f5-14": {
+  "id": "f5-14",
+  "title": "Verbs like and please interpreted as operative/receptive pair",
+  "page": 267,
+  "pages": [
+   267
+  ],
+  "chapter": 5
+ },
+ "f5-15": {
+  "id": "f5-15",
+  "title": "Verbs like and please interpreted as ‘mental’ clauses",
+  "page": 267,
+  "pages": [
+   267
+  ],
+  "chapter": 5
+ },
+ "f5-16": {
+  "id": "f5-16",
+  "title": "Mental clause systems",
+  "page": 277,
+  "pages": [
+   277
+  ],
+  "chapter": 5
+ },
+ "f5-17": {
+  "id": "f5-17",
+  "title": "Relational clause systems",
+  "page": 283,
+  "pages": [
+   283
+  ],
+  "chapter": 5
+ },
+ "f5-18": {
+  "id": "f5-18",
+  "title": "Some examples of ‘intensive attributive’ clauses",
+  "page": 286,
+  "pages": [
+   286
+  ],
+  "chapter": 5
+ },
+ "f5-19": {
+  "id": "f5-19",
+  "title": "Some examples of ‘intensive identifying’ clauses",
+  "page": 296,
+  "pages": [
+   296
+  ],
+  "chapter": 5
+ },
+ "f5-20": {
+  "id": "f5-20",
+  "title": "Two analyses of Alice is the clever one",
+  "page": 297,
+  "pages": [
+   297
+  ],
+  "chapter": 5
+ },
+ "f5-21": {
+  "id": "f5-21",
+  "title": "Subject-Complement and Identified-Identifier",
+  "page": 298,
+  "pages": [
+   298
+  ],
+  "chapter": 5
+ },
+ "f5-22": {
+  "id": "f5-22",
+  "title": "‘Identifying’ clauses: direction of coding",
+  "page": 299,
+  "pages": [
+   299
+  ],
+  "chapter": 5
+ },
+ "f5-23": {
+  "id": "f5-23",
+  "title": "Subject-Complement, Identified-Identifier, and Token-Value",
+  "page": 300,
+  "pages": [
+   300
+  ],
+  "chapter": 5
+ },
+ "f5-24": {
+  "id": "f5-24",
+  "title": "‘Operative’ and ‘receptive’ in ‘identifying’ clauses",
+  "page": 300,
+  "pages": [
+   300
+  ],
+  "chapter": 5
+ },
+ "f5-25": {
+  "id": "f5-25",
+  "title": "Unmarked, singly marked and doubly marked variants",
+  "page": 301,
+  "pages": [
+   301
+  ],
+  "chapter": 5
+ },
+ "f5-26": {
+  "id": "f5-26",
+  "title": "Identifying and attributive relational clauses: ‘identifying: encoding’ – ‘identifying: decoding’ – ‘attributive: entity’ – ‘attributive: quality’",
+  "page": 306,
+  "pages": [
+   306
+  ],
+  "chapter": 5
+ },
+ "f5-27": {
+  "id": "f5-27",
+  "title": "‘Circumstantial attributive’ clauses",
+  "page": 310,
+  "pages": [
+   310
+  ],
+  "chapter": 5
+ },
+ "f5-28": {
+  "id": "f5-28",
+  "title": "Circumstantial identifying clauses",
+  "page": 313,
+  "pages": [
+   313
+  ],
+  "chapter": 5
+ },
+ "f5-29": {
+  "id": "f5-29",
+  "title": "Possessive attributive clauses",
+  "page": 315,
+  "pages": [
+   315
+  ],
+  "chapter": 5
+ },
+ "f5-30": {
+  "id": "f5-30",
+  "title": "Possessive identifying clauses",
+  "page": 316,
+  "pages": [
+   316
+  ],
+  "chapter": 5
+ },
+ "f5-31": {
+  "id": "f5-31",
+  "title": "Verbal clauses projecting quotes and reports",
+  "page": 323,
+  "pages": [
+   323
+  ],
+  "chapter": 5
+ },
+ "f5-32": {
+  "id": "f5-32",
+  "title": "Existential clauses",
+  "page": 328,
+  "pages": [
+   328
+  ],
+  "chapter": 5
+ },
+ "f5-33": {
+  "id": "f5-33",
+  "title": "Clauses with circumstantial elements",
+  "page": 352,
+  "pages": [
+   352
+  ],
+  "chapter": 5
+ },
+ "f5-34": {
+  "id": "f5-34",
+  "title": "Actor and Goal in Noah’s Ark",
+  "page": 355,
+  "pages": [
+   355
+  ],
+  "chapter": 5
+ },
+ "f5-35": {
+  "id": "f5-35",
+  "title": "Ergative patterning in ‘material’ clauses of motion",
+  "page": 355,
+  "pages": [
+   355
+  ],
+  "chapter": 5
+ },
+ "f5-36": {
+  "id": "f5-36",
+  "title": "Analysis of ‘middle’ and ‘effective’ clauses with Process = ‘form’",
+  "page": 358,
+  "pages": [
+   358
+  ],
+  "chapter": 5
+ },
+ "f5-37": {
+  "id": "f5-37",
+  "title": "Transitive and ergative interpretations",
+  "page": 360,
+  "pages": [
+   360
+  ],
+  "chapter": 5
+ },
+ "f5-38": {
+  "id": "f5-38",
+  "title": "Types of receptive clause",
+  "page": 361,
+  "pages": [
+   361
+  ],
+  "chapter": 5
+ },
+ "f5-39": {
+  "id": "f5-39",
+  "title": "Beneficiary as Subject",
+  "page": 365,
+  "pages": [
+   365
+  ],
+  "chapter": 5
+ },
+ "f5-40": {
+  "id": "f5-40",
+  "title": "Clause nucleus of Process + Medium, inner ring of Agent, Beneficiary and Range and outer ring of circumstances",
+  "page": 367,
+  "pages": [
+   367
+  ],
+  "chapter": 5
+ },
+ "f5-41": {
+  "id": "f5-41",
+  "title": "The systems of AGENCY, RANGING and VOICE",
+  "page": 369,
+  "pages": [
+   369
+  ],
+  "chapter": 5
+ },
+ "f5-42": {
+  "id": "f5-42",
+  "title": "Circumstantial receptive clauses",
+  "page": 370,
+  "pages": [
+   370
+  ],
+  "chapter": 5
+ },
+ "f5-43": {
+  "id": "f5-43",
+  "title": "Transitive and ergative analyses of relational clauses",
+  "page": 372,
+  "pages": [
+   372
+  ],
+  "chapter": 5
+ },
+ "f5-44": {
+  "id": "f5-44",
+  "title": "Second-order Agent in material and mental clauses",
+  "page": 372,
+  "pages": [
+   372
+  ],
+  "chapter": 5
+ },
+ "f5-45": {
+  "id": "f5-45",
+  "title": "Second-order Agent in receptive (material, mental and relational) clauses",
+  "page": 372,
+  "pages": [
+   372
+  ],
+  "chapter": 5
+ },
+ "f5-46": {
+  "id": "f5-46",
+  "title": "System network of TRANSITIVITY (AGENCY and PROCESS TYPE)",
+  "page": 374,
+  "pages": [
+   374
+  ],
+  "chapter": 5
+ },
+ "t5-1": {
+  "id": "t5-1",
+  "title": "Examples of different process types from ‘Interview of Chinua Achebe’ (process in bold; process + participants underlined; circumstances in italics)",
+  "page": 233,
+  "pages": [
+   233
+  ],
+  "chapter": 5
+ },
+ "t5-2": {
+  "id": "t5-2",
+  "title": "Typical experiential functions of group and phrase classes",
+  "page": 241,
+  "pages": [
+   241
+  ],
+  "chapter": 5
+ },
+ "t5-3": {
+  "id": "t5-3",
+  "title": "Deictic systems of verbal group and nominal group",
+  "page": 242,
+  "pages": [
+   242
+  ],
+  "chapter": 5
+ },
+ "t5-4": {
+  "id": "t5-4",
+  "title": "type of doing: ‘creative’/‘transformative’",
+  "page": 249,
+  "pages": [
+   249
+  ],
+  "chapter": 5
+ },
+ "t5-5": {
+  "id": "t5-5",
+  "title": "Examples of verbs serving as Process in different material clause types",
+  "page": 253,
+  "pages": [
+   253,
+   255
+  ],
+  "chapter": 5
+ },
+ "t5-6": {
+  "id": "t5-6",
+  "title": "Type of doing and additional participants in ‘material’ clauses",
+  "page": 257,
+  "pages": [
+   257
+  ],
+  "chapter": 5
+ },
+ "t5-7": {
+  "id": "t5-7",
+  "title": "Properties differentiating ‘material’ and ‘mental’ clauses",
+  "page": 268,
+  "pages": [
+   268
+  ],
+  "chapter": 5
+ },
+ "t5-8": {
+  "id": "t5-8",
+  "title": "Unmarked present tense with material and mental processes",
+  "page": 274,
+  "pages": [
+   274
+  ],
+  "chapter": 5
+ },
+ "t5-9": {
+  "id": "t5-9",
+  "title": "type of sensing",
+  "page": 275,
+  "pages": [
+   275
+  ],
+  "chapter": 5
+ },
+ "t5-10": {
+  "id": "t5-10",
+  "title": "Examples of verbs serving as Process in mental clauses",
+  "page": 276,
+  "pages": [
+   276
+  ],
+  "chapter": 5
+ },
+ "t5-11": {
+  "id": "t5-11",
+  "title": "Inner and outer experience construed by different process types",
+  "page": 279,
+  "pages": [
+   279
+  ],
+  "chapter": 5
+ },
+ "t5-12": {
+  "id": "t5-12",
+  "title": "The principal categories of ‘relational’ clause",
+  "page": 284,
+  "pages": [
+   284
+  ],
+  "chapter": 5
+ },
+ "t5-13": {
+  "id": "t5-13",
+  "title": "Expounding – categorizing: entry on dinosaur29",
+  "page": 285,
+  "pages": [
+   285
+  ],
+  "chapter": 5
+ },
+ "t5-14": {
+  "id": "t5-14",
+  "title": "Examples of verbs serving as Process in intensive clauses",
+  "page": 288,
+  "pages": [
+   288
+  ],
+  "chapter": 5
+ },
+ "t5-15": {
+  "id": "t5-15",
+  "title": "Examples of Attributes within the ‘semiotic’ domain",
+  "page": 292,
+  "pages": [
+   292
+  ],
+  "chapter": 5
+ },
+ "t5-16": {
+  "id": "t5-16",
+  "title": "Sensing as Attribute and as Process",
+  "page": 293,
+  "pages": [
+   293
+  ],
+  "chapter": 5
+ },
+ "t5-17": {
+  "id": "t5-17",
+  "title": "Examples of circumstantial agnates in ‘relational’ clauses of Senser and Phenomenon",
+  "page": 294,
+  "pages": [
+   294
+  ],
+  "chapter": 5
+ },
+ "t5-18": {
+  "id": "t5-18",
+  "title": "Markedness in voice and information",
+  "page": 302,
+  "pages": [
+   302
+  ],
+  "chapter": 5
+ },
+ "t5-19": {
+  "id": "t5-19",
+  "title": "Token and Value in circumstantial identifying clauses with circumstance as participants",
+  "page": 311,
+  "pages": [
+   311
+  ],
+  "chapter": 5
+ },
+ "t5-20": {
+  "id": "t5-20",
+  "title": "Circumstantial verbs",
+  "page": 313,
+  "pages": [
+   313
+  ],
+  "chapter": 5
+ },
+ "t5-21": {
+  "id": "t5-21",
+  "title": "Possessive verbs",
+  "page": 316,
+  "pages": [
+   316
+  ],
+  "chapter": 5
+ },
+ "t5-22": {
+  "id": "t5-22",
+  "title": "Summary of ‘relational’ clauses",
+  "page": 318,
+  "pages": [
+   318,
+   319
+  ],
+  "chapter": 5
+ },
+ "t5-23": {
+  "id": "t5-23",
+  "title": "Inner and outer experience construed by different process types",
+  "page": 320,
+  "pages": [
+   320
+  ],
+  "chapter": 5
+ },
+ "t5-24": {
+  "id": "t5-24",
+  "title": "Examples of verbs serving as Process in behavioural clauses",
+  "page": 321,
+  "pages": [
+   321
+  ],
+  "chapter": 5
+ },
+ "t5-25": {
+  "id": "t5-25",
+  "title": "Examples of verbs serving as Process in verbal clauses",
+  "page": 324,
+  "pages": [
+   324
+  ],
+  "chapter": 5
+ },
+ "t5-26": {
+  "id": "t5-26",
+  "title": "Examples of verbs serving as Process in existential clauses",
+  "page": 329,
+  "pages": [
+   329
+  ],
+  "chapter": 5
+ },
+ "t5-27": {
+  "id": "t5-27",
+  "title": "Process types, their meanings, and characteristic participants",
+  "page": 330,
+  "pages": [
+   330
+  ],
+  "chapter": 5
+ },
+ "t5-28": {
+  "id": "t5-28",
+  "title": "Types of circumstantial element",
+  "page": 332,
+  "pages": [
+   332,
+   333
+  ],
+  "chapter": 5
+ },
+ "t5-29": {
+  "id": "t5-29",
+  "title": "Circumstantials of extent and location",
+  "page": 334,
+  "pages": [
+   334
+  ],
+  "chapter": 5
+ },
+ "t5-30": {
+  "id": "t5-30",
+  "title": "Definite and indefinite extent and location",
+  "page": 336,
+  "pages": [
+   336
+  ],
+  "chapter": 5
+ },
+ "t5-31": {
+  "id": "t5-31",
+  "title": "Absolute and relative location",
+  "page": 336,
+  "pages": [
+   336
+  ],
+  "chapter": 5
+ },
+ "t5-32": {
+  "id": "t5-32",
+  "title": "Rest and motion",
+  "page": 336,
+  "pages": [
+   336
+  ],
+  "chapter": 5
+ },
+ "t5-33": {
+  "id": "t5-33",
+  "title": "Examples of Manner circumstantials",
+  "page": 340,
+  "pages": [
+   340
+  ],
+  "chapter": 5
+ },
+ "t5-34": {
+  "id": "t5-34",
+  "title": "Examples of Cause circumstantials",
+  "page": 341,
+  "pages": [
+   341
+  ],
+  "chapter": 5
+ },
+ "t5-35": {
+  "id": "t5-35",
+  "title": "Examples of Accompaniment circumstantials",
+  "page": 343,
+  "pages": [
+   343
+  ],
+  "chapter": 5
+ },
+ "t5-36": {
+  "id": "t5-36",
+  "title": "Participant functions realized by prepositional phrases",
+  "page": 349,
+  "pages": [
+   349
+  ],
+  "chapter": 5
+ },
+ "t5-37": {
+  "id": "t5-37",
+  "title": "The complementarity of the transitive and ergative models of transitivity in English",
+  "page": 353,
+  "pages": [
+   353
+  ],
+  "chapter": 5
+ },
+ "t5-38": {
+  "id": "t5-38",
+  "title": "Distribution of entities in transitive participant roles",
+  "page": 354,
+  "pages": [
+   354
+  ],
+  "chapter": 5
+ },
+ "t5-39": {
+  "id": "t5-39",
+  "title": "Recipe examples of the same verb in ‘effective’ and ‘middle’ clauses",
+  "page": 357,
+  "pages": [
+   357
+  ],
+  "chapter": 5
+ },
+ "t5-40": {
+  "id": "t5-40",
+  "title": "Ergative and transitive functions in ‘material’ clauses",
+  "page": 358,
+  "pages": [
+   358
+  ],
+  "chapter": 5
+ },
+ "t5-41": {
+  "id": "t5-41",
+  "title": "Table of transitivity functions, showing transitive and ergative equivalents (participant functions only)",
+  "page": 363,
+  "pages": [
+   363
+  ],
+  "chapter": 5
+ },
+ "t5-42": {
+  "id": "t5-42",
+  "title": "Transitive and ergative in identifying relational clauses50",
+  "page": 364,
+  "pages": [
+   364
+  ],
+  "chapter": 5
+ },
+ "t5-43": {
+  "id": "t5-43",
+  "title": "Range in different process types",
+  "page": 365,
+  "pages": [
+   365
+  ],
+  "chapter": 5
+ },
+ "t5-44": {
+  "id": "t5-44",
+  "title": "Association of prepositional phrase with textual prominence",
+  "page": 368,
+  "pages": [
+   368
+  ],
+  "chapter": 5
+ },
+ "t5-45": {
+  "id": "t5-45",
+  "title": "Criteria for distinguishing process types",
+  "page": 373,
+  "pages": [
+   373
+  ],
+  "chapter": 5
+ },
+ "t5-46": {
+  "id": "t5-46",
+  "title": "Extract from interview with Chinua Achebe",
+  "page": 375,
+  "pages": [
+   375,
+   376,
+   377
+  ],
+  "chapter": 5
+ },
+ "f6-1": {
+  "id": "f6-1",
+  "title": "Experiential structure of part of a nominal group",
+  "page": 383,
+  "pages": [
+   383
+  ],
+  "chapter": 6
+ },
+ "f6-2": {
+  "id": "f6-2",
+  "title": "The nominal group system network: determination",
+  "page": 385,
+  "pages": [
+   385
+  ],
+  "chapter": 6
+ },
+ "f6-3": {
+  "id": "f6-3",
+  "title": "Nominal group with (a) prepositional phrase, (b) non-finite clause, and (c) finite clause as Qualifier",
+  "page": 402,
+  "pages": [
+   402
+  ],
+  "chapter": 6
+ },
+ "f6-4": {
+  "id": "f6-4",
+  "title": "The English person categories",
+  "page": 403,
+  "pages": [
+   403
+  ],
+  "chapter": 6
+ },
+ "f6-5": {
+  "id": "f6-5",
+  "title": "Nominal group, showing multivariate experiential structure",
+  "page": 407,
+  "pages": [
+   407
+  ],
+  "chapter": 6
+ },
+ "f6-6": {
+  "id": "f6-6",
+  "title": "Head and Modifier",
+  "page": 408,
+  "pages": [
+   408
+  ],
+  "chapter": 6
+ },
+ "f6-7": {
+  "id": "f6-7",
+  "title": "Modification: a further example",
+  "page": 408,
+  "pages": [
+   408
+  ],
+  "chapter": 6
+ },
+ "f6-8": {
+  "id": "f6-8",
+  "title": "Submodification",
+  "page": 409,
+  "pages": [
+   409
+  ],
+  "chapter": 6
+ },
+ "f6-9": {
+  "id": "f6-9",
+  "title": "Nominal group with (a) Numerative as Head, (b) and (c) Deictic as Head",
+  "page": 410,
+  "pages": [
+   410
+  ],
+  "chapter": 6
+ },
+ "f6-10": {
+  "id": "f6-10",
+  "title": "Nominal group with substitute one",
+  "page": 410,
+  "pages": [
+   410
+  ],
+  "chapter": 6
+ },
+ "f6-11": {
+  "id": "f6-11",
+  "title": "Internal structure of the measure expression (or other embedded Numerative)",
+  "page": 411,
+  "pages": [
+   411
+  ],
+  "chapter": 6
+ },
+ "f6-12": {
+  "id": "f6-12",
+  "title": "Nominal group with facet expression",
+  "page": 415,
+  "pages": [
+   415
+  ],
+  "chapter": 6
+ },
+ "f6-13": {
+  "id": "f6-13",
+  "title": "Experiential structure of the verbal group",
+  "page": 416,
+  "pages": [
+   416
+  ],
+  "chapter": 6
+ },
+ "f6-14": {
+  "id": "f6-14",
+  "title": "Verbal group with marked polarity and contrastive tense",
+  "page": 417,
+  "pages": [
+   417
+  ],
+  "chapter": 6
+ },
+ "f6-15": {
+  "id": "f6-15",
+  "title": "Building up the ‘present in past in present’ tense",
+  "page": 417,
+  "pages": [
+   417
+  ],
+  "chapter": 6
+ },
+ "f6-16": {
+  "id": "f6-16",
+  "title": "Naming of tenses",
+  "page": 419,
+  "pages": [
+   419
+  ],
+  "chapter": 6
+ },
+ "f6-17": {
+  "id": "f6-17",
+  "title": "Passive verbal groups",
+  "page": 419,
+  "pages": [
+   419
+  ],
+  "chapter": 6
+ },
+ "f6-18": {
+  "id": "f6-18",
+  "title": "Building up a complex tense form from the left and from the right, with associated temporal Adjuncts showing mirror concord",
+  "page": 423,
+  "pages": [
+   423
+  ],
+  "chapter": 6
+ },
+ "f6-19": {
+  "id": "f6-19",
+  "title": "The verbal group system network",
+  "page": 429,
+  "pages": [
+   429
+  ],
+  "chapter": 6
+ },
+ "f6-20": {
+  "id": "f6-20",
+  "title": "Transitivity analysis of phrasal verb",
+  "page": 435,
+  "pages": [
+   435
+  ],
+  "chapter": 6
+ },
+ "f6-21": {
+  "id": "f6-21",
+  "title": "Phrasal verb in transitivity and mood structure",
+  "page": 436,
+  "pages": [
+   436
+  ],
+  "chapter": 6
+ },
+ "f6-22": {
+  "id": "f6-22",
+  "title": "Further examples of phrasal verbs",
+  "page": 437,
+  "pages": [
+   437
+  ],
+  "chapter": 6
+ },
+ "f6-23": {
+  "id": "f6-23",
+  "title": "Clause with ‘stretched verb construction’",
+  "page": 438,
+  "pages": [
+   438
+  ],
+  "chapter": 6
+ },
+ "f6-24": {
+  "id": "f6-24",
+  "title": "Premodification in the adverbial group",
+  "page": 439,
+  "pages": [
+   439
+  ],
+  "chapter": 6
+ },
+ "f6-25": {
+  "id": "f6-25",
+  "title": "Adverbial groups with embedded Postmodifiers",
+  "page": 441,
+  "pages": [
+   441
+  ],
+  "chapter": 6
+ },
+ "f6-26": {
+  "id": "f6-26",
+  "title": "Representation of prepositional phrase",
+  "page": 444,
+  "pages": [
+   444
+  ],
+  "chapter": 6
+ },
+ "t6-1": {
+  "id": "t6-1",
+  "title": "Group and phrase classes in relation to clause function",
+  "page": 382,
+  "pages": [
+   382
+  ],
+  "chapter": 6
+ },
+ "t6-2": {
+  "id": "t6-2",
+  "title": "Items (determiners, or [embedded] nominal groups) functioning as specific Deictic",
+  "page": 384,
+  "pages": [
+   384
+  ],
+  "chapter": 6
+ },
+ "t6-3": {
+  "id": "t6-3",
+  "title": "Determiners functioning as non-specific Deictic",
+  "page": 387,
+  "pages": [
+   387
+  ],
+  "chapter": 6
+ },
+ "t6-4": {
+  "id": "t6-4",
+  "title": "Parallel between specific and non-specific determiners",
+  "page": 387,
+  "pages": [
+   387
+  ],
+  "chapter": 6
+ },
+ "t6-5": {
+  "id": "t6-5",
+  "title": "Number in specific nominal groups",
+  "page": 388,
+  "pages": [
+   388
+  ],
+  "chapter": 6
+ },
+ "t6-6": {
+  "id": "t6-6",
+  "title": "Number in non-specific nominal groups",
+  "page": 388,
+  "pages": [
+   388
+  ],
+  "chapter": 6
+ },
+ "t6-7": {
+  "id": "t6-7",
+  "title": "Nominal groups referring to members of a class (‘particular’) or to the class itself (‘general’)",
+  "page": 389,
+  "pages": [
+   389
+  ],
+  "chapter": 6
+ },
+ "t6-8": {
+  "id": "t6-8",
+  "title": "Adjectives frequently occurring as post-Deictic",
+  "page": 393,
+  "pages": [
+   393
+  ],
+  "chapter": 6
+ },
+ "t6-9": {
+  "id": "t6-9",
+  "title": "Items (numerals, or [embedded] nominal groups) functioning as Numerative",
+  "page": 394,
+  "pages": [
+   394
+  ],
+  "chapter": 6
+ },
+ "t6-10": {
+  "id": "t6-10",
+  "title": "Nominal groups with Head dissociated from Thing and conflated with one of the Premodifiers",
+  "page": 413,
+  "pages": [
+   413
+  ],
+  "chapter": 6
+ },
+ "t6-11": {
+  "id": "t6-11",
+  "title": "Extended Numeratives",
+  "page": 414,
+  "pages": [
+   414
+  ],
+  "chapter": 6
+ },
+ "t6-12": {
+  "id": "t6-12",
+  "title": "Realization of primary and secondary tenses",
+  "page": 418,
+  "pages": [
+   418
+  ],
+  "chapter": 6
+ },
+ "t6-13": {
+  "id": "t6-13",
+  "title": "The finite and non-finite/modalized tense systems",
+  "page": 420,
+  "pages": [
+   420,
+   421,
+   422
+  ],
+  "chapter": 6
+ },
+ "t6-14": {
+  "id": "t6-14",
+  "title": "Derivation of System III by the neutralization of certain contrasts in System I",
+  "page": 425,
+  "pages": [
+   425
+  ],
+  "chapter": 6
+ },
+ "t6-15": {
+  "id": "t6-15",
+  "title": "System I tenses, showing construction of serial time",
+  "page": 428,
+  "pages": [
+   428
+  ],
+  "chapter": 6
+ },
+ "t6-16": {
+  "id": "t6-16",
+  "title": "Realizations of terms in verbal group system network",
+  "page": 431,
+  "pages": [
+   431,
+   432
+  ],
+  "chapter": 6
+ },
+ "t6-17": {
+  "id": "t6-17",
+  "title": "Examples of phasal types of phrasal verb",
+  "page": 434,
+  "pages": [
+   434
+  ],
+  "chapter": 6
+ },
+ "t6-18": {
+  "id": "t6-18",
+  "title": "Classes of adverb serving as Head in adverbial groups",
+  "page": 439,
+  "pages": [
+   439
+  ],
+  "chapter": 6
+ },
+ "t6-19": {
+  "id": "t6-19",
+  "title": "Word classes and their typical functions in groups",
+  "page": 446,
+  "pages": [
+   446
+  ],
+  "chapter": 6
+ },
+ "f7-1": {
+  "id": "f7-1",
+  "title": "Clause complex representing a sequence in a narrative episode",
+  "page": 449,
+  "pages": [
+   449
+  ],
+  "chapter": 7
+ },
+ "f7-2": {
+  "id": "f7-2",
+  "title": "The location of the clause complex in terms of stratification, metafunction and rank",
+  "page": 454,
+  "pages": [
+   454
+  ],
+  "chapter": 7
+ },
+ "f7-3": {
+  "id": "f7-3",
+  "title": "The systems of clause complexing",
+  "page": 457,
+  "pages": [
+   457
+  ],
+  "chapter": 7
+ },
+ "f7-4": {
+  "id": "f7-4",
+  "title": "Clause complex with nesting",
+  "page": 461,
+  "pages": [
+   461
+  ],
+  "chapter": 7
+ },
+ "f7-5": {
+  "id": "f7-5",
+  "title": "Projection and expansion represented by the conventions of comic strips",
+  "page": 462,
+  "pages": [
+   462
+  ],
+  "chapter": 7
+ },
+ "f7-6": {
+  "id": "f7-6",
+  "title": "Clause complexes of the ‘expansion’ type",
+  "page": 464,
+  "pages": [
+   464
+  ],
+  "chapter": 7
+ },
+ "f7-7": {
+  "id": "f7-7",
+  "title": "Clause complex of the ‘projection’ type",
+  "page": 464,
+  "pages": [
+   464
+  ],
+  "chapter": 7
+ },
+ "f7-8": {
+  "id": "f7-8",
+  "title": "Quantitative profile of intersection of taxis and logico-semantic type in a sample of texts from spoken and written registers (n = 6,832 clause nexuses)",
+  "page": 467,
+  "pages": [
+   467
+  ],
+  "chapter": 7
+ },
+ "f7-9": {
+  "id": "f7-9",
+  "title": "Examples involving more than one type of taxis and/or logico-semantic relation (continued overleaf)",
+  "page": 468,
+  "pages": [
+   468
+  ],
+  "chapter": 7
+ },
+ "f7-10": {
+  "id": "f7-10",
+  "title": "Hypotaxis and parataxis combined: box diagram",
+  "page": 476,
+  "pages": [
+   476
+  ],
+  "chapter": 7
+ },
+ "f7-11": {
+  "id": "f7-11",
+  "title": "Hypotaxis and parataxis combined: tree diagram",
+  "page": 476,
+  "pages": [
+   476
+  ],
+  "chapter": 7
+ },
+ "f7-12": {
+  "id": "f7-12",
+  "title": "(a–b) Hypotaxis and parataxis combined: dependency diagram",
+  "page": 477,
+  "pages": [
+   477
+  ],
+  "chapter": 7
+ },
+ "f7-13": {
+  "id": "f7-13",
+  "title": "Alternative diagram for a clause complex",
+  "page": 478,
+  "pages": [
+   478
+  ],
+  "chapter": 7
+ },
+ "f7-14": {
+  "id": "f7-14",
+  "title": "Elaborating clauses – rankshifted within nominal group vs. hypotactically related within clause nexus",
+  "page": 510,
+  "pages": [
+   510
+  ],
+  "chapter": 7
+ },
+ "f7-15": {
+  "id": "f7-15",
+  "title": "Analysis of a clause containing a nominal group with embedded clause as Postmodifier",
+  "page": 512,
+  "pages": [
+   512
+  ],
+  "chapter": 7
+ },
+ "f7-16": {
+  "id": "f7-16",
+  "title": "Embedding on a Premodifier",
+  "page": 515,
+  "pages": [
+   515
+  ],
+  "chapter": 7
+ },
+ "f7-17": {
+  "id": "f7-17",
+  "title": "Elaborating embedded clause (finite) as Head",
+  "page": 515,
+  "pages": [
+   515
+  ],
+  "chapter": 7
+ },
+ "f7-18": {
+  "id": "f7-18",
+  "title": "Circumstantial identifying clause with embedded enhancing clauses",
+  "page": 522,
+  "pages": [
+   522
+  ],
+  "chapter": 7
+ },
+ "f7-19": {
+  "id": "f7-19",
+  "title": "System network of projection",
+  "page": 530,
+  "pages": [
+   530
+  ],
+  "chapter": 7
+ },
+ "f7-20": {
+  "id": "f7-20",
+  "title": "Reported speech",
+  "page": 538,
+  "pages": [
+   538
+  ],
+  "chapter": 7
+ },
+ "f7-21": {
+  "id": "f7-21",
+  "title": "The two basic patterns of projection – quoting speech and reporting thought",
+  "page": 539,
+  "pages": [
+   539
+  ],
+  "chapter": 7
+ },
+ "f7-22": {
+  "id": "f7-22",
+  "title": "Nominal group with embedded projection",
+  "page": 553,
+  "pages": [
+   553
+  ],
+  "chapter": 7
+ },
+ "f7-23": {
+  "id": "f7-23",
+  "title": "Attributive clause with projected fact",
+  "page": 558,
+  "pages": [
+   558
+  ],
+  "chapter": 7
+ },
+ "f7-24": {
+  "id": "f7-24",
+  "title": "Mental process with (a) idea, (b) fact",
+  "page": 562,
+  "pages": [
+   562
+  ],
+  "chapter": 7
+ },
+ "f7-25": {
+  "id": "f7-25",
+  "title": "Hypotactic projection (a), contrasted with fact as postposed subject (b)",
+  "page": 563,
+  "pages": [
+   563
+  ],
+  "chapter": 7
+ },
+ "f7-26": {
+  "id": "f7-26",
+  "title": "Clause complex with thematic hypotactic clause in the development of a narrative episode",
+  "page": 570,
+  "pages": [
+   570
+  ],
+  "chapter": 7
+ },
+ "f7-27": {
+  "id": "f7-27",
+  "title": "Theme in clause nexus and tactically related clauses",
+  "page": 571,
+  "pages": [
+   571
+  ],
+  "chapter": 7
+ },
+ "t7-1": {
+  "id": "t7-1",
+  "title": "Clause complexes in an episode within a narrative",
+  "page": 450,
+  "pages": [
+   450
+  ],
+  "chapter": 7
+ },
+ "t7-2": {
+  "id": "t7-2",
+  "title": "Projection and expansion manifested in clause and clause complex",
+  "page": 452,
+  "pages": [
+   452
+  ],
+  "chapter": 7
+ },
+ "t7-3": {
+  "id": "t7-3",
+  "title": "Ranking units across strata",
+  "page": 455,
+  "pages": [
+   455
+  ],
+  "chapter": 7
+ },
+ "t7-4": {
+  "id": "t7-4",
+  "title": "Primary and secondary clauses in a clause nexus",
+  "page": 461,
+  "pages": [
+   461
+  ],
+  "chapter": 7
+ },
+ "t7-5": {
+  "id": "t7-5",
+  "title": "Basic types of clause complex",
+  "page": 466,
+  "pages": [
+   466
+  ],
+  "chapter": 7
+ },
+ "t7-6": {
+  "id": "t7-6",
+  "title": "Univariate and multivariate structure",
+  "page": 471,
+  "pages": [
+   471
+  ],
+  "chapter": 7
+ },
+ "t7-7": {
+  "id": "t7-7",
+  "title": "Properties of parataxis and hypotaxis",
+  "page": 472,
+  "pages": [
+   472
+  ],
+  "chapter": 7
+ },
+ "t7-8": {
+  "id": "t7-8",
+  "title": "Paratactic and hypotactic elaboration",
+  "page": 481,
+  "pages": [
+   481
+  ],
+  "chapter": 7
+ },
+ "t7-9": {
+  "id": "t7-9",
+  "title": "Categories of extension and principal markers",
+  "page": 490,
+  "pages": [
+   490
+  ],
+  "chapter": 7
+ },
+ "t7-10": {
+  "id": "t7-10",
+  "title": "Categories of enhancement and principal markers",
+  "page": 496,
+  "pages": [
+   496,
+   497
+  ],
+  "chapter": 7
+ },
+ "t7-11": {
+  "id": "t7-11",
+  "title": "Conjunctive markers used for more than one type of expansion",
+  "page": 506,
+  "pages": [
+   506
+  ],
+  "chapter": 7
+ },
+ "t7-12": {
+  "id": "t7-12",
+  "title": "Types of embedding (rankshift)",
+  "page": 511,
+  "pages": [
+   511
+  ],
+  "chapter": 7
+ },
+ "t7-13": {
+  "id": "t7-13",
+  "title": "Embedding involving circumstantial relations",
+  "page": 517,
+  "pages": [
+   517
+  ],
+  "chapter": 7
+ },
+ "t7-14": {
+  "id": "t7-14",
+  "title": "Nouns of expansion",
+  "page": 520,
+  "pages": [
+   520
+  ],
+  "chapter": 7
+ },
+ "t7-15": {
+  "id": "t7-15",
+  "title": "Process type environments of ‘act’ clauses",
+  "page": 525,
+  "pages": [
+   525
+  ],
+  "chapter": 7
+ },
+ "t7-16": {
+  "id": "t7-16",
+  "title": "Paratactic, hypotactic and embedded expansions",
+  "page": 526,
+  "pages": [
+   526,
+   527
+  ],
+  "chapter": 7
+ },
+ "t7-17": {
+  "id": "t7-17",
+  "title": "Four kinds of projection nexus",
+  "page": 529,
+  "pages": [
+   529
+  ],
+  "chapter": 7
+ },
+ "t7-18": {
+  "id": "t7-18",
+  "title": "Projection of propositions and proposals",
+  "page": 530,
+  "pages": [
+   530
+  ],
+  "chapter": 7
+ },
+ "t7-19": {
+  "id": "t7-19",
+  "title": "Paratactic projection: sequence of clauses in nexus and typical tone selections",
+  "page": 531,
+  "pages": [
+   531
+  ],
+  "chapter": 7
+ },
+ "t7-20": {
+  "id": "t7-20",
+  "title": "Verbs serving as Process in ‘verbal’ clauses used to quote",
+  "page": 533,
+  "pages": [
+   533
+  ],
+  "chapter": 7
+ },
+ "t7-21": {
+  "id": "t7-21",
+  "title": "Verbs serving as Process in ‘mental’ clauses reporting ideas",
+  "page": 536,
+  "pages": [
+   536
+  ],
+  "chapter": 7
+ },
+ "t7-22": {
+  "id": "t7-22",
+  "title": "Quoting and reporting across mood types",
+  "page": 540,
+  "pages": [
+   540
+  ],
+  "chapter": 7
+ },
+ "t7-23": {
+  "id": "t7-23",
+  "title": "Verbs serving as Process in ‘verbal’ clauses reporting propositions and proposals",
+  "page": 542,
+  "pages": [
+   542
+  ],
+  "chapter": 7
+ },
+ "t7-24": {
+  "id": "t7-24",
+  "title": "Non-sequent and sequent systems",
+  "page": 548,
+  "pages": [
+   548
+  ],
+  "chapter": 7
+ },
+ "t7-25": {
+  "id": "t7-25",
+  "title": "Direct, free indirect and indirect speech",
+  "page": 552,
+  "pages": [
+   552
+  ],
+  "chapter": 7
+ },
+ "t7-26": {
+  "id": "t7-26",
+  "title": "Nouns of projection and nouns of fact",
+  "page": 555,
+  "pages": [
+   555
+  ],
+  "chapter": 7
+ },
+ "t7-27": {
+  "id": "t7-27",
+  "title": "it is Attribute: adjective/ noun that ... t",
+  "page": 560,
+  "pages": [
+   560
+  ],
+  "chapter": 7
+ },
+ "t7-28": {
+  "id": "t7-28",
+  "title": "Hypotactic projection vs. fact clauses across process types",
+  "page": 564,
+  "pages": [
+   564
+  ],
+  "chapter": 7
+ },
+ "t7-29": {
+  "id": "t7-29",
+  "title": "Projection of propositions and proposals",
+  "page": 567,
+  "pages": [
+   567
+  ],
+  "chapter": 7
+ },
+ "t7-30": {
+  "id": "t7-30",
+  "title": "Tone concord and tone sequence in clause complexes",
+  "page": 573,
+  "pages": [
+   573
+  ],
+  "chapter": 7
+ },
+ "f8-1": {
+  "id": "f8-1",
+  "title": "Nominal group with word complexes",
+  "page": 583,
+  "pages": [
+   583
+  ],
+  "chapter": 8
+ },
+ "f8-2": {
+  "id": "f8-2",
+  "title": "(a) Two hypotactic (elaborating) prepositional phrases, (b) one prepositional phrase with paratactic nominal group complex as Complement",
+  "page": 585,
+  "pages": [
+   585
+  ],
+  "chapter": 8
+ },
+ "f8-3": {
+  "id": "f8-3",
+  "title": "Hypotactic verbal group complex: phase",
+  "page": 590,
+  "pages": [
+   590
+  ],
+  "chapter": 8
+ },
+ "f8-4": {
+  "id": "f8-4",
+  "title": "Hypotactic verbal group complex: conation",
+  "page": 592,
+  "pages": [
+   592
+  ],
+  "chapter": 8
+ },
+ "f8-5": {
+  "id": "f8-5",
+  "title": "Hypotactic verbal group complex: modulation",
+  "page": 593,
+  "pages": [
+   593
+  ],
+  "chapter": 8
+ },
+ "f8-6": {
+  "id": "f8-6",
+  "title": "Active/passive phased hypotactic verbal group complex",
+  "page": 595,
+  "pages": [
+   595
+  ],
+  "chapter": 8
+ },
+ "f8-7": {
+  "id": "f8-7",
+  "title": "Active/passive conative hypotactic verbal group complex",
+  "page": 596,
+  "pages": [
+   596
+  ],
+  "chapter": 8
+ },
+ "f8-8": {
+  "id": "f8-8",
+  "title": "Active/passive modulated hypotactic verbal group complex",
+  "page": 597,
+  "pages": [
+   597
+  ],
+  "chapter": 8
+ },
+ "f8-9": {
+  "id": "f8-9",
+  "title": "Interpretation of causative forms",
+  "page": 598,
+  "pages": [
+   598
+  ],
+  "chapter": 8
+ },
+ "f8-10": {
+  "id": "f8-10",
+  "title": "A three-participant causative",
+  "page": 598,
+  "pages": [
+   598
+  ],
+  "chapter": 8
+ },
+ "f8-11": {
+  "id": "f8-11",
+  "title": "Hypotactic verbal group complex: causative",
+  "page": 599,
+  "pages": [
+   599
+  ],
+  "chapter": 8
+ },
+ "f8-12": {
+  "id": "f8-12",
+  "title": "Modulation (a) as causative verbal group complex with Agent (b) as verbal group complex (c) as modality (finite element of verbal group)",
+  "page": 602,
+  "pages": [
+   602
+  ],
+  "chapter": 8
+ },
+ "f8-13": {
+  "id": "f8-13",
+  "title": "Projecting clause nexus with want",
+  "page": 603,
+  "pages": [
+   603
+  ],
+  "chapter": 8
+ },
+ "f8-14": {
+  "id": "f8-14",
+  "title": "Projecting verbal group/clause nexuses: (a) Mary wanted to go (i) as verbal group complex [preferred], (ii) as clause complex; (b) Mary wanted John to go (i) as verbal group complex, (ii) [preferred] as clause nexus; (c) Mary wished that she",
+  "page": 605,
+  "pages": [
+   605
+  ],
+  "chapter": 8
+ },
+ "f8-15": {
+  "id": "f8-15",
+  "title": "The systems of the verbal group complex",
+  "page": 608,
+  "pages": [
+   608
+  ],
+  "chapter": 8
+ },
+ "t8-1": {
+  "id": "t8-1",
+  "title": "taxis and logico-semantic type at group rank",
+  "page": 578,
+  "pages": [
+   578
+  ],
+  "chapter": 8
+ },
+ "t8-2": {
+  "id": "t8-2",
+  "title": "Perfective and imperfective in the secondary verbal group",
+  "page": 588,
+  "pages": [
+   588
+  ],
+  "chapter": 8
+ },
+ "t8-3": {
+  "id": "t8-3",
+  "title": "PHASE",
+  "page": 589,
+  "pages": [
+   589
+  ],
+  "chapter": 8
+ },
+ "t8-4": {
+  "id": "t8-4",
+  "title": "CONATION",
+  "page": 591,
+  "pages": [
+   591
+  ],
+  "chapter": 8
+ },
+ "t8-5": {
+  "id": "t8-5",
+  "title": "MODULATION",
+  "page": 593,
+  "pages": [
+   593
+  ],
+  "chapter": 8
+ },
+ "t8-6": {
+  "id": "t8-6",
+  "title": "CAUSATIVES",
+  "page": 599,
+  "pages": [
+   599
+  ],
+  "chapter": 8
+ },
+ "t8-7": {
+  "id": "t8-7",
+  "title": "Some types of projection in the hypotactic verbal group complex",
+  "page": 606,
+  "pages": [
+   606
+  ],
+  "chapter": 8
+ },
+ "f9-1": {
+  "id": "f9-1",
+  "title": "Systemic and structural analysis of one clause in Table 9-2",
+  "page": 617,
+  "pages": [
+   617
+  ],
+  "chapter": 9
+ },
+ "f9-2": {
+  "id": "f9-2",
+  "title": "The system of CONJUNCTION",
+  "page": 631,
+  "pages": [
+   631
+  ],
+  "chapter": 9
+ },
+ "f9-3": {
+  "id": "f9-3",
+  "title": "The system of conjunction interpreted as two simultaneous systems, (expansion) type and (metafunctional) orientation",
+  "page": 634,
+  "pages": [
+   634
+  ],
+  "chapter": 9
+ },
+ "f9-4": {
+  "id": "f9-4",
+  "title": "Hyponymy and meronymy",
+  "page": 667,
+  "pages": [
+   667
+  ],
+  "chapter": 9
+ },
+ "f9-5": {
+  "id": "f9-5",
+  "title": "Unmarked combinations of different textual statuses – shown in bold italics (continuous, thematic, given and recoverable) and bold underlining (contrastive, rhematic, new and non-recoverable)",
+  "page": 671,
+  "pages": [
+   671
+  ],
+  "chapter": 9
+ },
+ "f9-6": {
+  "id": "f9-6",
+  "title": "Theme, information and cohesion in Text 9:1",
+  "page": 672,
+  "pages": [
+   672
+  ],
+  "chapter": 9
+ },
+ "f9-7": {
+  "id": "f9-7",
+  "title": "Information flow in attributive clause",
+  "page": 673,
+  "pages": [
+   673
+  ],
+  "chapter": 9
+ },
+ "f9-8": {
+  "id": "f9-8",
+  "title": "Rhetorical analysis of the ‘California Common Cause’ text (revised from Mann & Thompson, 1985), with",
+  "page": 677,
+  "pages": [
+   677
+  ],
+  "chapter": 9
+ },
+ "t9-1": {
+  "id": "t9-1",
+  "title": "Clause analysis of initial ‘sharing’ phase of Text 9-1, with interleaved ‘doing’ phase",
+  "page": 615,
+  "pages": [
+   615,
+   616,
+   617
+  ],
+  "chapter": 9
+ },
+ "t9-2": {
+  "id": "t9-2",
+  "title": "Text score for the beginning of a dinner table conversation",
+  "page": 619,
+  "pages": [
+   619
+  ],
+  "chapter": 9
+ },
+ "t9-3": {
+  "id": "t9-3",
+  "title": "Logogenetic patterns for higher-ranking units",
+  "page": 621,
+  "pages": [
+   621
+  ],
+  "chapter": 9
+ },
+ "t9-4": {
+  "id": "t9-4",
+  "title": "Cohesion in a conversational passage",
+  "page": 623,
+  "pages": [
+   623
+  ],
+  "chapter": 9
+ },
+ "t9-5": {
+  "id": "t9-5",
+  "title": "Types of cohesion",
+  "page": 627,
+  "pages": [
+   627
+  ],
+  "chapter": 9
+ },
+ "t9-6": {
+  "id": "t9-6",
+  "title": "Examples of items serving as conjunctive Adjuncts",
+  "page": 632,
+  "pages": [
+   632,
+   633
+  ],
+  "chapter": 9
+ },
+ "t9-7": {
+  "id": "t9-7",
+  "title": "Expounding text analysed for conjunction5",
+  "page": 641,
+  "pages": [
+   641
+  ],
+  "chapter": 9
+ },
+ "t9-8": {
+  "id": "t9-8",
+  "title": "Types of phora",
+  "page": 643,
+  "pages": [
+   643
+  ],
+  "chapter": 9
+ },
+ "t9-9": {
+  "id": "t9-9",
+  "title": "Types of reference expression",
+  "page": 645,
+  "pages": [
+   645
+  ],
+  "chapter": 9
+ },
+ "t9-10": {
+  "id": "t9-10",
+  "title": "Personal reference items",
+  "page": 647,
+  "pages": [
+   647
+  ],
+  "chapter": 9
+ },
+ "t9-11": {
+  "id": "t9-11",
+  "title": "Demonstrative reference items",
+  "page": 648,
+  "pages": [
+   648
+  ],
+  "chapter": 9
+ },
+ "t9-12": {
+  "id": "t9-12",
+  "title": "Comparative reference items",
+  "page": 652,
+  "pages": [
+   652
+  ],
+  "chapter": 9
+ },
+ "t9-13": {
+  "id": "t9-13",
+  "title": "Text analysed for reference8",
+  "page": 653,
+  "pages": [
+   653
+  ],
+  "chapter": 9
+ },
+ "t9-14": {
+  "id": "t9-14",
+  "title": "Types of ELLIPSIS and SUBSTITUTION",
+  "page": 655,
+  "pages": [
+   655
+  ],
+  "chapter": 9
+ },
+ "t9-15": {
+  "id": "t9-15",
+  "title": "Parallel development of substitutes do and one",
+  "page": 660,
+  "pages": [
+   660
+  ],
+  "chapter": 9
+ },
+ "t9-16": {
+  "id": "t9-16",
+  "title": "Text analysed for ELLIPSIS (E) and SUBSTITUTION (S)",
+  "page": 662,
+  "pages": [
+   662
+  ],
+  "chapter": 9
+ },
+ "t9-17": {
+  "id": "t9-17",
+  "title": "Kinds of lexical relations playing a role in lexical cohesion9",
+  "page": 663,
+  "pages": [
+   663
+  ],
+  "chapter": 9
+ },
+ "t9-18": {
+  "id": "t9-18",
+  "title": "Text analysed for lexical cohesion10",
+  "page": 670,
+  "pages": [
+   670
+  ],
+  "chapter": 9
+ },
+ "t9-19": {
+  "id": "t9-19",
+  "title": "Textual resources",
+  "page": 671,
+  "pages": [
+   671
+  ],
+  "chapter": 9
+ },
+ "t9-20": {
+  "id": "t9-20",
+  "title": "Clause complexing and conjunction in a persuasive text",
+  "page": 675,
+  "pages": [
+   675
+  ],
+  "chapter": 9
+ },
+ "f10-1": {
+  "id": "f10-1",
+  "title": "Clause as a tri-functional construct",
+  "page": 681,
+  "pages": [
+   681
+  ],
+  "chapter": 10
+ },
+ "f10-2": {
+  "id": "f10-2",
+  "title": "Relationship between semantic systems and lexicogrammatical ones: (a) compact realization, (b) dispersed realization",
+  "page": 686,
+  "pages": [
+   686
+  ],
+  "chapter": 10
+ },
+ "f10-3": {
+  "id": "f10-3",
+  "title": "An interpersonal metaphor of modality",
+  "page": 706,
+  "pages": [
+   706
+  ],
+  "chapter": 10
+ },
+ "f10-4": {
+  "id": "f10-4",
+  "title": "Analysis of probability expressions",
+  "page": 709,
+  "pages": [
+   709
+  ],
+  "chapter": 10
+ },
+ "f10-5": {
+  "id": "f10-5",
+  "title": "System of types of modality",
+  "page": 710,
+  "pages": [
+   710
+  ],
+  "chapter": 10
+ },
+ "f10-6": {
+  "id": "f10-6",
+  "title": "Diagram showing relation of modality to polarity and mood",
+  "page": 710,
+  "pages": [
+   710
+  ],
+  "chapter": 10
+ },
+ "f10-7": {
+  "id": "f10-7",
+  "title": "System of types of orientation in modality",
+  "page": 711,
+  "pages": [
+   711
+  ],
+  "chapter": 10
+ },
+ "f10-8": {
+  "id": "f10-8",
+  "title": "Probability and obligation with positive and negative propositions and proposals (Note: No. 22 is now more",
+  "page": 716,
+  "pages": [
+   716
+  ],
+  "chapter": 10
+ },
+ "f10-9": {
+  "id": "f10-9",
+  "title": "Example with modal and transitivity metaphors",
+  "page": 718,
+  "pages": [
+   718
+  ],
+  "chapter": 10
+ },
+ "f10-10": {
+  "id": "f10-10",
+  "title": "Further examples of interpersonal metaphors",
+  "page": 728,
+  "pages": [
+   728
+  ],
+  "chapter": 10
+ },
+ "f10-11": {
+  "id": "f10-11",
+  "title": "Congruent and metaphorical wordings combined",
+  "page": 731,
+  "pages": [
+   731
+  ],
+  "chapter": 10
+ },
+ "f10-12": {
+  "id": "f10-12",
+  "title": "Metaphorically realized sequence: textual organization",
+  "page": 735,
+  "pages": [
+   735
+  ],
+  "chapter": 10
+ },
+ "f10-13": {
+  "id": "f10-13",
+  "title": "Regrouping of information in metaphorical mental clause",
+  "page": 736,
+  "pages": [
+   736
+  ],
+  "chapter": 10
+ },
+ "f10-14": {
+  "id": "f10-14",
+  "title": "Congruent mode of realization and metaphorical mode involving ‘downgrading’",
+  "page": 738,
+  "pages": [
+   738
+  ],
+  "chapter": 10
+ },
+ "f10-15": {
+  "id": "f10-15",
+  "title": "Metaphorical nominal group realizing a figure",
+  "page": 745,
+  "pages": [
+   745
+  ],
+  "chapter": 10
+ },
+ "f10-16": {
+  "id": "f10-16",
+  "title": "Step-by-step analysis of a transitivity metaphor",
+  "page": 746,
+  "pages": [
+   746
+  ],
+  "chapter": 10
+ },
+ "f10-17": {
+  "id": "f10-17",
+  "title": "An example of high lexical density",
+  "page": 747,
+  "pages": [
+   747
+  ],
+  "chapter": 10
+ },
+ "f10-18": {
+  "id": "f10-18",
+  "title": "A dense nominal group",
+  "page": 747,
+  "pages": [
+   747
+  ],
+  "chapter": 10
+ },
+ "t10-1": {
+  "id": "t10-1",
+  "title": "Some semantic and lexicogrammatical units",
+  "page": 683,
+  "pages": [
+   683
+  ],
+  "chapter": 10
+ },
+ "t10-2": {
+  "id": "t10-2",
+  "title": "Manifestations of expansion in an extract from an enabling: instructing text, a topographic procedure [Text 22]",
+  "page": 687,
+  "pages": [
+   687,
+   688
+  ],
+  "chapter": 10
+ },
+ "t10-3": {
+  "id": "t10-3",
+  "title": "Synoptic summary of expansion",
+  "page": 689,
+  "pages": [
+   689,
+   691
+  ],
+  "chapter": 10
+ },
+ "t10-4": {
+  "id": "t10-4",
+  "title": "Manifestations of the enhancing relationship of cause",
+  "page": 692,
+  "pages": [
+   692
+  ],
+  "chapter": 10
+ },
+ "t10-5": {
+  "id": "t10-5",
+  "title": "Manifestation of expansion and projection at clause rank",
+  "page": 695,
+  "pages": [
+   695
+  ],
+  "chapter": 10
+ },
+ "t10-6": {
+  "id": "t10-6",
+  "title": "Modal assessment: domains of realization",
+  "page": 699,
+  "pages": [
+   699,
+   701,
+   703
+  ],
+  "chapter": 10
+ },
+ "t10-7": {
+  "id": "t10-7",
+  "title": "Expressions of probability",
+  "page": 708,
+  "pages": [
+   708
+  ],
+  "chapter": 10
+ },
+ "t10-8": {
+  "id": "t10-8",
+  "title": "Modality: examples of ‘type’ and orientation combined (realization of modality in bold)",
+  "page": 712,
+  "pages": [
+   712
+  ],
+  "chapter": 10
+ },
+ "t10-9": {
+  "id": "t10-9",
+  "title": "Three ‘values’ of modality",
+  "page": 713,
+  "pages": [
+   713
+  ],
+  "chapter": 10
+ },
+ "t10-10": {
+  "id": "t10-10",
+  "title": "Key to examples in Figure 4-23",
+  "page": 714,
+  "pages": [
+   714,
+   715
+  ],
+  "chapter": 10
+ },
+ "t10-11": {
+  "id": "t10-11",
+  "title": "Examples of metaphorical realizations of proposals and propositions involving projection nexuses",
+  "page": 723,
+  "pages": [
+   723
+  ],
+  "chapter": 10
+ },
+ "t10-12": {
+  "id": "t10-12",
+  "title": "Congruent and incongruent realization of sequences – downgrading of one or both clauses",
+  "page": 739,
+  "pages": [
+   739
+  ],
+  "chapter": 10
+ }
+}
