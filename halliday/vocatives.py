@@ -77,8 +77,10 @@ def _licensed(c: Clause, start: int, end: int, kind: str, previous: dict | None)
         # parser's putative singular Subject a vocative. Preserve declaratives.
         directive = after is not None and after is c.event and after["tag"] in {"VB","VBP"} and (
             _BOUNDARY.search(right_gap) or cue) and head["tag"] not in {"NNS","NNPS"}
-        if not directive:
-            return ""
+        coordinated = any(t["dep"] == "conj" for t in c.children[c.subject["start"]])
+        if directive and not coordinated:
+            return "address before bare directive after pause or conversational cue"
+        return ""
     if before is None and after and form(after) in {"he","she","it","they"}:
         return ""  # A resumptive third-person Subject supports topical dislocation.
     if head["dep"] == "appos" and before and (
