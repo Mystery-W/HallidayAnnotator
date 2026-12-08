@@ -29,7 +29,7 @@ def main() -> None:
             page.wait_for_function("document.querySelector('#progress').textContent === '分析完成'")
             return response.value.json()
         data=submit()
-        assert data["software_version"]=="0.4.0rc1"
+        assert data["software_version"]=="0.4.1rc1"
         assert len(data["appraisal"]["changes"])==1
         page.locator(".band").filter(has_text="负向 → 正向").first.click()
         page.get_by_role("button",name="转到 s2").click()

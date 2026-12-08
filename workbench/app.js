@@ -143,6 +143,12 @@ function inspect(item){
   for(const b of $("chart").querySelectorAll(".word"))b.classList.toggle("active",ranges.some(r=>hit(r,[+b.dataset.start,+b.dataset.end])));
   if(!item){pane.append("点击词查看它承载的标注，或点击色带查看原文范围、证据和状态。");return;}
   pane.append(elem("strong",item.label+"　"),elem("small",[item.code,item.status].filter(Boolean).join(" · ")));
+  if(item.code && setup.catalogue[item.code]){
+    const entry=setup.catalogue[item.code];
+    pane.append(elem("p",readingAxis(item,setup.catalogue)+" ｜ "+entry.definition));
+    const a=elem("a","查看体系位置与判据（"+item.code+"）");
+    a.href="/framework#"+encodeURIComponent(item.code);a.target="_blank";a.rel="noopener";pane.append(a);
+  }
   const quote=elem("p","“"+surface(ranges)+"”");quote.lang="en";pane.append(quote);
   if(item.evidence)pane.append(elem("p",item.evidence));
   if(item.link){const r=item.link;
@@ -171,7 +177,8 @@ function draw(){
   pageIndex=Math.min(pageIndex,pages-1);
   const ts=tokens.slice(pageIndex*size,(pageIndex+1)*size),t=$("chart");t.replaceChildren();t.parentElement.scrollTo(0,0);
   const columns=elem("colgroup");const col=w=>{const c=elem("col");c.style.width=w+"px";columns.append(c);return w;};
-  let width=col(innerWidth<680?76:102);
+  const semantic=$("rowMode").value==="function";
+  let width=col(semantic?(innerWidth<680?132:191):(innerWidth<680?90:138));
   for(const token of ts)width+=col(Math.max(66,Math.min(235,token.text.length*10+28)));
   t.style.width=width+"px";t.append(elem("caption",s.id+" 词与多层标注横向对齐图"),columns);
   const hr=t.createTHead().insertRow(),corner=elem("th","层次 / 词");corner.scope="col";hr.append(corner);
@@ -185,20 +192,27 @@ function draw(){
   const order=["自动评价","评价对象","评价转变","评价反差","研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
   for(const track of order){
     const bars=tracks.get(track);if(!bars)continue;
-    const lanes=[];
-    for(const bar of bars.sort((x,y)=>x.a-y.a||y.b-x.b)){
-      let lane=lanes.find(row=>row[row.length-1].b<=bar.a);
-      if(!lane){lane=[];lanes.push(lane);}lane.push(bar);
-    }
-    for(const [i,lane] of lanes.entries()){
-      const tr=tb.insertRow(),h=elem("th",(layerNames[track]??track)+(lanes.length>1?" "+(i+1):""));h.scope="row";tr.append(h);
-      let pos=0;const gap=n=>{if(n>0)tr.insertCell().colSpan=n;};
-      for(const {a,b,item,k} of lane){gap(a-pos);const td=tr.insertCell();td.colSpan=b-a;
-        const label=button(item.label,()=>inspect(item),"band");label.dataset.key=k;
-        label.title=[item.label,item.code,surface(item.ranges)].filter(Boolean).join(" · ");
-        label.setAttribute("aria-label",label.title);label.setAttribute("aria-pressed","false");
-        const [bg,fg]=colors[track]??["#e6f0e9","#2e6254"];label.style.setProperty("--bg",bg);label.style.setProperty("--fg",fg);
-        td.append(label);pos=b;}gap(ts.length-pos);
+    const axes=new Map();
+    for(const bar of bars)putMap(axes,semantic?readingAxis(bar.item,setup.catalogue):"",bar);
+    for(const [axis,group] of axes){
+      const lanes=[];
+      for(const bar of group.sort((x,y)=>x.a-y.a||y.b-x.b)){
+        let lane=lanes.find(row=>row[row.length-1].b<=bar.a);
+        if(!lane){lane=[];lanes.push(lane);}lane.push(bar);
+      }
+      for(const [i,lane] of lanes.entries()){
+        const tr=tb.insertRow(),name=layerNames[track]??track,h=elem("th");h.scope="row";tr.append(h);
+        if(semantic && axis!==name){
+          h.append(elem("small",name),elem("span",axis+(i?"（续行）":"")));
+        }else h.textContent=name+(semantic?(i?"（续行）":""):(lanes.length>1?" · 排版行 "+(i+1):""));
+        let pos=0;const gap=n=>{if(n>0)tr.insertCell().colSpan=n;};
+        for(const {a,b,item,k} of lane){gap(a-pos);const td=tr.insertCell();td.colSpan=b-a;
+          const label=button(item.label,()=>inspect(item),"band");label.dataset.key=k;
+          label.title=[item.label,item.code,surface(item.ranges)].filter(Boolean).join(" · ");
+          label.setAttribute("aria-label",label.title);label.setAttribute("aria-pressed","false");
+          const [bg,fg]=colors[track]??["#e6f0e9","#2e6254"];label.style.setProperty("--bg",bg);label.style.setProperty("--fg",fg);
+          td.append(label);pos=b;}gap(ts.length-pos);
+      }
     }
   }
   inspect(null);
@@ -270,7 +284,7 @@ async function init(){
     editVersion++;$("progress").textContent="已填入规则，运行后生效";};
   $("sentence").onchange=()=>goTo(+$("sentence").value);
   $("prev").onclick=()=>goTo(+$("sentence").value-1);$("next").onclick=()=>goTo(+$("sentence").value+1);
-  $("density").onchange=$("reading").onchange=()=>draw();
+  $("rowMode").onchange=$("density").onchange=$("reading").onchange=()=>draw();
   const scroll=$("chart").parentElement;
   scroll.onscroll=syncPan;window.addEventListener("resize",syncPan);
   for(const [id,direction] of [["panLeft",-1],["panRight",1]])$(id).onclick=()=>scroll.scrollBy({left:direction*Math.max(120,scroll.clientWidth-115)});

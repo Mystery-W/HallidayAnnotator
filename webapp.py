@@ -63,10 +63,11 @@ class Workbench(BaseHTTPRequestHandler):
         if path == "/api/setup":
             examples = {k:(ROOT/v).read_text(encoding="utf-8-sig") for k,v in EXAMPLES.items()}
             lesson = json.loads((ASSETS/"apology.json").read_text(encoding="utf-8"))
-            return self.reply({"software_version":__version__, "catalogue":catalogue(), "examples":{"apology":lesson["text"], **examples},
+            return self.reply({"software_version":__version__, "catalogue":catalogue(), "examples":{"apology":lesson["text"], "inversion":"Under no circumstances should we destroy our souls which are hot.", **examples},
                                "lesson":lesson})
         files = {"/":("index.html","text/html"), "/app.js":("app.js","text/javascript"),
-                 "/style.css":("style.css","text/css"), "/reference":("reference.html","text/html")}
+                 "/style.css":("style.css","text/css"), "/reference":("reference.html","text/html"),
+                 "/framework":("framework.html","text/html"), "/framework-rows.js":("framework-rows.js","text/javascript")}
         if path not in files:
             return self.reply({"error":"页面不存在。"}, 404)
         name, mime = files[path]

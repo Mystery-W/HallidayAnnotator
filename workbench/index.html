@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>韩礼德语篇标注工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body><header><div class="wide mast"><span>系统功能语言学 <b>/</b> IFG 第四版</span><a href="/reference">例句树与代码目录 ↗</a></div></header>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>韩礼德语篇标注工作台</title><link rel="stylesheet" href="/style.css"><script defer src="/framework-rows.js"></script><script defer src="/app.js"></script></head>
+<body><header><div class="wide mast"><span>系统功能语言学 <b>/</b> IFG 第四版</span><nav aria-label="研读工具"><a href="/framework" target="_blank" rel="noopener">体系思维导图 ↗</a>　<a href="/reference">例句树与代码目录 ↗</a></nav></div></header>
 <main class="wide"><h1>语篇标注工作台</h1>
-<form id="editor"><div class="heading"><label for="source">英语原文</label><label class="small">载入例文 <select id="sample"><option value="apology">改观与道歉</option><option value="courtyard">庭院</option><option value="hearing">退役决议审议</option><option value="archive">镜头档案</option></select></label></div>
+<form id="editor"><div class="heading"><label for="source">英语原文</label><label class="small">载入例文 <select id="sample"><option value="apology">改观与道歉</option><option value="inversion">截图节选 · 否定前置</option><option value="courtyard">庭院</option><option value="hearing">退役决议审议</option><option value="archive">镜头档案</option></select></label></div>
 <textarea id="source" lang="en" rows="3" spellcheck="false" required></textarea>
 <details id="params"><summary>分析层次与参数</summary><fieldset><legend>分析层次</legend><div id="layers" class="choices"></div></fieldset>
 <div class="options"><label>证据状态 <select id="status"><option value="">全部状态</option><option value="candidate">候选</option><option value="inferred">推断</option><option value="observed">观察记录</option></select></label><label>衔接回看窗口（小句数） <input id="window" type="number" min="1" step="1" value="8" required></label><label><input id="speakers" type="checkbox" checked>识别说话者标签</label></div>
@@ -10,7 +10,8 @@
 <div class="line"><button id="appraisalExample" type="button">填入领域评价词典</button><button id="dictionary" type="button">填入词项规则示例</button><span class="muted">评价词典可指定方向、态度类型和跨句回看窗口。</span></div></details>
 <div class="submitrow"><button id="submit" class="primary" type="submit" disabled>运行分析</button><span id="progress" role="status">正在连接本地标注器…</span></div><p id="error" role="alert" hidden></p></form>
 <section id="results" hidden aria-labelledby="rt"><div class="resulthead"><div><h2 id="rt">横向标注谱</h2><span id="counts" class="muted"></span></div><button id="download" type="button">导出 JSON</button></div>
-<div class="navigation"><div class="line"><button id="prev" type="button" aria-label="上一句">←</button><label>书写句 <select id="sentence"></select></label><button id="next" type="button" aria-label="下一句">→</button></div><div class="line"><label>显示 <select id="density"><option value="core">核心标注</option><option value="all">全部标注</option></select></label><label id="readingLabel"><input type="checkbox" id="reading" checked>本例研读</label></div></div>
+<div class="navigation"><div class="line"><button id="prev" type="button" aria-label="上一句">←</button><label>书写句 <select id="sentence"></select></label><button id="next" type="button" aria-label="下一句">→</button></div><div class="line"><label>行标题 <select id="rowMode"><option value="function">按分析功能</option><option value="compact">紧凑排版</option></select></label><label>显示 <select id="density"><option value="core">核心标注</option><option value="all">全部标注</option></select></label><label id="readingLabel"><input type="checkbox" id="reading" checked>本例研读</label></div></div>
+<p class="foot"><a href="/framework#numbers" target="_blank" rel="noopener">行号与代码怎么读？</a>　同一词可以同时承担几种功能。续行表示同一分析项的色带在词列上重叠。</p>
 <p id="original" lang="en"></p>
 <div class="inspect" id="inspect" aria-live="polite"></div>
 <div id="panTools" class="line" hidden><button type="button" id="panLeft" aria-label="向左查看词列">← 左移</button><span class="muted">词列</span><button type="button" id="panRight" aria-label="向右查看词列">右移 →</button></div>
