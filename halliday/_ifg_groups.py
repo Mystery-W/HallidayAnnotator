@@ -11,6 +11,7 @@ from collections import defaultdict
 from typing import Any, Iterable
 
 from .common import add
+from .appraisal import lookup
 
 Token = dict[str, Any]
 NOMINAL = {"NOUN", "PROPN", "PRON"}
@@ -158,12 +159,11 @@ class Clause:
 _SPECIFIC = set("the this these that those my your his her its our their whose".split())
 _GENERIC = set("a an some any each every either neither both all no enough much many few little".split())
 _ORDINAL = set("first second third fourth fifth sixth seventh eighth ninth tenth last next".split())
-_ATTITUDE = set("excellent brilliant awful terrible lovely beautiful wonderful outrageous ridiculous appalling dreadful amazing magnificent disappointing fascinating".split())
 _FACETS = set("top bottom tip edge side middle center centre front rear inside outside".split())
 _MEASURES = set("litre liter cup gram kilogram ounce pound millilitre milliliter meter metre inch foot gallon bottle pinch handful pair dozen".split())
 
 
-def nominal_groups(c: Clause) -> None:
+def nominal_groups(c: Clause, appraisal_lexicon: dict | None = None) -> None:
     """Map nominal heads and dependents to experiential slots and logical modification.
 
     Heads with omitted Thing, and taxonomic adjectives without an explicit lexical
@@ -201,7 +201,7 @@ def nominal_groups(c: Clause) -> None:
             elif relation == "nummod" or spelling in {"several", "many", "few", "numerous"}:
                 code = 7
             elif relation == "amod":
-                code = 10 if spelling in _ATTITUDE else 9
+                code = 10 if lookup(child,appraisal_lexicon or {}) else 9
             elif relation == "compound":
                 code = 11
                 c.note("J-044", [child], "A nominal word class serves as Classifier", "candidate")

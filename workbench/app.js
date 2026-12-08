@@ -12,7 +12,7 @@ const layerNames=Object.fromEntries(layers.map(([id,name])=>[id,name]));
 const colors={研读:["#fbecd6","#805323"],复合体:["#e4eaf7","#435986"],小句:["#e7eaf5","#4c567c"],词组:["#e8ecf1","#4f6178"],exchange:["#f0e7f3","#704f79"],theme:["#f4edd9","#786027"],logic:["#e6eaf7","#475c89"],cohesion:["#e9ecd9","#546834"]};
 const statuses={candidate:"候选",inferred:"规则推断",observed:"观察记录",undetermined:"未定"};
 const groupNames={nominal_group:"名词组",prepositional_phrase:"介词短语",preposition_group:"介词组",verbal_group_core:"动词组核心",conjunction_group:"连词组",adverbial_group:"副词组"};
-const extraKeys=new Set(["token_rules","process_lexicon","lexical_relations","register","prosody","review","source_sha256"]);
+const extraKeys=new Set(["token_rules","process_lexicon","appraisal_lexicon","appraisal_window","lexical_relations","register","prosody","review","source_sha256"]);
 const size=36;
 let setup, result, cps=[], activeLayers=new Set(), index, pageIndex=0, visibleItems=[],downloadURL,editVersion=0;
 function elem(tag,txt){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;return x;}
@@ -57,12 +57,34 @@ function makeIndex(){
   for(const r of result.relations){for(const id of new Set([r.source,r.target]))putMap(relations,id,r);}
   for(const cx of result.clause_complexes??[]){for(const id of cx.unit_ids)putMap(complexes,id,cx);}
   for(const f of result.realization_network?.figures??[])figures.set(f.clause,f);
-  return {units,relations,complexes,figures};
+  const opinions=new Map(), changes=new Map(), byID=new Map();
+  for(const m of result.appraisal?.mentions??[]){byID.set(m.id,m);putMap(opinions,m.sentence,m);}
+  for(const change of result.appraisal?.changes??[]){
+    const old=byID.get(change.from), current=byID.get(change.to);
+    for(const sid of new Set([old.sentence,current.sentence]))putMap(changes,sid,{change,old,current});
+  }
+  return {units,relations,complexes,figures,opinions,changes};
 }
 function gather(s){
   const items=[],tokens=new Map(),relations=new Set(),complexes=new Set(),all=$("density").value==="all";
   const add=(track,label,ranges,raw,more={})=>items.push({track,label,ranges,raw,status:statuses[raw.status]??"结构记录",...more});
   addLesson(items,s);
+  const signs={positive:"正向",negative:"负向"},kind={attitude:"态度",appreciation:"鉴赏",judgement:"判断",affect:"情感"};
+  for(const m of index.opinions.get(s.id)??[]){
+    const parts=[m.span,...m.negators].sort((a,b)=>a[0]-b[0]);
+    const label=signs[m.polarity]+" · "+kind[m.type];
+    const target=m.target?.text??"未定", source=m.holder.text;
+    const note="评价对象 "+target+"；观点来源 "+source+"；词典方向 "+signs[m.base_polarity]+
+      (m.negators.length?"；否定形式 "+surface(m.negators):"")+"；表述环境 "+m.commitment;
+    add("自动评价",label,parts,m,{evidence:note});
+    if(m.target)add("评价对象",target+" ← "+m.expression,[m.target.span],m,{evidence:note});
+  }
+  for(const {change,old,current} of index.changes.get(s.id)??[]){
+    const parts=[old,current].filter(m=>m.sentence===s.id).map(m=>m.span);
+    add("评价转变",signs[old.polarity]+" → "+signs[current.polarity],parts,change,
+      {evidence:old.expression+" ("+old.sentence+") → "+current.expression+" ("+current.sentence+")；目标 "+change.target+"；线索 "+change.cue,
+       link:{source:old.clause,target:current.clause,source_span:old.span,target_span:current.span}});
+  }
   for(const a of result.annotations){
     const track=familyLayer.get(codeFamily(a.code));
     const localized=a.start>0||a.end<result.end||a.origin==="supplied_annotation"||track==="semantics"&&a.code.startsWith("R-");
@@ -157,7 +179,7 @@ function draw(){
   visibleItems=[];
   for(const item of items){const runs=runsFor(item,ts);if(!runs.length)continue;
     const k=visibleItems.push(item)-1;for(const [a,b] of runs)putMap(tracks,item.track,{a,b,item,k});}
-  const order=["研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
+  const order=["自动评价","评价对象","评价转变","研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
   for(const track of order){
     const bars=tracks.get(track);if(!bars)continue;
     const lanes=[];

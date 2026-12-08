@@ -8,6 +8,7 @@ from . import __version__, architecture, experiential, interpersonal, discourse,
 from .common import catalogue
 from .configuration import config_for
 from .parsing import parse
+from . import appraisal
 
 
 def annotate(text: str, config: dict | None = None) -> dict:
@@ -29,6 +30,8 @@ def annotate(text: str, config: dict | None = None) -> dict:
     discourse.analyze(doc,cfg)
     architecture.enrich(doc,cfg)
     semantics.realization_network(doc)
+    if (not cfg["systems"] or "E" in cfg["systems"]) and (not cfg["statuses"] or "candidate" in cfg["statuses"]):
+        doc["appraisal"] = appraisal.analyze(doc,cfg)
 
     def selected(row: dict) -> bool:
         """Apply selection filters after inference so upstream evidence survives downstream analysis."""

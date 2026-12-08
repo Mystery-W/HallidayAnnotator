@@ -627,7 +627,7 @@ def analyze(doc: dict, config: dict) -> None:
         if not unit.get("parent_clause_id"):
             _response(c,prior)
             previous = unit
-        nominal_groups(c)
+        nominal_groups(c,config.get("appraisal_lexicon"))
         phrase_groups(c)
         verbal_group(c,mood)
         if c.subject and len(c.words) > 2 and c.subject["pos"] == "PRON" and c.words[0]["pos"] in NOMINAL | {"DET"}:

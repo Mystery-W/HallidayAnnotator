@@ -22,7 +22,7 @@ MODEL_LOCK = threading.Lock()
 # Allow only semantic settings. A browser request cannot select a model or file path.
 OPTIONS = {"systems", "statuses", "cohesion_window", "speaker_labels", "pronunciations",
            "process_lexicon", "token_rules", "register", "lexical_relations", "prosody",
-           "review", "source_sha256"}
+           "review", "source_sha256", "appraisal_lexicon", "appraisal_window"}
 EXAMPLES = {"courtyard": "samples/courtyard.txt", "hearing": "examples/32_review_of_the_decision.txt",
             "archive": "examples/34_lens_archive.txt"}
 

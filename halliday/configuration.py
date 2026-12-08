@@ -8,7 +8,7 @@ from .common import catalogue, STATUSES
 DEFAULT = {"model": "en_core_web_sm", "chunk_chars": 20000, "speaker_labels": True,
            "cohesion_window": 8, "lexical_relations": [], "process_lexicon": {}, "register": {},
            "prosody": [], "systems": [], "statuses": [], "review": [], "token_rules": [],
-           "source_sha256": None, "pronunciations": True}
+           "source_sha256": None, "pronunciations": True, "appraisal_lexicon": {}, "appraisal_window": 3}
 
 
 def span_ok(span, size: int) -> bool:
@@ -26,12 +26,22 @@ def config_for(raw: Mapping | None, size: int) -> dict:
     if bad:
         raise ValueError(f"Unknown config keys: {sorted(bad)}")
     cfg = {**deepcopy(DEFAULT), **deepcopy(raw)}
-    for key in ("chunk_chars", "cohesion_window"):
+    for key in ("chunk_chars", "cohesion_window", "appraisal_window"):
         if type(cfg[key]) is not int or cfg[key] < (256 if key == "chunk_chars" else 1):
             raise ValueError(f"Invalid {key}")
     if not isinstance(cfg["model"],str) or not cfg["model"] or type(cfg["speaker_labels"]) is not bool:
         raise ValueError("Expected model name and boolean speaker_labels.")
     codes = catalogue()
+    custom = cfg["appraisal_lexicon"]
+    if not isinstance(custom,dict):
+        raise ValueError("appraisal_lexicon must be an object keyed by lemma.")
+    for word,item in custom.items():
+        if (not isinstance(word,str) or not word.strip() or not isinstance(item,dict)
+                or set(item)-{"pos","polarity","type"} or item.get("pos") not in ("ADJ","VERB","NOUN")
+                or item.get("polarity") not in ("positive","negative","exclude")
+                or item.get("type","attitude") not in ("attitude","affect","judgement","appreciation")):
+            raise ValueError(f"Invalid appraisal_lexicon entry {word!r}")
+    cfg["appraisal_lexicon"]={k.strip().casefold():v.copy() for k,v in custom.items()}
     if type(cfg["pronunciations"]) is not bool:
         raise ValueError("pronunciations must be a boolean.")
     families = {c.split("-")[0] for c in codes}
