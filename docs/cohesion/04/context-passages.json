@@ -1,0 +1,1516 @@
+{
+ "version": "0.4.0rc1",
+ "documents": [
+  {
+   "id": "mill",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      41,
+      48
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "rust",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      23,
+      34
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "pond",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      45,
+      51
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "storm",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "fees",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      23,
+      38
+     ],
+     [
+      103,
+      120
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "food",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     2,
+     0,
+     0
+    ],
+    "typed": [
+     2,
+     0,
+     0
+    ],
+    "arguments": [
+     2,
+     0,
+     0
+    ],
+    "joint": [
+     2,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      22,
+      34
+     ]
+    ],
+    [
+     [
+      55,
+      61
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "quilt",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "arrays",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      30,
+      43
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "stone",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "index",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     1
+    ],
+    "typed": [
+     0,
+     0,
+     1
+    ],
+    "arguments": [
+     0,
+     0,
+     1
+    ],
+    "joint": [
+     0,
+     0,
+     1
+    ]
+   },
+   "predicted_markers": [],
+   "errors": {
+    "marker": {
+     "extra": [],
+     "missing": [
+      [
+       [
+        67,
+        74
+       ]
+      ]
+     ]
+    },
+    "typed": {
+     "extra": [],
+     "missing": [
+      [
+       [
+        [
+         67,
+         74
+        ]
+       ],
+       "N-013"
+      ]
+     ]
+    },
+    "arguments": {
+     "extra": [],
+     "missing": [
+      [
+       [
+        [
+         67,
+         74
+        ]
+       ],
+       [
+        26,
+        32,
+        36
+       ],
+       [
+        44,
+        55,
+        59
+       ]
+      ]
+     ]
+    },
+    "joint": {
+     "extra": [],
+     "missing": [
+      [
+       [
+        [
+         67,
+         74
+        ]
+       ],
+       "N-013",
+       [
+        26,
+        32,
+        36
+       ],
+       [
+        44,
+        55,
+        59
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "agenda",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     1,
+     1
+    ],
+    "joint": [
+     0,
+     1,
+     1
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      62,
+      74
+     ]
+    ]
+   ],
+   "errors": {
+    "arguments": {
+     "extra": [
+      [
+       [
+        [
+         62,
+         74
+        ]
+       ],
+       [
+        27,
+        31,
+        41,
+        49,
+        53
+       ],
+       [
+        75,
+        79,
+        86,
+        88,
+        96,
+        102,
+        106
+       ]
+      ]
+     ],
+     "missing": [
+      [
+       [
+        [
+         62,
+         74
+        ]
+       ],
+       [
+        0,
+        4,
+        10,
+        18,
+        21
+       ],
+       [
+        75,
+        79,
+        86,
+        88,
+        96,
+        102,
+        106
+       ]
+      ]
+     ]
+    },
+    "joint": {
+     "extra": [
+      [
+       [
+        [
+         62,
+         74
+        ]
+       ],
+       "N-010",
+       [
+        27,
+        31,
+        41,
+        49,
+        53
+       ],
+       [
+        75,
+        79,
+        86,
+        88,
+        96,
+        102,
+        106
+       ]
+      ]
+     ],
+     "missing": [
+      [
+       [
+        [
+         62,
+         74
+        ]
+       ],
+       "N-010",
+       [
+        0,
+        4,
+        10,
+        18,
+        21
+       ],
+       [
+        75,
+        79,
+        86,
+        88,
+        96,
+        102,
+        106
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "doses",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "lamp",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      39,
+      51
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "tower",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      21,
+      28
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "map",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      26,
+      34
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "receipt",
+   "genre": "written",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      24,
+      33
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "booth",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      38,
+      46
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "permit",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     1,
+     1
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     1,
+     1
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      45,
+      49
+     ]
+    ]
+   ],
+   "errors": {
+    "typed": {
+     "extra": [
+      [
+       [
+        [
+         45,
+         49
+        ]
+       ],
+       "N-019"
+      ]
+     ],
+     "missing": [
+      [
+       [
+        [
+         45,
+         49
+        ]
+       ],
+       "N-033"
+      ]
+     ]
+    },
+    "joint": {
+     "extra": [
+      [
+       [
+        [
+         45,
+         49
+        ]
+       ],
+       "N-019",
+       [
+        6,
+        10,
+        17
+       ],
+       [
+        31,
+        34,
+        38
+       ]
+      ]
+     ],
+     "missing": [
+      [
+       [
+        [
+         45,
+         49
+        ]
+       ],
+       "N-033",
+       [
+        6,
+        10,
+        17
+       ],
+       [
+        31,
+        34,
+        38
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "map-fold",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "tool",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      33,
+      41
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ticket",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     1,
+     1
+    ],
+    "joint": [
+     0,
+     1,
+     1
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      44,
+      52
+     ]
+    ]
+   ],
+   "errors": {
+    "arguments": {
+     "extra": [
+      [
+       [
+        [
+         44,
+         52
+        ]
+       ],
+       [
+        16,
+        20,
+        28,
+        33
+       ],
+       [
+        54,
+        59,
+        63,
+        67,
+        75,
+        78,
+        82
+       ]
+      ]
+     ],
+     "missing": [
+      [
+       [
+        [
+         44,
+         52
+        ]
+       ],
+       [
+        6,
+        8,
+        16,
+        20,
+        28,
+        33
+       ],
+       [
+        54,
+        59,
+        63,
+        67,
+        75,
+        78,
+        82
+       ]
+      ]
+     ]
+    },
+    "joint": {
+     "extra": [
+      [
+       [
+        [
+         44,
+         52
+        ]
+       ],
+       "N-006",
+       [
+        16,
+        20,
+        28,
+        33
+       ],
+       [
+        54,
+        59,
+        63,
+        67,
+        75,
+        78,
+        82
+       ]
+      ]
+     ],
+     "missing": [
+      [
+       [
+        [
+         44,
+         52
+        ]
+       ],
+       "N-006",
+       [
+        6,
+        8,
+        16,
+        20,
+        28,
+        33
+       ],
+       [
+        54,
+        59,
+        63,
+        67,
+        75,
+        78,
+        82
+       ]
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "id": "dock",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "batch",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      50,
+      57
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "fare",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      35,
+      50
+     ],
+     [
+      105,
+      122
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "queue",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      29,
+      41
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ledger",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      33,
+      42
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "before",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  },
+  {
+   "id": "bread",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      35,
+      42
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "call",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      65,
+      75
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "drive",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      33,
+      45
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "rent",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     1,
+     0,
+     0
+    ],
+    "typed": [
+     1,
+     0,
+     0
+    ],
+    "arguments": [
+     1,
+     0,
+     0
+    ],
+    "joint": [
+     1,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": [
+    [
+     [
+      77,
+      83
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "scale",
+   "genre": "dialogue",
+   "counts": {
+    "marker": [
+     0,
+     0,
+     0
+    ],
+    "typed": [
+     0,
+     0,
+     0
+    ],
+    "arguments": [
+     0,
+     0,
+     0
+    ],
+    "joint": [
+     0,
+     0,
+     0
+    ]
+   },
+   "predicted_markers": []
+  }
+ ],
+ "metrics": {
+  "all": {
+   "marker": {
+    "tp": 24,
+    "fp": 0,
+    "fn": 1,
+    "P": 1.0,
+    "R": 0.96,
+    "F1": 0.9796
+   },
+   "typed": {
+    "tp": 23,
+    "fp": 1,
+    "fn": 2,
+    "P": 0.9583,
+    "R": 0.92,
+    "F1": 0.9388
+   },
+   "arguments": {
+    "tp": 22,
+    "fp": 2,
+    "fn": 3,
+    "P": 0.9167,
+    "R": 0.88,
+    "F1": 0.898
+   },
+   "joint": {
+    "tp": 21,
+    "fp": 3,
+    "fn": 4,
+    "P": 0.875,
+    "R": 0.84,
+    "F1": 0.8571
+   }
+  },
+  "written": {
+   "marker": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 1,
+    "P": 1.0,
+    "R": 0.9231,
+    "F1": 0.96
+   },
+   "typed": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 1,
+    "P": 1.0,
+    "R": 0.9231,
+    "F1": 0.96
+   },
+   "arguments": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 2,
+    "P": 0.9167,
+    "R": 0.8462,
+    "F1": 0.88
+   },
+   "joint": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 2,
+    "P": 0.9167,
+    "R": 0.8462,
+    "F1": 0.88
+   }
+  },
+  "dialogue": {
+   "marker": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "P": 1.0,
+    "R": 1.0,
+    "F1": 1.0
+   },
+   "typed": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 1,
+    "P": 0.9167,
+    "R": 0.9167,
+    "F1": 0.9167
+   },
+   "arguments": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 1,
+    "P": 0.9167,
+    "R": 0.9167,
+    "F1": 0.9167
+   },
+   "joint": {
+    "tp": 10,
+    "fp": 2,
+    "fn": 2,
+    "P": 0.8333,
+    "R": 0.8333,
+    "F1": 0.8333
+   }
+  }
+ }
+}

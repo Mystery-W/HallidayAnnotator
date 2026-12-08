@@ -1,0 +1,64 @@
+{
+  "gold_scope_hit_counts": {
+    "conversation": {
+      "cross": {
+        "gold": 72,
+        "base": 51,
+        "list": 51,
+        "context": 48
+      },
+      "within": {
+        "gold": 50,
+        "base": 1,
+        "list": 1,
+        "context": 1
+      },
+      "mixed": {
+        "gold": 2,
+        "base": 0,
+        "list": 0,
+        "context": 0
+      }
+    },
+    "news": {
+      "cross": {
+        "gold": 8,
+        "base": 0,
+        "list": 0,
+        "context": 0
+      },
+      "within": {
+        "gold": 40,
+        "base": 0,
+        "list": 0,
+        "context": 0
+      }
+    }
+  },
+  "leave_artist_out": {
+    "base": {
+      "tp": 51,
+      "fp": 5,
+      "fn": 120,
+      "P": 0.9107,
+      "R": 0.2982,
+      "F1": 0.4493
+    },
+    "list": {
+      "tp": 51,
+      "fp": 31,
+      "fn": 120,
+      "P": 0.622,
+      "R": 0.2982,
+      "F1": 0.4032
+    },
+    "context": {
+      "tp": 48,
+      "fp": 14,
+      "fn": 123,
+      "P": 0.7742,
+      "R": 0.2807,
+      "F1": 0.412
+    }
+  }
+}

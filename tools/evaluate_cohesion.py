@@ -80,14 +80,21 @@ def corpus(directory: Path):
             text = raw.decode("utf8")
             gold = path.with_suffix(".gold").read_bytes()
             cues = set()
+            unanchored = 0
             for line in gold.decode("utf8").splitlines():
                 fields=line.split("|")
                 if fields[0]=="Explicit":
+                    # Some official Explicit rows only name a connective and
+                    # give an insertion point, with no surface span to score.
+                    if not fields[1]:
+                        unanchored+=1
+                        continue
                     spans=tuple(tuple(map(int,part.split(".."))) for part in fields[1].split(";"))
                     if any(not (0<=a<b<=len(text)) for a,b in spans):
                         raise ValueError(f"Invalid offset in {path.stem}")
                     cues.add(spans)
-            yield path.stem,genre,text,{"marker":cues},{"raw":hashlib.sha256(raw).hexdigest(),"gold":hashlib.sha256(gold).hexdigest()}
+            yield path.stem,genre,text,{"marker":cues},{"raw":hashlib.sha256(raw).hexdigest(),
+                "gold":hashlib.sha256(gold).hexdigest(),"unanchored_explicit_rows":unanchored}
 
 
 def summarize(n: list[int]) -> dict:
