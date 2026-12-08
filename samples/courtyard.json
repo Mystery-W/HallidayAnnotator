@@ -1,0 +1,4172 @@
+{
+ "schema_version": "1.0",
+ "software_version": "0.1.0",
+ "id": "document",
+ "language": "en",
+ "text": "In the narrow courtyard, both gates were painted by Anna. Mia said that they looked bright. However, one was already peeling.\n",
+ "start": 0,
+ "end": 126,
+ "source_sha256": "9dc0d25bbb72b5a5b437bc01073096eb997439358fe0ca75c501fe953fe5ee93",
+ "config_sha256": "c3bb695ba48247802bd6cbd09e8b87b77513df4ac03d6a0f23499be3a9e5ee75",
+ "configuration": {
+  "model": "en_core_web_sm",
+  "chunk_chars": 20000,
+  "speaker_labels": true,
+  "cohesion_window": 8,
+  "lexical_relations": [],
+  "process_lexicon": {},
+  "register": {},
+  "prosody": [],
+  "systems": [],
+  "statuses": [],
+  "review": [],
+  "token_rules": [],
+  "source_sha256": null,
+  "pronunciations": true
+ },
+ "passages": [
+  {
+   "id": "p1",
+   "kind": "paragraph",
+   "speaker": null,
+   "start": 0,
+   "end": 126,
+   "sentence_ids": [
+    "s1",
+    "s2",
+    "s3"
+   ]
+  }
+ ],
+ "sentences": [
+  {
+   "id": "s1",
+   "start": 0,
+   "end": 57,
+   "passage_id": "p1",
+   "clause_ids": [
+    "c1"
+   ]
+  },
+  {
+   "id": "s2",
+   "start": 58,
+   "end": 91,
+   "passage_id": "p1",
+   "clause_ids": [
+    "c2",
+    "c3"
+   ]
+  },
+  {
+   "id": "s3",
+   "start": 92,
+   "end": 125,
+   "passage_id": "p1",
+   "clause_ids": [
+    "c4"
+   ]
+  }
+ ],
+ "units": [
+  {
+   "id": "c1",
+   "kind": "clause",
+   "sentence_id": "s1",
+   "speaker": null,
+   "start": 0,
+   "end": 57,
+   "root_start": 41,
+   "parent_clause_id": null,
+   "relation_hint": "root",
+   "rank_status": "ranking_candidate",
+   "segments": [
+    [
+     0,
+     57
+    ]
+   ],
+   "tokens": [
+    {
+     "text": "In",
+     "lemma": "in",
+     "pos": "ADP",
+     "tag": "IN",
+     "dep": "prep",
+     "head": 41,
+     "start": 0,
+     "end": 2,
+     "morph": {},
+     "ent_type": "",
+     "morphology": {
+      "features": {}
+     },
+     "pronunciation_key": "in"
+    },
+    {
+     "text": "the",
+     "lemma": "the",
+     "pos": "DET",
+     "tag": "DT",
+     "dep": "det",
+     "head": 14,
+     "start": 3,
+     "end": 6,
+     "morph": {
+      "Definite": "Def",
+      "PronType": "Art"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Definite": "Def",
+       "PronType": "Art"
+      }
+     },
+     "pronunciation_key": "the"
+    },
+    {
+     "text": "narrow",
+     "lemma": "narrow",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "amod",
+     "head": 14,
+     "start": 7,
+     "end": 13,
+     "morph": {
+      "Degree": "Pos"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Degree": "Pos"
+      }
+     },
+     "pronunciation_key": "narrow"
+    },
+    {
+     "text": "courtyard",
+     "lemma": "courtyard",
+     "pos": "NOUN",
+     "tag": "NN",
+     "dep": "pobj",
+     "head": 0,
+     "start": 14,
+     "end": 23,
+     "morph": {
+      "Number": "Sing"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Number": "Sing"
+      }
+     },
+     "pronunciation_key": "courtyard"
+    },
+    {
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 41,
+     "start": 23,
+     "end": 24,
+     "morph": {
+      "PunctType": "Comm"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "PunctType": "Comm"
+      }
+     }
+    },
+    {
+     "text": "both",
+     "lemma": "both",
+     "pos": "DET",
+     "tag": "DT",
+     "dep": "det",
+     "head": 30,
+     "start": 25,
+     "end": 29,
+     "morph": {},
+     "ent_type": "",
+     "morphology": {
+      "features": {}
+     },
+     "pronunciation_key": "both"
+    },
+    {
+     "text": "gates",
+     "lemma": "gate",
+     "pos": "NOUN",
+     "tag": "NNS",
+     "dep": "nsubjpass",
+     "head": 41,
+     "start": 30,
+     "end": 35,
+     "morph": {
+      "Number": "Plur"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Number": "Plur"
+      },
+      "surface_suffix": {
+       "start": 34,
+       "end": 35,
+       "form": "s",
+       "status": "candidate"
+      }
+     },
+     "pronunciation_key": "gates"
+    },
+    {
+     "text": "were",
+     "lemma": "be",
+     "pos": "AUX",
+     "tag": "VBD",
+     "dep": "auxpass",
+     "head": 41,
+     "start": 36,
+     "end": 40,
+     "morph": {
+      "Mood": "Ind",
+      "Tense": "Past",
+      "VerbForm": "Fin"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Mood": "Ind",
+       "Tense": "Past",
+       "VerbForm": "Fin"
+      }
+     },
+     "pronunciation_key": "were"
+    },
+    {
+     "text": "painted",
+     "lemma": "paint",
+     "pos": "VERB",
+     "tag": "VBN",
+     "dep": "ROOT",
+     "head": 41,
+     "start": 41,
+     "end": 48,
+     "morph": {
+      "Aspect": "Perf",
+      "Tense": "Past",
+      "VerbForm": "Part"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Aspect": "Perf",
+       "Tense": "Past",
+       "VerbForm": "Part"
+      },
+      "surface_suffix": {
+       "start": 46,
+       "end": 48,
+       "form": "ed",
+       "status": "candidate"
+      }
+     },
+     "pronunciation_key": "painted"
+    },
+    {
+     "text": "by",
+     "lemma": "by",
+     "pos": "ADP",
+     "tag": "IN",
+     "dep": "agent",
+     "head": 41,
+     "start": 49,
+     "end": 51,
+     "morph": {},
+     "ent_type": "",
+     "morphology": {
+      "features": {}
+     },
+     "pronunciation_key": "by"
+    },
+    {
+     "text": "Anna",
+     "lemma": "Anna",
+     "pos": "PROPN",
+     "tag": "NNP",
+     "dep": "pobj",
+     "head": 49,
+     "start": 52,
+     "end": 56,
+     "morph": {
+      "Number": "Sing"
+     },
+     "ent_type": "PERSON",
+     "morphology": {
+      "features": {
+       "Number": "Sing"
+      }
+     },
+     "pronunciation_key": "anna"
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "tag": ".",
+     "dep": "punct",
+     "head": 41,
+     "start": 56,
+     "end": 57,
+     "morph": {
+      "PunctType": "Peri"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "PunctType": "Peri"
+      }
+     }
+    }
+   ],
+   "annotations": [
+    {
+     "code": "A-011",
+     "label": "Clause",
+     "zh": "小句",
+     "system_path": "词汇语法级阶",
+     "status": "candidate",
+     "evidence": "Dependency predicate or fragment root; see owned segments.",
+     "start": 0,
+     "end": 57,
+     "segments": [
+      [
+       0,
+       57
+      ]
+     ]
+    },
+    {
+     "code": "F-001",
+     "label": "Material",
+     "zh": "物质过程",
+     "system_path": "六类过程",
+     "status": "inferred",
+     "evidence": "Doing/happening lexical frame, subject to affectedness and result in context. WordNet 3.0 'paint', 4 senses; ordered lexfiles 36,35.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "F-009",
+     "label": "Transformative",
+     "zh": "转化型",
+     "system_path": "物质>行为类型",
+     "status": "candidate",
+     "evidence": "Transformation/continuation reading of the material predicate.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "F-043",
+     "label": "Colour",
+     "zh": "颜色",
+     "system_path": "转化>详述>颜色",
+     "status": "candidate",
+     "evidence": "Lexical outcome region; confirm that the contextual sense has this result.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "F-010",
+     "label": "Elaborating outcome",
+     "zh": "详述型结果",
+     "system_path": "物质>转化结果",
+     "status": "candidate",
+     "evidence": "Higher material outcome region licensed by F-043",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "F-007",
+     "label": "Intransitive / transitive",
+     "zh": "不及物/及物配置",
+     "system_path": "物质>影响",
+     "status": "candidate",
+     "evidence": "Material configuration; transitivity depends on an affected participant.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "G-001",
+     "label": "Actor",
+     "zh": "动作者",
+     "system_path": "物质",
+     "status": "inferred",
+     "evidence": "Participant that brings about or undergoes the happening.",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "code": "I-002",
+     "label": "Agent",
+     "zh": "施事",
+     "system_path": "作格角色",
+     "status": "inferred",
+     "evidence": "Table 5-41 correspondence with G-001. Participant that brings about or undergoes the happening.",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "code": "G-002",
+     "label": "Goal",
+     "zh": "目标/受事",
+     "system_path": "物质",
+     "status": "inferred",
+     "evidence": "Affected/created entity.",
+     "start": 25,
+     "end": 35
+    },
+    {
+     "code": "I-001",
+     "label": "Medium",
+     "zh": "中介",
+     "system_path": "作格角色",
+     "status": "inferred",
+     "evidence": "Table 5-41 correspondence with G-002. Affected/created entity.",
+     "start": 25,
+     "end": 35
+    },
+    {
+     "code": "I-008",
+     "label": "Receptive",
+     "zh": "受动式",
+     "system_path": "语态",
+     "status": "inferred",
+     "evidence": "Receptive verbal frame with passive subject or auxiliary.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "I-009",
+     "label": "Agentive / non-agentive receptive",
+     "zh": "有施事/无施事受动式",
+     "system_path": "受动施事显现",
+     "status": "candidate",
+     "evidence": "Overt by-agent present.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "I-006",
+     "label": "Effective",
+     "zh": "有效/使动型",
+     "system_path": "施事性",
+     "status": "candidate",
+     "evidence": "Effective configuration candidate licensed by role configuration.",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "I-012",
+     "label": "Transitive and ergative complementarity",
+     "zh": "及物与作格互补",
+     "system_path": "解释原则",
+     "status": "candidate",
+     "evidence": "Same constituent carries G-001 and I-002 under Table 5-41.",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "code": "H-004",
+     "label": "Location: place",
+     "zh": "位置：地点",
+     "system_path": "增强>位置",
+     "status": "candidate",
+     "evidence": "Predicate-attached circumstantial phrase; marker in, head courtyard.",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "H-023",
+     "label": "Absolute / relative; rest / motion",
+     "zh": "绝对/相对；静止/运动定位",
+     "system_path": "位置细化",
+     "status": "candidate",
+     "evidence": "Location also admits absolute/relative or rest/motion description.",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "D-022",
+     "label": "Indicative: declarative",
+     "zh": "直陈：陈述式",
+     "system_path": "语气类型",
+     "status": "inferred",
+     "evidence": "Order and realization of Subject, Finite and initial WH/Predicator",
+     "start": 0,
+     "end": 57
+    },
+    {
+     "code": "C-003",
+     "label": "Topical Theme",
+     "zh": "话题/经验主位",
+     "system_path": "经验主位",
+     "status": "candidate",
+     "evidence": "First experiential element of this clause",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "C-001",
+     "label": "Theme",
+     "zh": "主位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Initial stretch through first experiential element",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "C-004",
+     "label": "Simple Theme",
+     "zh": "单项主位",
+     "system_path": "主位构成",
+     "status": "candidate",
+     "evidence": "One topical constituent",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "C-013",
+     "label": "Marked declarative Theme",
+     "zh": "有标记陈述主位",
+     "system_path": "主位标记性",
+     "status": "candidate",
+     "evidence": "Compare first experiential constituent with Subject",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "C-002",
+     "label": "Rheme",
+     "zh": "述位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Remainder of clause after the whole Theme",
+     "start": 25,
+     "end": 56
+    },
+    {
+     "code": "D-012",
+     "label": "Subject",
+     "zh": "主语",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Syntactic subject in the local clause",
+     "start": 25,
+     "end": 35
+    },
+    {
+     "code": "D-030",
+     "label": "Speaker / speaker-plus / addressee / non-interactant",
+     "zh": "说话者/含说话者复数/受话者/非互动者",
+     "system_path": "主语人称",
+     "status": "candidate",
+     "evidence": "Speech-role person of Subject",
+     "start": 25,
+     "end": 35,
+     "value": "non-interactant"
+    },
+    {
+     "code": "D-013",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Finite inflection may be fused with Predicator",
+     "start": 36,
+     "end": 40
+    },
+    {
+     "code": "D-011",
+     "label": "Mood",
+     "zh": "语气成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Subject plus Finite where overt",
+     "start": 25,
+     "end": 40
+    },
+    {
+     "code": "D-015",
+     "label": "Predicator",
+     "zh": "述谓成分",
+     "system_path": "Residue结构",
+     "status": "inferred",
+     "evidence": "Non-finite verbal group remainder or fused lexical Event",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "D-014",
+     "label": "Residue",
+     "zh": "剩余成分",
+     "system_path": "Residue结构",
+     "status": "candidate",
+     "evidence": "Predicator, complements and circumstantial residue",
+     "start": 0,
+     "end": 56,
+     "segments": [
+      [
+       0,
+       23
+      ],
+      [
+       41,
+       56
+      ]
+     ]
+    },
+    {
+     "code": "D-029",
+     "label": "Positive / negative",
+     "zh": "肯定/否定",
+     "system_path": "极性",
+     "status": "candidate",
+     "evidence": "No local negative operator found",
+     "start": 36,
+     "end": 40,
+     "value": "positive"
+    },
+    {
+     "code": "D-028",
+     "label": "Finite / non-finite",
+     "zh": "限定/非限定",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finite morphology or modal identified",
+     "start": 36,
+     "end": 48,
+     "value": "finite"
+    },
+    {
+     "code": "D-027",
+     "label": "Free / bound",
+     "zh": "自由/依赖",
+     "system_path": "自由度",
+     "status": "candidate",
+     "evidence": "Local dependency relation to another clause",
+     "start": 0,
+     "end": 57,
+     "value": "free"
+    },
+    {
+     "code": "D-003",
+     "label": "Statement",
+     "zh": "陈述",
+     "system_path": "基本言语功能",
+     "status": "candidate",
+     "evidence": "Congruent mood or conventional indirect realization, subject to uptake",
+     "start": 0,
+     "end": 57
+    },
+    {
+     "code": "D-001",
+     "label": "Information / proposition",
+     "zh": "信息/命题",
+     "system_path": "交换商品",
+     "status": "candidate",
+     "evidence": "Commodity associated with proposed speech function",
+     "start": 0,
+     "end": 57
+    },
+    {
+     "code": "J-001",
+     "label": "Nominal group",
+     "zh": "名词组",
+     "system_path": "词组类型",
+     "status": "inferred",
+     "evidence": "Nominal head and local group dependents",
+     "start": 3,
+     "end": 23
+    },
+    {
+     "code": "J-014",
+     "label": "Head",
+     "zh": "核心",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Logical Head of the nominal group",
+     "start": 14,
+     "end": 23
+    },
+    {
+     "code": "J-012",
+     "label": "Thing",
+     "zh": "事物核心",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Lexical head or personal pronoun realizing Thing",
+     "start": 14,
+     "end": 23
+    },
+    {
+     "code": "J-019",
+     "label": "Person / number",
+     "zh": "人称与数",
+     "system_path": "人称与数",
+     "status": "inferred",
+     "evidence": "Pronoun form or nominal inflection",
+     "start": 14,
+     "end": 23,
+     "value": "singular"
+    },
+    {
+     "code": "J-002",
+     "label": "Deictic: specific",
+     "zh": "特指指示成分",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Nominal dependent det: the",
+     "start": 3,
+     "end": 6
+    },
+    {
+     "code": "J-015",
+     "label": "Premodifier / Postmodifier",
+     "zh": "前修饰/后修饰",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Position of modifier relative to head",
+     "start": 3,
+     "end": 6,
+     "value": "pre"
+    },
+    {
+     "code": "J-009",
+     "label": "Epithet: experiential",
+     "zh": "经验修饰语",
+     "system_path": "经验结构",
+     "status": "candidate",
+     "evidence": "Nominal dependent amod: narrow",
+     "start": 7,
+     "end": 13
+    },
+    {
+     "code": "J-015",
+     "label": "Premodifier / Postmodifier",
+     "zh": "前修饰/后修饰",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Position of modifier relative to head",
+     "start": 7,
+     "end": 13,
+     "value": "pre"
+    },
+    {
+     "code": "J-001",
+     "label": "Nominal group",
+     "zh": "名词组",
+     "system_path": "词组类型",
+     "status": "inferred",
+     "evidence": "Nominal head and local group dependents",
+     "start": 25,
+     "end": 35
+    },
+    {
+     "code": "J-014",
+     "label": "Head",
+     "zh": "核心",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Logical Head of the nominal group",
+     "start": 30,
+     "end": 35
+    },
+    {
+     "code": "J-012",
+     "label": "Thing",
+     "zh": "事物核心",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Lexical head or personal pronoun realizing Thing",
+     "start": 30,
+     "end": 35
+    },
+    {
+     "code": "J-019",
+     "label": "Person / number",
+     "zh": "人称与数",
+     "system_path": "人称与数",
+     "status": "inferred",
+     "evidence": "Pronoun form or nominal inflection",
+     "start": 30,
+     "end": 35,
+     "value": "plural"
+    },
+    {
+     "code": "J-005",
+     "label": "Total / partial; selective / non-selective",
+     "zh": "总量/部分；选择/非选择",
+     "system_path": "指示细类",
+     "status": "inferred",
+     "evidence": "Non-specific Deictic quantification/selection",
+     "start": 25,
+     "end": 29,
+     "value": "both"
+    },
+    {
+     "code": "J-003",
+     "label": "Deictic: non-specific",
+     "zh": "非特指指示成分",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Nominal dependent det: both",
+     "start": 25,
+     "end": 29
+    },
+    {
+     "code": "J-015",
+     "label": "Premodifier / Postmodifier",
+     "zh": "前修饰/后修饰",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Position of modifier relative to head",
+     "start": 25,
+     "end": 29,
+     "value": "pre"
+    },
+    {
+     "code": "J-001",
+     "label": "Nominal group",
+     "zh": "名词组",
+     "system_path": "词组类型",
+     "status": "inferred",
+     "evidence": "Nominal head and local group dependents",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "code": "J-014",
+     "label": "Head",
+     "zh": "核心",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Logical Head of the nominal group",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "code": "J-012",
+     "label": "Thing",
+     "zh": "事物核心",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Lexical head or personal pronoun realizing Thing",
+     "start": 52,
+     "end": 56
+    },
+    {
+     "code": "J-019",
+     "label": "Person / number",
+     "zh": "人称与数",
+     "system_path": "人称与数",
+     "status": "inferred",
+     "evidence": "Pronoun form or nominal inflection",
+     "start": 52,
+     "end": 56,
+     "value": "singular"
+    },
+    {
+     "code": "J-020",
+     "label": "Particular / general",
+     "zh": "特定成员/一般类别",
+     "system_path": "指称范围",
+     "status": "candidate",
+     "evidence": "Proper name or personal pronoun suggests particular reference",
+     "start": 52,
+     "end": 56,
+     "value": "particular"
+    },
+    {
+     "code": "J-042",
+     "label": "Prepositional phrase",
+     "zh": "介词短语",
+     "system_path": "短语",
+     "status": "inferred",
+     "evidence": "Preposition with local complement",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "J-043",
+     "label": "Minor Process / Range",
+     "zh": "小型过程/范围",
+     "system_path": "短语结构",
+     "status": "candidate",
+     "evidence": "PP construed as minor clause",
+     "start": 0,
+     "end": 2,
+     "value": "minor_process"
+    },
+    {
+     "code": "J-043",
+     "label": "Minor Process / Range",
+     "zh": "小型过程/范围",
+     "system_path": "短语结构",
+     "status": "candidate",
+     "evidence": "Complement of preposition",
+     "start": 3,
+     "end": 23,
+     "value": "range"
+    },
+    {
+     "code": "D-017",
+     "label": "Circumstantial Adjunct",
+     "zh": "环境附加语",
+     "system_path": "附加语",
+     "status": "candidate",
+     "evidence": "Verb-attached PP; participant readings may compete",
+     "start": 0,
+     "end": 23
+    },
+    {
+     "code": "J-041",
+     "label": "Preposition group",
+     "zh": "介词组",
+     "system_path": "其他词组",
+     "status": "inferred",
+     "evidence": "Preposition group head and its modifiers",
+     "start": 0,
+     "end": 2
+    },
+    {
+     "code": "J-023",
+     "label": "Event",
+     "zh": "事件成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Lexical Event at the end of the verbal group",
+     "start": 41,
+     "end": 48
+    },
+    {
+     "code": "J-021",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Finite operator or fused lexical finite",
+     "start": 36,
+     "end": 40
+    },
+    {
+     "code": "J-024",
+     "label": "Finite / non-finite verbal group",
+     "zh": "限定/非限定动词组",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finiteness licensed by inflection or a modal",
+     "start": 36,
+     "end": 48,
+     "value": "finite"
+    },
+    {
+     "code": "J-033",
+     "label": "Active / passive",
+     "zh": "主动/被动",
+     "system_path": "动词组语态",
+     "status": "inferred",
+     "evidence": "Voice inferred from passive auxiliary and participial configuration",
+     "start": 36,
+     "end": 48,
+     "value": "passive"
+    },
+    {
+     "code": "J-034",
+     "label": "Neutral / mutative",
+     "zh": "中性/变化型被动",
+     "system_path": "被动类型",
+     "status": "inferred",
+     "evidence": "Choice of auxiliary in passive group",
+     "start": 36,
+     "end": 48,
+     "value": "neutral"
+    },
+    {
+     "code": "J-027",
+     "label": "Primary tense: past / present / future",
+     "zh": "基本时态：过去/现在/将来",
+     "system_path": "时态指示",
+     "status": "inferred",
+     "evidence": "Outermost finite realization of tense",
+     "start": 36,
+     "end": 40,
+     "value": "past"
+    },
+    {
+     "code": "J-032",
+     "label": "System I / II / III",
+     "zh": "三套时态系统",
+     "system_path": "时态系统",
+     "status": "candidate",
+     "evidence": "System I for finite temporals; III for modalized or non-finite groups",
+     "start": 36,
+     "end": 48,
+     "value": "I"
+    },
+    {
+     "code": "JT-025",
+     "label": "past",
+     "zh": "过去",
+     "system_path": "System I>过去",
+     "status": "inferred",
+     "evidence": "Primary inflection and ordered secondary auxiliary sequence",
+     "start": 36,
+     "end": 48,
+     "value": "past"
+    },
+    {
+     "code": "A-019",
+     "label": "Conflation",
+     "zh": "功能融合",
+     "system_path": "分析原则",
+     "status": "inferred",
+     "evidence": "Same span carries roles from parallel metafunctions.",
+     "start": 25,
+     "end": 35,
+     "functions": [
+      "G-002",
+      "D-012"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "kind": "nominal_group",
+     "start": 3,
+     "end": 23,
+     "word_starts": [
+      3,
+      7,
+      14
+     ]
+    },
+    {
+     "kind": "nominal_group",
+     "start": 25,
+     "end": 35,
+     "word_starts": [
+      25,
+      30
+     ]
+    },
+    {
+     "kind": "nominal_group",
+     "start": 52,
+     "end": 56,
+     "word_starts": [
+      52
+     ]
+    },
+    {
+     "kind": "prepositional_phrase",
+     "start": 0,
+     "end": 23,
+     "word_starts": [
+      0,
+      3,
+      7,
+      14
+     ]
+    },
+    {
+     "kind": "preposition_group",
+     "start": 0,
+     "end": 2,
+     "word_starts": [
+      0
+     ]
+    },
+    {
+     "kind": "verbal_group_core",
+     "start": 36,
+     "end": 48,
+     "word_starts": [
+      36,
+      41
+     ],
+     "status": "candidate"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "kind": "clause",
+   "sentence_id": "s2",
+   "speaker": null,
+   "start": 58,
+   "end": 91,
+   "root_start": 62,
+   "parent_clause_id": null,
+   "relation_hint": "root",
+   "rank_status": "ranking_candidate",
+   "segments": [
+    [
+     58,
+     66
+    ],
+    [
+     90,
+     91
+    ]
+   ],
+   "tokens": [
+    {
+     "text": "Mia",
+     "lemma": "Mia",
+     "pos": "PROPN",
+     "tag": "NNP",
+     "dep": "nsubj",
+     "head": 62,
+     "start": 58,
+     "end": 61,
+     "morph": {
+      "Number": "Sing"
+     },
+     "ent_type": "PERSON",
+     "morphology": {
+      "features": {
+       "Number": "Sing"
+      }
+     },
+     "pronunciation_key": "mia"
+    },
+    {
+     "text": "said",
+     "lemma": "say",
+     "pos": "VERB",
+     "tag": "VBD",
+     "dep": "ROOT",
+     "head": 62,
+     "start": 62,
+     "end": 66,
+     "morph": {
+      "Tense": "Past",
+      "VerbForm": "Fin"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Tense": "Past",
+       "VerbForm": "Fin"
+      }
+     },
+     "pronunciation_key": "said"
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "tag": ".",
+     "dep": "punct",
+     "head": 62,
+     "start": 90,
+     "end": 91,
+     "morph": {
+      "PunctType": "Peri"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "PunctType": "Peri"
+      }
+     }
+    }
+   ],
+   "annotations": [
+    {
+     "code": "A-011",
+     "label": "Clause",
+     "zh": "小句",
+     "system_path": "词汇语法级阶",
+     "status": "candidate",
+     "evidence": "Dependency predicate or fragment root; see owned segments.",
+     "start": 58,
+     "end": 91,
+     "segments": [
+      [
+       58,
+       66
+      ],
+      [
+       90,
+       91
+      ]
+     ]
+    },
+    {
+     "code": "F-005",
+     "label": "Verbal",
+     "zh": "言语过程",
+     "system_path": "六类过程",
+     "status": "inferred",
+     "evidence": "Communication predicate with permitted Sayer, Target, Verbiage or projection. WordNet 3.0 'say', 11 senses; ordered lexfiles 32,42.",
+     "start": 62,
+     "end": 66,
+     "alternatives": [
+      "F-004",
+      "F-003",
+      "F-006"
+     ]
+    },
+    {
+     "code": "F-034",
+     "label": "Quoting / indicating / imperating",
+     "zh": "引述/陈说/要求",
+     "system_path": "言语>符号活动",
+     "status": "candidate",
+     "evidence": "Possible verbal projection or reported proposal; scope is evaluated separately.",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "G-022",
+     "label": "Sayer",
+     "zh": "言说者",
+     "system_path": "言语",
+     "status": "inferred",
+     "evidence": "Source of the symbolic exchange.",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "I-001",
+     "label": "Medium",
+     "zh": "中介",
+     "system_path": "作格角色",
+     "status": "inferred",
+     "evidence": "Table 5-41 correspondence with G-022. Source of the symbolic exchange.",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "I-005",
+     "label": "Middle",
+     "zh": "中动态",
+     "system_path": "施事性",
+     "status": "candidate",
+     "evidence": "Middle configuration candidate with no separately identified external Agent.",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "I-012",
+     "label": "Transitive and ergative complementarity",
+     "zh": "及物与作格互补",
+     "system_path": "解释原则",
+     "status": "candidate",
+     "evidence": "Same constituent carries G-022 and I-001 under Table 5-41.",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "D-022",
+     "label": "Indicative: declarative",
+     "zh": "直陈：陈述式",
+     "system_path": "语气类型",
+     "status": "inferred",
+     "evidence": "Order and realization of Subject, Finite and initial WH/Predicator",
+     "start": 58,
+     "end": 91,
+     "segments": [
+      [
+       58,
+       66
+      ],
+      [
+       90,
+       91
+      ]
+     ]
+    },
+    {
+     "code": "C-003",
+     "label": "Topical Theme",
+     "zh": "话题/经验主位",
+     "system_path": "经验主位",
+     "status": "candidate",
+     "evidence": "First experiential element of this clause",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "C-001",
+     "label": "Theme",
+     "zh": "主位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Initial stretch through first experiential element",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "C-004",
+     "label": "Simple Theme",
+     "zh": "单项主位",
+     "system_path": "主位构成",
+     "status": "candidate",
+     "evidence": "One topical constituent",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "C-012",
+     "label": "Unmarked declarative Theme",
+     "zh": "无标记陈述主位",
+     "system_path": "主位标记性",
+     "status": "candidate",
+     "evidence": "Compare first experiential constituent with Subject",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "C-002",
+     "label": "Rheme",
+     "zh": "述位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Remainder of clause after the whole Theme",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "D-012",
+     "label": "Subject",
+     "zh": "主语",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Syntactic subject in the local clause",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "D-030",
+     "label": "Speaker / speaker-plus / addressee / non-interactant",
+     "zh": "说话者/含说话者复数/受话者/非互动者",
+     "system_path": "主语人称",
+     "status": "candidate",
+     "evidence": "Speech-role person of Subject",
+     "start": 58,
+     "end": 61,
+     "value": "non-interactant"
+    },
+    {
+     "code": "D-013",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Finite inflection may be fused with Predicator",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "D-011",
+     "label": "Mood",
+     "zh": "语气成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Subject plus Finite where overt",
+     "start": 58,
+     "end": 66
+    },
+    {
+     "code": "D-015",
+     "label": "Predicator",
+     "zh": "述谓成分",
+     "system_path": "Residue结构",
+     "status": "inferred",
+     "evidence": "Non-finite verbal group remainder or fused lexical Event",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "D-014",
+     "label": "Residue",
+     "zh": "剩余成分",
+     "system_path": "Residue结构",
+     "status": "candidate",
+     "evidence": "Predicator, complements and circumstantial residue",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "D-029",
+     "label": "Positive / negative",
+     "zh": "肯定/否定",
+     "system_path": "极性",
+     "status": "candidate",
+     "evidence": "No local negative operator found",
+     "start": 62,
+     "end": 66,
+     "value": "positive"
+    },
+    {
+     "code": "D-028",
+     "label": "Finite / non-finite",
+     "zh": "限定/非限定",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finite morphology or modal identified",
+     "start": 62,
+     "end": 66,
+     "value": "finite"
+    },
+    {
+     "code": "D-027",
+     "label": "Free / bound",
+     "zh": "自由/依赖",
+     "system_path": "自由度",
+     "status": "candidate",
+     "evidence": "Local dependency relation to another clause",
+     "start": 58,
+     "end": 91,
+     "segments": [
+      [
+       58,
+       66
+      ],
+      [
+       90,
+       91
+      ]
+     ],
+     "value": "free"
+    },
+    {
+     "code": "D-003",
+     "label": "Statement",
+     "zh": "陈述",
+     "system_path": "基本言语功能",
+     "status": "candidate",
+     "evidence": "Congruent mood or conventional indirect realization, subject to uptake",
+     "start": 58,
+     "end": 91,
+     "segments": [
+      [
+       58,
+       66
+      ],
+      [
+       90,
+       91
+      ]
+     ]
+    },
+    {
+     "code": "D-001",
+     "label": "Information / proposition",
+     "zh": "信息/命题",
+     "system_path": "交换商品",
+     "status": "candidate",
+     "evidence": "Commodity associated with proposed speech function",
+     "start": 58,
+     "end": 91,
+     "segments": [
+      [
+       58,
+       66
+      ],
+      [
+       90,
+       91
+      ]
+     ]
+    },
+    {
+     "code": "J-001",
+     "label": "Nominal group",
+     "zh": "名词组",
+     "system_path": "词组类型",
+     "status": "inferred",
+     "evidence": "Nominal head and local group dependents",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "J-014",
+     "label": "Head",
+     "zh": "核心",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Logical Head of the nominal group",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "J-012",
+     "label": "Thing",
+     "zh": "事物核心",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Lexical head or personal pronoun realizing Thing",
+     "start": 58,
+     "end": 61
+    },
+    {
+     "code": "J-019",
+     "label": "Person / number",
+     "zh": "人称与数",
+     "system_path": "人称与数",
+     "status": "inferred",
+     "evidence": "Pronoun form or nominal inflection",
+     "start": 58,
+     "end": 61,
+     "value": "singular"
+    },
+    {
+     "code": "J-020",
+     "label": "Particular / general",
+     "zh": "特定成员/一般类别",
+     "system_path": "指称范围",
+     "status": "candidate",
+     "evidence": "Proper name or personal pronoun suggests particular reference",
+     "start": 58,
+     "end": 61,
+     "value": "particular"
+    },
+    {
+     "code": "J-023",
+     "label": "Event",
+     "zh": "事件成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Lexical Event at the end of the verbal group",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "J-021",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Finite operator or fused lexical finite",
+     "start": 62,
+     "end": 66
+    },
+    {
+     "code": "J-024",
+     "label": "Finite / non-finite verbal group",
+     "zh": "限定/非限定动词组",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finiteness licensed by inflection or a modal",
+     "start": 62,
+     "end": 66,
+     "value": "finite"
+    },
+    {
+     "code": "J-033",
+     "label": "Active / passive",
+     "zh": "主动/被动",
+     "system_path": "动词组语态",
+     "status": "inferred",
+     "evidence": "Voice inferred from passive auxiliary and participial configuration",
+     "start": 62,
+     "end": 66,
+     "value": "active"
+    },
+    {
+     "code": "J-027",
+     "label": "Primary tense: past / present / future",
+     "zh": "基本时态：过去/现在/将来",
+     "system_path": "时态指示",
+     "status": "inferred",
+     "evidence": "Outermost finite realization of tense",
+     "start": 62,
+     "end": 66,
+     "value": "past"
+    },
+    {
+     "code": "J-032",
+     "label": "System I / II / III",
+     "zh": "三套时态系统",
+     "system_path": "时态系统",
+     "status": "candidate",
+     "evidence": "System I for finite temporals; III for modalized or non-finite groups",
+     "start": 62,
+     "end": 66,
+     "value": "I"
+    },
+    {
+     "code": "JT-025",
+     "label": "past",
+     "zh": "过去",
+     "system_path": "System I>过去",
+     "status": "inferred",
+     "evidence": "Primary inflection and ordered secondary auxiliary sequence",
+     "start": 62,
+     "end": 66,
+     "value": "past"
+    },
+    {
+     "code": "A-019",
+     "label": "Conflation",
+     "zh": "功能融合",
+     "system_path": "分析原则",
+     "status": "inferred",
+     "evidence": "Same span carries roles from parallel metafunctions.",
+     "start": 58,
+     "end": 61,
+     "functions": [
+      "G-022",
+      "C-003",
+      "D-012"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "kind": "nominal_group",
+     "start": 58,
+     "end": 61,
+     "word_starts": [
+      58
+     ]
+    },
+    {
+     "kind": "verbal_group_core",
+     "start": 62,
+     "end": 66,
+     "word_starts": [
+      62
+     ],
+     "status": "candidate"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "clause",
+   "sentence_id": "s2",
+   "speaker": null,
+   "start": 67,
+   "end": 90,
+   "root_start": 77,
+   "parent_clause_id": "c2",
+   "relation_hint": "ccomp",
+   "rank_status": "ranking_candidate",
+   "segments": [
+    [
+     67,
+     90
+    ]
+   ],
+   "tokens": [
+    {
+     "text": "that",
+     "lemma": "that",
+     "pos": "SCONJ",
+     "tag": "IN",
+     "dep": "mark",
+     "head": 77,
+     "start": 67,
+     "end": 71,
+     "morph": {},
+     "ent_type": "",
+     "morphology": {
+      "features": {}
+     },
+     "pronunciation_key": "that"
+    },
+    {
+     "text": "they",
+     "lemma": "they",
+     "pos": "PRON",
+     "tag": "PRP",
+     "dep": "nsubj",
+     "head": 77,
+     "start": 72,
+     "end": 76,
+     "morph": {
+      "Case": "Nom",
+      "Number": "Plur",
+      "Person": "3",
+      "PronType": "Prs"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Case": "Nom",
+       "Number": "Plur",
+       "Person": "3",
+       "PronType": "Prs"
+      }
+     },
+     "pronunciation_key": "they"
+    },
+    {
+     "text": "looked",
+     "lemma": "look",
+     "pos": "VERB",
+     "tag": "VBD",
+     "dep": "ccomp",
+     "head": 62,
+     "start": 77,
+     "end": 83,
+     "morph": {
+      "Tense": "Past",
+      "VerbForm": "Fin"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Tense": "Past",
+       "VerbForm": "Fin"
+      },
+      "surface_suffix": {
+       "start": 81,
+       "end": 83,
+       "form": "ed",
+       "status": "candidate"
+      }
+     },
+     "pronunciation_key": "looked"
+    },
+    {
+     "text": "bright",
+     "lemma": "bright",
+     "pos": "ADJ",
+     "tag": "JJ",
+     "dep": "acomp",
+     "head": 77,
+     "start": 84,
+     "end": 90,
+     "morph": {
+      "Degree": "Pos"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Degree": "Pos"
+      }
+     },
+     "pronunciation_key": "bright"
+    }
+   ],
+   "annotations": [
+    {
+     "code": "A-011",
+     "label": "Clause",
+     "zh": "小句",
+     "system_path": "词汇语法级阶",
+     "status": "candidate",
+     "evidence": "Dependency predicate or fragment root; see owned segments.",
+     "start": 67,
+     "end": 90,
+     "segments": [
+      [
+       67,
+       90
+      ]
+     ]
+    },
+    {
+     "code": "F-003",
+     "label": "Relational",
+     "zh": "关系过程",
+     "system_path": "六类过程",
+     "status": "candidate",
+     "evidence": "Copular/linking predicate and nominal, adjectival or circumstantial complement. WordNet 3.0 'look', 10 senses; ordered lexfiles 39,29,42,41,32,31.",
+     "start": 77,
+     "end": 83,
+     "alternatives": [
+      "F-002",
+      "F-004",
+      "F-001",
+      "F-006",
+      "F-005"
+     ]
+    },
+    {
+     "code": "F-022",
+     "label": "Intensive",
+     "zh": "内涵/密集型",
+     "system_path": "关系>类型",
+     "status": "candidate",
+     "evidence": "Relational type inferred from copular/lexical construction.",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "F-025",
+     "label": "Attributive",
+     "zh": "归属型",
+     "system_path": "关系>模式",
+     "status": "candidate",
+     "evidence": "Identification/attribution hypothesis using complement, referential cues and lexical frame.",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "F-055",
+     "label": "Intensive attributive",
+     "zh": "内涵归属",
+     "system_path": "类型×模式",
+     "status": "candidate",
+     "evidence": "Intersection of F-022 and F-025; count once per selected delicacy.",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "F-027",
+     "label": "Entity / quality Attribute",
+     "zh": "实体型/质量型属性",
+     "system_path": "关系>属性类别",
+     "status": "candidate",
+     "evidence": "Entity or quality attribute: ADJ",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "G-012",
+     "label": "Carrier",
+     "zh": "载体",
+     "system_path": "关系归属",
+     "status": "candidate",
+     "evidence": "Carrier of a quality, class, location or possession.",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "I-001",
+     "label": "Medium",
+     "zh": "中介",
+     "system_path": "作格角色",
+     "status": "candidate",
+     "evidence": "Table 5-41 correspondence with G-012. Carrier of a quality, class, location or possession.",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "G-013",
+     "label": "Attribute",
+     "zh": "属性",
+     "system_path": "关系归属",
+     "status": "candidate",
+     "evidence": "Attribute, including a circumstantial or possessed realization.",
+     "start": 84,
+     "end": 90
+    },
+    {
+     "code": "I-003",
+     "label": "Range",
+     "zh": "范围",
+     "system_path": "作格角色",
+     "status": "candidate",
+     "evidence": "Table 5-41 correspondence with G-013. Attribute, including a circumstantial or possessed realization.",
+     "start": 84,
+     "end": 90
+    },
+    {
+     "code": "I-005",
+     "label": "Middle",
+     "zh": "中动态",
+     "system_path": "施事性",
+     "status": "candidate",
+     "evidence": "Middle configuration candidate with no separately identified external Agent.",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "I-012",
+     "label": "Transitive and ergative complementarity",
+     "zh": "及物与作格互补",
+     "system_path": "解释原则",
+     "status": "candidate",
+     "evidence": "Same constituent carries G-012 and I-001 under Table 5-41.",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "C-007",
+     "label": "Structural conjunction",
+     "zh": "结构连接成分",
+     "system_path": "语篇主位",
+     "status": "candidate",
+     "evidence": "Initial textual or interpersonal Theme element",
+     "start": 67,
+     "end": 71
+    },
+    {
+     "code": "D-022",
+     "label": "Indicative: declarative",
+     "zh": "直陈：陈述式",
+     "system_path": "语气类型",
+     "status": "inferred",
+     "evidence": "Order and realization of Subject, Finite and initial WH/Predicator",
+     "start": 67,
+     "end": 90
+    },
+    {
+     "code": "C-003",
+     "label": "Topical Theme",
+     "zh": "话题/经验主位",
+     "system_path": "经验主位",
+     "status": "candidate",
+     "evidence": "First experiential element of this clause",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "C-001",
+     "label": "Theme",
+     "zh": "主位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Initial stretch through first experiential element",
+     "start": 67,
+     "end": 76
+    },
+    {
+     "code": "C-005",
+     "label": "Multiple Theme",
+     "zh": "多重主位",
+     "system_path": "主位构成",
+     "status": "candidate",
+     "evidence": "Distinct preceding Theme constituents",
+     "start": 67,
+     "end": 76
+    },
+    {
+     "code": "C-012",
+     "label": "Unmarked declarative Theme",
+     "zh": "无标记陈述主位",
+     "system_path": "主位标记性",
+     "status": "candidate",
+     "evidence": "Compare first experiential constituent with Subject",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "C-002",
+     "label": "Rheme",
+     "zh": "述位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Remainder of clause after the whole Theme",
+     "start": 77,
+     "end": 90
+    },
+    {
+     "code": "C-027",
+     "label": "Bound clause Theme",
+     "zh": "依赖小句主位",
+     "system_path": "特殊小句",
+     "status": "candidate",
+     "evidence": "Theme within dependent or embedded clause",
+     "start": 67,
+     "end": 76
+    },
+    {
+     "code": "D-012",
+     "label": "Subject",
+     "zh": "主语",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Syntactic subject in the local clause",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "D-030",
+     "label": "Speaker / speaker-plus / addressee / non-interactant",
+     "zh": "说话者/含说话者复数/受话者/非互动者",
+     "system_path": "主语人称",
+     "status": "candidate",
+     "evidence": "Speech-role person of Subject",
+     "start": 72,
+     "end": 76,
+     "value": "non-interactant"
+    },
+    {
+     "code": "D-013",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Finite inflection may be fused with Predicator",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "D-011",
+     "label": "Mood",
+     "zh": "语气成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Subject plus Finite where overt",
+     "start": 72,
+     "end": 83
+    },
+    {
+     "code": "D-015",
+     "label": "Predicator",
+     "zh": "述谓成分",
+     "system_path": "Residue结构",
+     "status": "inferred",
+     "evidence": "Non-finite verbal group remainder or fused lexical Event",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "D-014",
+     "label": "Residue",
+     "zh": "剩余成分",
+     "system_path": "Residue结构",
+     "status": "candidate",
+     "evidence": "Predicator, complements and circumstantial residue",
+     "start": 77,
+     "end": 90
+    },
+    {
+     "code": "D-016",
+     "label": "Complement",
+     "zh": "补语",
+     "system_path": "Residue结构",
+     "status": "candidate",
+     "evidence": "Complement identified by object/attribute dependency",
+     "start": 84,
+     "end": 90
+    },
+    {
+     "code": "D-029",
+     "label": "Positive / negative",
+     "zh": "肯定/否定",
+     "system_path": "极性",
+     "status": "candidate",
+     "evidence": "No local negative operator found",
+     "start": 77,
+     "end": 83,
+     "value": "positive"
+    },
+    {
+     "code": "D-028",
+     "label": "Finite / non-finite",
+     "zh": "限定/非限定",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finite morphology or modal identified",
+     "start": 77,
+     "end": 83,
+     "value": "finite"
+    },
+    {
+     "code": "D-027",
+     "label": "Free / bound",
+     "zh": "自由/依赖",
+     "system_path": "自由度",
+     "status": "candidate",
+     "evidence": "Local dependency relation to another clause",
+     "start": 67,
+     "end": 90,
+     "value": "bound"
+    },
+    {
+     "code": "J-001",
+     "label": "Nominal group",
+     "zh": "名词组",
+     "system_path": "词组类型",
+     "status": "inferred",
+     "evidence": "Nominal head and local group dependents",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "J-014",
+     "label": "Head",
+     "zh": "核心",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Logical Head of the nominal group",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "J-012",
+     "label": "Thing",
+     "zh": "事物核心",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Lexical head or personal pronoun realizing Thing",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "J-019",
+     "label": "Person / number",
+     "zh": "人称与数",
+     "system_path": "人称与数",
+     "status": "inferred",
+     "evidence": "Pronoun form or nominal inflection",
+     "start": 72,
+     "end": 76,
+     "value": "plural"
+    },
+    {
+     "code": "J-040",
+     "label": "Conjunction group",
+     "zh": "连词组",
+     "system_path": "其他词组",
+     "status": "inferred",
+     "evidence": "Conjunction group",
+     "start": 67,
+     "end": 71
+    },
+    {
+     "code": "J-023",
+     "label": "Event",
+     "zh": "事件成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Lexical Event at the end of the verbal group",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "J-021",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Finite operator or fused lexical finite",
+     "start": 77,
+     "end": 83
+    },
+    {
+     "code": "J-024",
+     "label": "Finite / non-finite verbal group",
+     "zh": "限定/非限定动词组",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finiteness licensed by inflection or a modal",
+     "start": 77,
+     "end": 83,
+     "value": "finite"
+    },
+    {
+     "code": "J-033",
+     "label": "Active / passive",
+     "zh": "主动/被动",
+     "system_path": "动词组语态",
+     "status": "inferred",
+     "evidence": "Voice inferred from passive auxiliary and participial configuration",
+     "start": 77,
+     "end": 83,
+     "value": "active"
+    },
+    {
+     "code": "J-027",
+     "label": "Primary tense: past / present / future",
+     "zh": "基本时态：过去/现在/将来",
+     "system_path": "时态指示",
+     "status": "inferred",
+     "evidence": "Outermost finite realization of tense",
+     "start": 77,
+     "end": 83,
+     "value": "past"
+    },
+    {
+     "code": "J-032",
+     "label": "System I / II / III",
+     "zh": "三套时态系统",
+     "system_path": "时态系统",
+     "status": "candidate",
+     "evidence": "Finite projected by a past reporting clause; sequent tense is a possible interpretation",
+     "start": 77,
+     "end": 83,
+     "value": "II"
+    },
+    {
+     "code": "JT-025",
+     "label": "past",
+     "zh": "过去",
+     "system_path": "System I>过去",
+     "status": "candidate",
+     "evidence": "Primary inflection and ordered secondary auxiliary sequence; surface form may reflect backshift in reported discourse",
+     "start": 77,
+     "end": 83,
+     "value": "past"
+    },
+    {
+     "code": "L-018",
+     "label": "Sequence of tenses / deixis",
+     "zh": "时态与指示调整",
+     "system_path": "投射语境",
+     "status": "candidate",
+     "evidence": "Past reporting frame and past/modal form permit a shifted deictic perspective; original wording is unavailable.",
+     "start": 67,
+     "end": 90
+    },
+    {
+     "code": "O-004",
+     "label": "Personal reference",
+     "zh": "人称照应",
+     "system_path": "指称形式",
+     "status": "observed",
+     "evidence": "Overt personal or demonstrative reference form.",
+     "start": 72,
+     "end": 76
+    },
+    {
+     "code": "A-019",
+     "label": "Conflation",
+     "zh": "功能融合",
+     "system_path": "分析原则",
+     "status": "inferred",
+     "evidence": "Same span carries roles from parallel metafunctions.",
+     "start": 72,
+     "end": 76,
+     "functions": [
+      "G-012",
+      "C-003",
+      "D-012"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "kind": "nominal_group",
+     "start": 72,
+     "end": 76,
+     "word_starts": [
+      72
+     ]
+    },
+    {
+     "kind": "conjunction_group",
+     "start": 67,
+     "end": 71,
+     "word_starts": [
+      67
+     ]
+    },
+    {
+     "kind": "verbal_group_core",
+     "start": 77,
+     "end": 83,
+     "word_starts": [
+      77
+     ],
+     "status": "candidate"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "clause",
+   "sentence_id": "s3",
+   "speaker": null,
+   "start": 92,
+   "end": 125,
+   "root_start": 117,
+   "parent_clause_id": null,
+   "relation_hint": "root",
+   "rank_status": "ranking_candidate",
+   "segments": [
+    [
+     92,
+     125
+    ]
+   ],
+   "tokens": [
+    {
+     "text": "However",
+     "lemma": "however",
+     "pos": "ADV",
+     "tag": "RB",
+     "dep": "advmod",
+     "head": 117,
+     "start": 92,
+     "end": 99,
+     "morph": {},
+     "ent_type": "",
+     "morphology": {
+      "features": {}
+     },
+     "pronunciation_key": "however"
+    },
+    {
+     "text": ",",
+     "lemma": ",",
+     "pos": "PUNCT",
+     "tag": ",",
+     "dep": "punct",
+     "head": 117,
+     "start": 99,
+     "end": 100,
+     "morph": {
+      "PunctType": "Comm"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "PunctType": "Comm"
+      }
+     }
+    },
+    {
+     "text": "one",
+     "lemma": "one",
+     "pos": "PRON",
+     "tag": "PRP",
+     "dep": "nsubj",
+     "head": 117,
+     "start": 101,
+     "end": 104,
+     "morph": {
+      "PronType": "Prs"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "PronType": "Prs"
+      }
+     },
+     "pronunciation_key": "one"
+    },
+    {
+     "text": "was",
+     "lemma": "be",
+     "pos": "AUX",
+     "tag": "VBD",
+     "dep": "aux",
+     "head": 117,
+     "start": 105,
+     "end": 108,
+     "morph": {
+      "Mood": "Ind",
+      "Number": "Sing",
+      "Person": "3",
+      "Tense": "Past",
+      "VerbForm": "Fin"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Mood": "Ind",
+       "Number": "Sing",
+       "Person": "3",
+       "Tense": "Past",
+       "VerbForm": "Fin"
+      }
+     },
+     "pronunciation_key": "was"
+    },
+    {
+     "text": "already",
+     "lemma": "already",
+     "pos": "ADV",
+     "tag": "RB",
+     "dep": "advmod",
+     "head": 117,
+     "start": 109,
+     "end": 116,
+     "morph": {},
+     "ent_type": "",
+     "morphology": {
+      "features": {}
+     },
+     "pronunciation_key": "already"
+    },
+    {
+     "text": "peeling",
+     "lemma": "peel",
+     "pos": "VERB",
+     "tag": "VBG",
+     "dep": "ROOT",
+     "head": 117,
+     "start": 117,
+     "end": 124,
+     "morph": {
+      "Aspect": "Prog",
+      "Tense": "Pres",
+      "VerbForm": "Part"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "Aspect": "Prog",
+       "Tense": "Pres",
+       "VerbForm": "Part"
+      },
+      "surface_suffix": {
+       "start": 121,
+       "end": 124,
+       "form": "ing",
+       "status": "candidate"
+      }
+     },
+     "pronunciation_key": "peeling"
+    },
+    {
+     "text": ".",
+     "lemma": ".",
+     "pos": "PUNCT",
+     "tag": ".",
+     "dep": "punct",
+     "head": 117,
+     "start": 124,
+     "end": 125,
+     "morph": {
+      "PunctType": "Peri"
+     },
+     "ent_type": "",
+     "morphology": {
+      "features": {
+       "PunctType": "Peri"
+      }
+     }
+    }
+   ],
+   "annotations": [
+    {
+     "code": "A-011",
+     "label": "Clause",
+     "zh": "小句",
+     "system_path": "词汇语法级阶",
+     "status": "candidate",
+     "evidence": "Dependency predicate or fragment root; see owned segments.",
+     "start": 92,
+     "end": 125,
+     "segments": [
+      [
+       92,
+       125
+      ]
+     ]
+    },
+    {
+     "code": "F-001",
+     "label": "Material",
+     "zh": "物质过程",
+     "system_path": "六类过程",
+     "status": "candidate",
+     "evidence": "Doing/happening lexical frame, subject to affectedness and result in context. WordNet 3.0 'peel', 3 senses; ordered lexfiles 35,29.",
+     "start": 117,
+     "end": 124,
+     "alternatives": [
+      "F-004"
+     ]
+    },
+    {
+     "code": "F-009",
+     "label": "Transformative",
+     "zh": "转化型",
+     "system_path": "物质>行为类型",
+     "status": "candidate",
+     "evidence": "Transformation/continuation reading of the material predicate.",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "F-046",
+     "label": "Exterior / cover",
+     "zh": "外部覆盖",
+     "system_path": "转化>详述>外部覆盖",
+     "status": "candidate",
+     "evidence": "Lexical outcome region; confirm that the contextual sense has this result.",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "F-010",
+     "label": "Elaborating outcome",
+     "zh": "详述型结果",
+     "system_path": "物质>转化结果",
+     "status": "candidate",
+     "evidence": "Higher material outcome region licensed by F-046",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "F-007",
+     "label": "Intransitive / transitive",
+     "zh": "不及物/及物配置",
+     "system_path": "物质>影响",
+     "status": "candidate",
+     "evidence": "Material configuration; transitivity depends on an affected participant.",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "G-001",
+     "label": "Actor",
+     "zh": "动作者",
+     "system_path": "物质",
+     "status": "candidate",
+     "evidence": "Participant that brings about or undergoes the happening.",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "I-001",
+     "label": "Medium",
+     "zh": "中介",
+     "system_path": "作格角色",
+     "status": "candidate",
+     "evidence": "Table 5-41 correspondence with G-001. Participant that brings about or undergoes the happening.",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "I-005",
+     "label": "Middle",
+     "zh": "中动态",
+     "system_path": "施事性",
+     "status": "candidate",
+     "evidence": "Middle configuration candidate with no separately identified external Agent.",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "I-012",
+     "label": "Transitive and ergative complementarity",
+     "zh": "及物与作格互补",
+     "system_path": "解释原则",
+     "status": "candidate",
+     "evidence": "Same constituent carries G-001 and I-001 under Table 5-41.",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "D-020",
+     "label": "Conjunctive Adjunct",
+     "zh": "连接附加语",
+     "system_path": "附加语",
+     "status": "candidate",
+     "evidence": "Initial message connective",
+     "start": 92,
+     "end": 99
+    },
+    {
+     "code": "C-008",
+     "label": "Conjunctive Adjunct",
+     "zh": "连接附加语",
+     "system_path": "语篇主位",
+     "status": "candidate",
+     "evidence": "Initial textual or interpersonal Theme element",
+     "start": 92,
+     "end": 99
+    },
+    {
+     "code": "D-022",
+     "label": "Indicative: declarative",
+     "zh": "直陈：陈述式",
+     "system_path": "语气类型",
+     "status": "inferred",
+     "evidence": "Order and realization of Subject, Finite and initial WH/Predicator",
+     "start": 92,
+     "end": 125
+    },
+    {
+     "code": "C-003",
+     "label": "Topical Theme",
+     "zh": "话题/经验主位",
+     "system_path": "经验主位",
+     "status": "candidate",
+     "evidence": "First experiential element of this clause",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "C-001",
+     "label": "Theme",
+     "zh": "主位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Initial stretch through first experiential element",
+     "start": 92,
+     "end": 104
+    },
+    {
+     "code": "C-005",
+     "label": "Multiple Theme",
+     "zh": "多重主位",
+     "system_path": "主位构成",
+     "status": "candidate",
+     "evidence": "Distinct preceding Theme constituents",
+     "start": 92,
+     "end": 104
+    },
+    {
+     "code": "C-012",
+     "label": "Unmarked declarative Theme",
+     "zh": "无标记陈述主位",
+     "system_path": "主位标记性",
+     "status": "candidate",
+     "evidence": "Compare first experiential constituent with Subject",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "C-002",
+     "label": "Rheme",
+     "zh": "述位",
+     "system_path": "主位结构",
+     "status": "candidate",
+     "evidence": "Remainder of clause after the whole Theme",
+     "start": 105,
+     "end": 124
+    },
+    {
+     "code": "E-012",
+     "label": "Relative to expectation",
+     "zh": "相对预期的时间性",
+     "system_path": "语气评价>时间性",
+     "status": "candidate",
+     "evidence": "Lexical realization; clause scope and word sense require context",
+     "start": 109,
+     "end": 116
+    },
+    {
+     "code": "D-018",
+     "label": "Mood Adjunct",
+     "zh": "语气附加语",
+     "system_path": "附加语",
+     "status": "candidate",
+     "evidence": "Scope candidate for modal/comment Adjunct",
+     "start": 109,
+     "end": 116
+    },
+    {
+     "code": "D-012",
+     "label": "Subject",
+     "zh": "主语",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Syntactic subject in the local clause",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "D-030",
+     "label": "Speaker / speaker-plus / addressee / non-interactant",
+     "zh": "说话者/含说话者复数/受话者/非互动者",
+     "system_path": "主语人称",
+     "status": "candidate",
+     "evidence": "Speech-role person of Subject",
+     "start": 101,
+     "end": 104,
+     "value": "non-interactant"
+    },
+    {
+     "code": "D-013",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Finite inflection may be fused with Predicator",
+     "start": 105,
+     "end": 108
+    },
+    {
+     "code": "D-011",
+     "label": "Mood",
+     "zh": "语气成分",
+     "system_path": "Mood结构",
+     "status": "inferred",
+     "evidence": "Subject plus Finite where overt",
+     "start": 101,
+     "end": 108
+    },
+    {
+     "code": "D-015",
+     "label": "Predicator",
+     "zh": "述谓成分",
+     "system_path": "Residue结构",
+     "status": "inferred",
+     "evidence": "Non-finite verbal group remainder or fused lexical Event",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "D-014",
+     "label": "Residue",
+     "zh": "剩余成分",
+     "system_path": "Residue结构",
+     "status": "candidate",
+     "evidence": "Predicator, complements and circumstantial residue",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "D-029",
+     "label": "Positive / negative",
+     "zh": "肯定/否定",
+     "system_path": "极性",
+     "status": "candidate",
+     "evidence": "No local negative operator found",
+     "start": 105,
+     "end": 108,
+     "value": "positive"
+    },
+    {
+     "code": "D-028",
+     "label": "Finite / non-finite",
+     "zh": "限定/非限定",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finite morphology or modal identified",
+     "start": 105,
+     "end": 124,
+     "segments": [
+      [
+       105,
+       108
+      ],
+      [
+       117,
+       124
+      ]
+     ],
+     "value": "finite"
+    },
+    {
+     "code": "D-027",
+     "label": "Free / bound",
+     "zh": "自由/依赖",
+     "system_path": "自由度",
+     "status": "candidate",
+     "evidence": "Local dependency relation to another clause",
+     "start": 92,
+     "end": 125,
+     "value": "free"
+    },
+    {
+     "code": "D-003",
+     "label": "Statement",
+     "zh": "陈述",
+     "system_path": "基本言语功能",
+     "status": "candidate",
+     "evidence": "Congruent mood or conventional indirect realization, subject to uptake",
+     "start": 92,
+     "end": 125
+    },
+    {
+     "code": "D-001",
+     "label": "Information / proposition",
+     "zh": "信息/命题",
+     "system_path": "交换商品",
+     "status": "candidate",
+     "evidence": "Commodity associated with proposed speech function",
+     "start": 92,
+     "end": 125
+    },
+    {
+     "code": "J-001",
+     "label": "Nominal group",
+     "zh": "名词组",
+     "system_path": "词组类型",
+     "status": "inferred",
+     "evidence": "Nominal head and local group dependents",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "J-014",
+     "label": "Head",
+     "zh": "核心",
+     "system_path": "逻辑结构",
+     "status": "inferred",
+     "evidence": "Logical Head of the nominal group",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "J-012",
+     "label": "Thing",
+     "zh": "事物核心",
+     "system_path": "经验结构",
+     "status": "inferred",
+     "evidence": "Lexical head or personal pronoun realizing Thing",
+     "start": 101,
+     "end": 104
+    },
+    {
+     "code": "J-019",
+     "label": "Person / number",
+     "zh": "人称与数",
+     "system_path": "人称与数",
+     "status": "inferred",
+     "evidence": "Pronoun form or nominal inflection",
+     "start": 101,
+     "end": 104,
+     "value": "singular"
+    },
+    {
+     "code": "J-039",
+     "label": "Adverbial group",
+     "zh": "副词组",
+     "system_path": "其他词组",
+     "status": "inferred",
+     "evidence": "Adverb and optional degree modifiers",
+     "start": 92,
+     "end": 99
+    },
+    {
+     "code": "J-039",
+     "label": "Adverbial group",
+     "zh": "副词组",
+     "system_path": "其他词组",
+     "status": "inferred",
+     "evidence": "Adverb and optional degree modifiers",
+     "start": 109,
+     "end": 116
+    },
+    {
+     "code": "J-023",
+     "label": "Event",
+     "zh": "事件成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Lexical Event at the end of the verbal group",
+     "start": 117,
+     "end": 124
+    },
+    {
+     "code": "J-021",
+     "label": "Finite",
+     "zh": "限定成分",
+     "system_path": "动词组结构",
+     "status": "inferred",
+     "evidence": "Finite operator or fused lexical finite",
+     "start": 105,
+     "end": 108
+    },
+    {
+     "code": "J-024",
+     "label": "Finite / non-finite verbal group",
+     "zh": "限定/非限定动词组",
+     "system_path": "限定性",
+     "status": "inferred",
+     "evidence": "Finiteness licensed by inflection or a modal",
+     "start": 105,
+     "end": 124,
+     "segments": [
+      [
+       105,
+       108
+      ],
+      [
+       117,
+       124
+      ]
+     ],
+     "value": "finite"
+    },
+    {
+     "code": "J-033",
+     "label": "Active / passive",
+     "zh": "主动/被动",
+     "system_path": "动词组语态",
+     "status": "inferred",
+     "evidence": "Voice inferred from passive auxiliary and participial configuration",
+     "start": 105,
+     "end": 124,
+     "segments": [
+      [
+       105,
+       108
+      ],
+      [
+       117,
+       124
+      ]
+     ],
+     "value": "active"
+    },
+    {
+     "code": "J-027",
+     "label": "Primary tense: past / present / future",
+     "zh": "基本时态：过去/现在/将来",
+     "system_path": "时态指示",
+     "status": "inferred",
+     "evidence": "Outermost finite realization of tense",
+     "start": 105,
+     "end": 108,
+     "value": "past"
+    },
+    {
+     "code": "J-028",
+     "label": "Present in ...",
+     "zh": "参照时中的现在",
+     "system_path": "次级时态",
+     "status": "inferred",
+     "evidence": "BE followed by a present participle",
+     "start": 105,
+     "end": 124,
+     "segments": [
+      [
+       105,
+       108
+      ],
+      [
+       117,
+       124
+      ]
+     ]
+    },
+    {
+     "code": "J-032",
+     "label": "System I / II / III",
+     "zh": "三套时态系统",
+     "system_path": "时态系统",
+     "status": "candidate",
+     "evidence": "System I for finite temporals; III for modalized or non-finite groups",
+     "start": 105,
+     "end": 124,
+     "segments": [
+      [
+       105,
+       108
+      ],
+      [
+       117,
+       124
+      ]
+     ],
+     "value": "I"
+    },
+    {
+     "code": "JT-027",
+     "label": "present in past",
+     "zh": "过去中的现在",
+     "system_path": "System I>过去",
+     "status": "inferred",
+     "evidence": "Primary inflection and ordered secondary auxiliary sequence",
+     "start": 105,
+     "end": 124,
+     "segments": [
+      [
+       105,
+       108
+      ],
+      [
+       117,
+       124
+      ]
+     ],
+     "value": "present in past"
+    },
+    {
+     "code": "A-019",
+     "label": "Conflation",
+     "zh": "功能融合",
+     "system_path": "分析原则",
+     "status": "inferred",
+     "evidence": "Same span carries roles from parallel metafunctions.",
+     "start": 101,
+     "end": 104,
+     "functions": [
+      "G-001",
+      "C-003",
+      "D-012"
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "kind": "nominal_group",
+     "start": 101,
+     "end": 104,
+     "word_starts": [
+      101
+     ]
+    },
+    {
+     "kind": "adverbial_group",
+     "start": 92,
+     "end": 99,
+     "word_starts": [
+      92
+     ]
+    },
+    {
+     "kind": "adverbial_group",
+     "start": 109,
+     "end": 116,
+     "word_starts": [
+      109
+     ]
+    },
+    {
+     "kind": "verbal_group_core",
+     "start": 105,
+     "end": 124,
+     "word_starts": [
+      105,
+      117
+     ],
+     "status": "candidate"
+    }
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "code": "L-006",
+   "label": "Reported locution",
+   "zh": "被转述言辞",
+   "system_path": "组合",
+   "status": "candidate",
+   "evidence": "say introduces reported content with its own predicate.",
+   "id": "r1",
+   "source": "c2",
+   "target": "c3",
+   "layer": "clause_nexus",
+   "taxis": "hypotaxis",
+   "taxis_code": "K-004",
+   "family": "projection",
+   "primary": "c2",
+   "secondary": "c3",
+   "parent_nexus_child": null,
+   "projection_level": "L-001",
+   "projection_mode": "L-004",
+   "projected_speech_function": "L-009",
+   "source_span": [
+    62,
+    66
+   ],
+   "alternatives": [],
+   "linear_sequence": "primary_then_secondary",
+   "sequence_reference": "IFG4 §7.6",
+   "target_span": [
+    67,
+    90
+   ],
+   "complex_id": "cx1",
+   "complex_code": "K-001",
+   "parent_relation_id": null,
+   "rank_code": "K-002",
+   "status_roles_code": "K-005",
+   "family_codes": [
+    "K-007"
+   ],
+   "logic_semantic_code": "K-007",
+   "axis_codes": {
+    "taxis_code": "K-004",
+    "projection_level": "L-001",
+    "projection_mode": "L-004",
+    "projected_speech_function": "L-009",
+    "complex_code": "K-001",
+    "rank_code": "K-002",
+    "status_roles_code": "K-005",
+    "logic_semantic_code": "K-007"
+   }
+  },
+  {
+   "code": "O-002",
+   "label": "Endophora: anaphora",
+   "zh": "内指：前文照应",
+   "system_path": "指向位置",
+   "status": "candidate",
+   "evidence": "Ranked prior nominal head; discourse or exophoric readings may compete.",
+   "id": "r2",
+   "source": "c3",
+   "target": "c1",
+   "layer": "reference",
+   "source_span": [
+    72,
+    76
+   ],
+   "target_span": [
+    30,
+    35
+   ],
+   "form_code": "O-004",
+   "competing_targets": [
+    {
+     "unit": "c2",
+     "span": [
+      58,
+      61
+     ]
+    },
+    {
+     "unit": "c1",
+     "span": [
+      52,
+      56
+     ]
+    }
+   ],
+   "axis_codes": {
+    "form_code": "O-004"
+   }
+  },
+  {
+   "code": "O-022",
+   "label": "One / ones",
+   "zh": "名词性替代",
+   "system_path": "替代>名词",
+   "status": "candidate",
+   "evidence": "Nominal one/ones with potential previously supplied head.",
+   "id": "r3",
+   "source": "c4",
+   "target": "c2",
+   "layer": "ellipsis_substitution",
+   "source_span": [
+    101,
+    104
+   ],
+   "target_span": [
+    58,
+    61
+   ],
+   "axis_codes": {}
+  },
+  {
+   "code": "N-015",
+   "label": "Adversative",
+   "zh": "对立",
+   "system_path": "延伸>对立",
+   "status": "candidate",
+   "evidence": "Initial connective with an available preceding message: however",
+   "id": "r4",
+   "source": "c2",
+   "target": "c4",
+   "layer": "message_conjunction",
+   "marker_span": [
+    92,
+    99
+   ],
+   "orientation_candidate": "undetermined",
+   "cohesion_code": "N-001",
+   "source_role": "prior message",
+   "target_role": "continuing message",
+   "source_span": [
+    58,
+    91
+   ],
+   "target_span": [
+    92,
+    125
+   ],
+   "axis_codes": {
+    "cohesion_code": "N-001"
+   }
+  }
+ ],
+ "annotations": [
+  {
+   "code": "Q-029",
+   "label": "Lexical density",
+   "zh": "词汇密度",
+   "system_path": "语篇后果",
+   "status": "candidate",
+   "evidence": "POS-based lexical item proxy divided by ranking verbal clause candidates; see discourse_metrics.",
+   "start": 0,
+   "end": 126
+  },
+  {
+   "code": "Q-030",
+   "label": "Grammatical intricacy",
+   "zh": "语法繁复度",
+   "system_path": "语篇后果",
+   "status": "candidate",
+   "evidence": "Ranking verbal clauses per rooted clause complex, including singletons; see discourse_metrics.",
+   "start": 0,
+   "end": 126
+  }
+ ],
+ "warnings": [
+  {
+   "type": "prosody_unobserved",
+   "systems": [
+    "R",
+    "C-021..026",
+    "D-034"
+   ],
+   "reason": "No external tone-group or information-structure observations supplied."
+  }
+ ],
+ "parser": {
+  "framework": "spaCy",
+  "version": "3.8.2",
+  "model": "en_core_web_sm",
+  "model_version": "3.8.0"
+ },
+ "lexical_chains": [],
+ "discourse_metrics": {
+  "ranking_clause_candidates": 4,
+  "content_word_tokens": 12,
+  "lexical_density": 3.0,
+  "ranking_complex_candidates": 3,
+  "ranking_nexuses": 1,
+  "grammatical_intricacy": 1.3333333333333333,
+  "counting_policy": "NOUN, PROPN, VERB, ADJ and ADV tokens divided by ranking verbal clauses; embedded clauses, group members and nonverbal fragments excluded from the denominator. Intricacy uses ranking clauses per rooted complex, including singleton complexes."
+ },
+ "clause_complexes": [
+  {
+   "id": "cx1",
+   "code": "K-001",
+   "root": "c2",
+   "unit_ids": [
+    "c2",
+    "c3"
+   ],
+   "relation_ids": [
+    "r1"
+   ],
+   "status": "candidate"
+  }
+ ],
+ "cohesion_profile": {
+  "code": "N-001",
+  "relation_counts": {
+   "reference": 1,
+   "ellipsis_substitution": 1,
+   "message_conjunction": 1
+  },
+  "texture_code": "P-010",
+  "interpretation": "Counts describe attested/candidate ties, not discourse quality."
+ },
+ "rank_organization": {
+  "passages": "passages[].sentence_ids → sentences[].clause_ids",
+  "embedding": "units[].parent_clause_id + relation_hint + relations",
+  "groups": "units[].groups[].word_starts → units[].tokens[].start",
+  "morphology": "units[].tokens[].morphology",
+  "coordinates": "Unicode code points, absolute zero-based half-open intervals"
+ },
+ "realization_network": {
+  "figures": [
+   {
+    "id": "figure_c1",
+    "code": "Q-004",
+    "clause": "c1",
+    "segments": [
+     [
+      0,
+      57
+     ]
+    ],
+    "status": "candidate",
+    "process": "F-001",
+    "process_span": [
+     41,
+     48
+    ],
+    "elements": {
+     "code": "Q-005",
+     "items": [
+      {
+       "role": "G-001",
+       "span": [
+        52,
+        56
+       ],
+       "status": "inferred"
+      },
+      {
+       "role": "G-002",
+       "span": [
+        25,
+        35
+       ],
+       "status": "inferred"
+      },
+      {
+       "role": "H-004",
+       "span": [
+        0,
+        23
+       ],
+       "status": "candidate"
+      },
+      {
+       "role": "H-023",
+       "span": [
+        0,
+        23
+       ],
+       "status": "candidate"
+      }
+     ]
+    },
+    "realization": {
+     "code": "Q-001",
+     "status": "candidate",
+     "basis": "Process as verbal predicate; Actor as participant."
+    }
+   },
+   {
+    "id": "figure_c2",
+    "code": "Q-004",
+    "clause": "c2",
+    "segments": [
+     [
+      58,
+      66
+     ],
+     [
+      90,
+      91
+     ]
+    ],
+    "status": "candidate",
+    "process": "F-005",
+    "process_span": [
+     62,
+     66
+    ],
+    "elements": {
+     "code": "Q-005",
+     "items": [
+      {
+       "role": "G-022",
+       "span": [
+        58,
+        61
+       ],
+       "status": "inferred"
+      }
+     ]
+    }
+   },
+   {
+    "id": "figure_c3",
+    "code": "Q-004",
+    "clause": "c3",
+    "segments": [
+     [
+      67,
+      90
+     ]
+    ],
+    "status": "candidate",
+    "process": "F-003",
+    "process_span": [
+     77,
+     83
+    ],
+    "elements": {
+     "code": "Q-005",
+     "items": [
+      {
+       "role": "G-012",
+       "span": [
+        72,
+        76
+       ],
+       "status": "candidate"
+      },
+      {
+       "role": "G-013",
+       "span": [
+        84,
+        90
+       ],
+       "status": "candidate"
+      }
+     ]
+    }
+   },
+   {
+    "id": "figure_c4",
+    "code": "Q-004",
+    "clause": "c4",
+    "segments": [
+     [
+      92,
+      125
+     ]
+    ],
+    "status": "candidate",
+    "process": "F-001",
+    "process_span": [
+     117,
+     124
+    ],
+    "elements": {
+     "code": "Q-005",
+     "items": [
+      {
+       "role": "G-001",
+       "span": [
+        101,
+        104
+       ],
+       "status": "candidate"
+      }
+     ]
+    },
+    "realization": {
+     "code": "Q-001",
+     "status": "candidate",
+     "basis": "Process as verbal predicate; Actor as participant."
+    }
+   }
+  ],
+  "sequences": [
+   {
+    "code": "Q-003",
+    "status": "candidate",
+    "edge": "r1",
+    "figures": [
+     "figure_c2",
+     "figure_c3"
+    ]
+   }
+  ]
+ },
+ "book_features": [
+  {
+   "feature": "plurality_construal",
+   "value": "collective_candidate",
+   "span": [
+    25,
+    29
+   ],
+   "unit_id": "c1",
+   "status": "candidate",
+   "reference": "IFG4 §2.1, Fig. 2-4, pp. 62–63",
+   "evidence": "Overt quantifier or adverb; agreement and contextual scope require inspection."
+  }
+ ],
+ "system_profile": {
+  "A": {
+   "candidate": 4,
+   "inferred": 4
+  },
+  "C": {
+   "candidate": 23
+  },
+  "D": {
+   "inferred": 24,
+   "candidate": 26
+  },
+  "E": {
+   "candidate": 1
+  },
+  "F": {
+   "inferred": 2,
+   "candidate": 15
+  },
+  "G": {
+   "inferred": 3,
+   "candidate": 3
+  },
+  "H": {
+   "candidate": 2
+  },
+  "I": {
+   "inferred": 4,
+   "candidate": 12
+  },
+  "J": {
+   "inferred": 57,
+   "candidate": 9
+  },
+  "JT": {
+   "inferred": 3,
+   "candidate": 1
+  },
+  "L": {
+   "candidate": 1
+  },
+  "O": {
+   "observed": 1
+  }
+ },
+ "hierarchy": [
+  {
+   "passage": "p1",
+   "kind": "paragraph",
+   "sentences": [
+    {
+     "sentence": "s1",
+     "clauses": [
+      {
+       "clause": "c1",
+       "rank_status": "ranking_candidate",
+       "depends_on": null,
+       "parallel_analyses": {
+        "architecture": [
+         0,
+         66
+        ],
+        "experiential": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11,
+         12,
+         13,
+         14,
+         15
+        ],
+        "interpersonal": [
+         16,
+         22,
+         23,
+         24,
+         25,
+         26,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32,
+         56
+        ],
+        "textual": [
+         17,
+         18,
+         19,
+         20,
+         21
+        ],
+        "group_structure": [
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         39,
+         40,
+         41,
+         42,
+         43,
+         44,
+         45,
+         46,
+         47,
+         48,
+         49,
+         50,
+         51,
+         52,
+         53,
+         54,
+         55,
+         57,
+         58,
+         59,
+         60,
+         61,
+         62,
+         63,
+         64,
+         65
+        ]
+       },
+       "groups": [
+        {
+         "group_index": 0,
+         "class": "nominal_group",
+         "words": [
+          3,
+          7,
+          14
+         ]
+        },
+        {
+         "group_index": 1,
+         "class": "nominal_group",
+         "words": [
+          25,
+          30
+         ]
+        },
+        {
+         "group_index": 2,
+         "class": "nominal_group",
+         "words": [
+          52
+         ]
+        },
+        {
+         "group_index": 3,
+         "class": "prepositional_phrase",
+         "words": [
+          0,
+          3,
+          7,
+          14
+         ]
+        },
+        {
+         "group_index": 4,
+         "class": "preposition_group",
+         "words": [
+          0
+         ]
+        },
+        {
+         "group_index": 5,
+         "class": "verbal_group_core",
+         "words": [
+          36,
+          41
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sentence": "s2",
+     "clauses": [
+      {
+       "clause": "c2",
+       "rank_status": "ranking_candidate",
+       "depends_on": null,
+       "parallel_analyses": {
+        "architecture": [
+         0,
+         36
+        ],
+        "experiential": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ],
+        "interpersonal": [
+         7,
+         13,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23
+        ],
+        "textual": [
+         8,
+         9,
+         10,
+         11,
+         12
+        ],
+        "group_structure": [
+         24,
+         25,
+         26,
+         27,
+         28,
+         29,
+         30,
+         31,
+         32,
+         33,
+         34,
+         35
+        ]
+       },
+       "groups": [
+        {
+         "group_index": 0,
+         "class": "nominal_group",
+         "words": [
+          58
+         ]
+        },
+        {
+         "group_index": 1,
+         "class": "verbal_group_core",
+         "words": [
+          62
+         ]
+        }
+       ]
+      },
+      {
+       "clause": "c3",
+       "rank_status": "ranking_candidate",
+       "depends_on": "c2",
+       "parallel_analyses": {
+        "architecture": [
+         0,
+         44
+        ],
+        "experiential": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9,
+         10,
+         11
+        ],
+        "textual": [
+         12,
+         14,
+         15,
+         16,
+         17,
+         18,
+         19,
+         43
+        ],
+        "interpersonal": [
+         13,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26,
+         27,
+         28,
+         29
+        ],
+        "group_structure": [
+         30,
+         31,
+         32,
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         39,
+         40,
+         41
+        ],
+        "logical": [
+         42
+        ]
+       },
+       "groups": [
+        {
+         "group_index": 0,
+         "class": "nominal_group",
+         "words": [
+          72
+         ]
+        },
+        {
+         "group_index": 1,
+         "class": "conjunction_group",
+         "words": [
+          67
+         ]
+        },
+        {
+         "group_index": 2,
+         "class": "verbal_group_core",
+         "words": [
+          77
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "sentence": "s3",
+     "clauses": [
+      {
+       "clause": "c4",
+       "rank_status": "ranking_candidate",
+       "depends_on": null,
+       "parallel_analyses": {
+        "architecture": [
+         0,
+         45
+        ],
+        "experiential": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ],
+        "interpersonal": [
+         10,
+         12,
+         18,
+         19,
+         20,
+         21,
+         22,
+         23,
+         24,
+         25,
+         26,
+         27,
+         28,
+         29,
+         30
+        ],
+        "textual": [
+         11,
+         13,
+         14,
+         15,
+         16,
+         17
+        ],
+        "group_structure": [
+         31,
+         32,
+         33,
+         34,
+         35,
+         36,
+         37,
+         38,
+         39,
+         40,
+         41,
+         42,
+         43,
+         44
+        ]
+       },
+       "groups": [
+        {
+         "group_index": 0,
+         "class": "nominal_group",
+         "words": [
+          101
+         ]
+        },
+        {
+         "group_index": 1,
+         "class": "adverbial_group",
+         "words": [
+          92
+         ]
+        },
+        {
+         "group_index": 2,
+         "class": "adverbial_group",
+         "words": [
+          109
+         ]
+        },
+        {
+         "group_index": 3,
+         "class": "verbal_group_core",
+         "words": [
+          105,
+          117
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lexical_phonology": {
+  "code": "A-023",
+  "status": "candidate",
+  "variety": "US English citation forms",
+  "resource": "CMUdict",
+  "entries": {
+   "in": [
+    {
+     "arpabet": "IH0 N",
+     "lexical_stresses": [
+      0
+     ],
+     "syllable_count": 1
+    },
+    {
+     "arpabet": "IH1 N",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "the": [
+    {
+     "arpabet": "DH AH0",
+     "lexical_stresses": [
+      0
+     ],
+     "syllable_count": 1
+    },
+    {
+     "arpabet": "DH AH1",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    },
+    {
+     "arpabet": "DH IY0",
+     "lexical_stresses": [
+      0
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "narrow": [
+    {
+     "arpabet": "N EH1 R OW0",
+     "lexical_stresses": [
+      1,
+      0
+     ],
+     "syllable_count": 2
+    },
+    {
+     "arpabet": "N AE1 R OW0",
+     "lexical_stresses": [
+      1,
+      0
+     ],
+     "syllable_count": 2
+    }
+   ],
+   "courtyard": [
+    {
+     "arpabet": "K AO1 R T Y AA2 R D",
+     "lexical_stresses": [
+      1,
+      2
+     ],
+     "syllable_count": 2
+    }
+   ],
+   "both": [
+    {
+     "arpabet": "B OW1 TH",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "gates": [
+    {
+     "arpabet": "G EY1 T S",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "were": [
+    {
+     "arpabet": "W ER1",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "painted": [
+    {
+     "arpabet": "P EY1 N T IH0 D",
+     "lexical_stresses": [
+      1,
+      0
+     ],
+     "syllable_count": 2
+    }
+   ],
+   "by": [
+    {
+     "arpabet": "B AY1",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "anna": [
+    {
+     "arpabet": "AE1 N AH0",
+     "lexical_stresses": [
+      1,
+      0
+     ],
+     "syllable_count": 2
+    }
+   ],
+   "mia": [
+    {
+     "arpabet": "M IY1 AH0",
+     "lexical_stresses": [
+      1,
+      0
+     ],
+     "syllable_count": 2
+    }
+   ],
+   "said": [
+    {
+     "arpabet": "S EH1 D",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "that": [
+    {
+     "arpabet": "DH AE1 T",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    },
+    {
+     "arpabet": "DH AH0 T",
+     "lexical_stresses": [
+      0
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "they": [
+    {
+     "arpabet": "DH EY1",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "looked": [
+    {
+     "arpabet": "L UH1 K T",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "bright": [
+    {
+     "arpabet": "B R AY1 T",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "however": [
+    {
+     "arpabet": "HH AW2 EH1 V ER0",
+     "lexical_stresses": [
+      2,
+      1,
+      0
+     ],
+     "syllable_count": 3
+    }
+   ],
+   "one": [
+    {
+     "arpabet": "W AH1 N",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "was": [
+    {
+     "arpabet": "W AA1 Z",
+     "lexical_stresses": [
+      1
+     ],
+     "syllable_count": 1
+    },
+    {
+     "arpabet": "W AH0 Z",
+     "lexical_stresses": [
+      0
+     ],
+     "syllable_count": 1
+    }
+   ],
+   "already": [
+    {
+     "arpabet": "AO0 L R EH1 D IY0",
+     "lexical_stresses": [
+      0,
+      1,
+      0
+     ],
+     "syllable_count": 3
+    },
+    {
+     "arpabet": "AO0 R EH1 D IY0",
+     "lexical_stresses": [
+      0,
+      1,
+      0
+     ],
+     "syllable_count": 3
+    }
+   ],
+   "peeling": [
+    {
+     "arpabet": "P IY1 L IH0 NG",
+     "lexical_stresses": [
+      1,
+      0
+     ],
+     "syllable_count": 2
+    }
+   ]
+  }
+ },
+ "summary": {
+  "characters": 126,
+  "passages": 1,
+  "sentences": 3,
+  "clause_candidates": 4,
+  "relations": 4,
+  "records_by_status": {
+   "candidate": 103,
+   "inferred": 97,
+   "observed": 1
+  },
+  "catalogue_entries": 585
+ }
+}

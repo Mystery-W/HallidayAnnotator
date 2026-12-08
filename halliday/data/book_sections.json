@@ -1,0 +1,1232 @@
+{
+ "source": "Halliday & Matthiessen (2014), fourth edition, ISBN 9780203431269",
+ "pdf_pages": 808,
+ "sections": [
+  {
+   "section": "1.1",
+   "title": "Text and grammar",
+   "first_print": 3,
+   "last_print": 10,
+   "first_pdf": 22,
+   "last_pdf": 29,
+   "families": [
+    "A",
+    "B",
+    "R"
+   ],
+   "implementation_note": "以整篇文本为实例，保留不可变原文和分层跨度"
+  },
+  {
+   "section": "1.2",
+   "title": "Phonology and grammar",
+   "first_print": 11,
+   "last_print": 19,
+   "first_pdf": 30,
+   "last_pdf": 38,
+   "families": [
+    "A",
+    "B",
+    "R"
+   ],
+   "implementation_note": "词典音段和词重音供比较，调群、调核和调型可读入另行采集的证据"
+  },
+  {
+   "section": "1.3",
+   "title": "Basic concepts for the study of language",
+   "first_print": 20,
+   "last_print": 30,
+   "first_pdf": 39,
+   "last_pdf": 49,
+   "families": [
+    "A",
+    "B",
+    "R"
+   ],
+   "implementation_note": "层次、级阶、元功能、实例化与精密度分别建模，见框架坐标"
+  },
+  {
+   "section": "1.4",
+   "title": "Context, language and other semiotic systems",
+   "first_print": 31,
+   "last_print": 47,
+   "first_pdf": 50,
+   "last_pdf": 66,
+   "families": [
+    "A",
+    "B",
+    "R"
+   ],
+   "implementation_note": "支持语场、语旨、语式元数据，词汇线索给出活动候选"
+  },
+  {
+   "section": "1.5",
+   "title": "The location of grammar in language; the role of the corpus",
+   "first_print": 48,
+   "last_print": 53,
+   "first_pdf": 67,
+   "last_pdf": 72,
+   "families": [
+    "A",
+    "B",
+    "R"
+   ],
+   "implementation_note": "提供按状态分层的语料计数；领域和语域的代表性须由抽样设计建立"
+  },
+  {
+   "section": "1.6",
+   "title": "Theory, description and analysis",
+   "first_print": 54,
+   "last_print": 57,
+   "first_pdf": 73,
+   "last_pdf": 76,
+   "families": [
+    "A",
+    "B",
+    "R"
+   ],
+   "implementation_note": "保留书籍术语、代码本操作化、程序判断各自来源"
+  },
+  {
+   "section": "2.1",
+   "title": "Towards a grammatical analysis",
+   "first_print": 58,
+   "last_print": 63,
+   "first_pdf": 77,
+   "last_pdf": 82,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "词类、人称数、集合或分配意义、成分组合可同时观察"
+  },
+  {
+   "section": "2.2",
+   "title": "The lexicogrammar cline",
+   "first_print": 64,
+   "last_print": 66,
+   "first_pdf": 83,
+   "last_pdf": 85,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "词元语义先验、构式、补语和参与者共同约束过程类型"
+  },
+  {
+   "section": "2.3",
+   "title": "Grammaticalization",
+   "first_print": 67,
+   "last_print": 68,
+   "first_pdf": 86,
+   "last_pdf": 87,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "语法化作为理论关系；历时演变需另有跨时期材料"
+  },
+  {
+   "section": "2.4",
+   "title": "Grammar and the corpus",
+   "first_print": 69,
+   "last_print": 73,
+   "first_pdf": 88,
+   "last_pdf": 92,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "可批量生成分层结果，词表覆盖率单独在 EWT 核查"
+  },
+  {
+   "section": "2.5",
+   "title": "Classes and functions",
+   "first_print": 74,
+   "last_print": 75,
+   "first_pdf": 93,
+   "last_pdf": 94,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "每词保留类别与依存，每个功能跨度归属相应系统"
+  },
+  {
+   "section": "2.6",
+   "title": "Subject, Actor, Theme",
+   "first_print": 76,
+   "last_print": 81,
+   "first_pdf": 95,
+   "last_pdf": 100,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "以 A-019 和平行视图比较同一成分的 Subject、Actor、Theme"
+  },
+  {
+   "section": "2.7",
+   "title": "Three lines of meaning in the clause",
+   "first_print": 82,
+   "last_print": 87,
+   "first_pdf": 101,
+   "last_pdf": 106,
+   "families": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "F",
+    "G"
+   ],
+   "implementation_note": "经验、人际和语篇分析并存，逻辑关系另建边"
+  },
+  {
+   "section": "3.1",
+   "title": "Theme and Rheme",
+   "first_print": 88,
+   "last_print": 91,
+   "first_pdf": 107,
+   "last_pdf": 110,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "定位小句起始至首个经验成分，并标出述位范围"
+  },
+  {
+   "section": "3.2",
+   "title": "Group/phrase complexes as Theme; thematic equatives",
+   "first_print": 92,
+   "last_print": 96,
+   "first_pdf": 111,
+   "last_pdf": 115,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "对复合主位、what 型主位等同式给出构式候选"
+  },
+  {
+   "section": "3.3",
+   "title": "Theme and mood",
+   "first_print": 97,
+   "last_print": 104,
+   "first_pdf": 116,
+   "last_pdf": 123,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "依语气计算陈述、疑问、祈使等典型主位"
+  },
+  {
+   "section": "3.4",
+   "title": "Textual, interpersonal and topical Themes",
+   "first_print": 105,
+   "last_print": 113,
+   "first_pdf": 124,
+   "last_pdf": 132,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "主位复合体内分别定位语篇、人际和话题成分"
+  },
+  {
+   "section": "3.5",
+   "title": "The information unit: Given + New",
+   "first_print": 114,
+   "last_print": 118,
+   "first_pdf": 133,
+   "last_pdf": 137,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "按提供的调群和已知/新信息边界登记，可保留不确定"
+  },
+  {
+   "section": "3.6",
+   "title": "Given + New and Theme + Rheme",
+   "first_print": 119,
+   "last_print": 121,
+   "first_pdf": 138,
+   "last_pdf": 140,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "跨信息单位回查文字主位及其与调核的错位"
+  },
+  {
+   "section": "3.7",
+   "title": "Predicated Themes",
+   "first_print": 122,
+   "last_print": 124,
+   "first_pdf": 141,
+   "last_pdf": 143,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "给出 it-cleft 等突显结构的候选跨度"
+  },
+  {
+   "section": "3.8",
+   "title": "Theme in bound, minor and elliptical clauses",
+   "first_print": 125,
+   "last_print": 127,
+   "first_pdf": 144,
+   "last_pdf": 146,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "处理依赖小句、非限定式、省略及 minor 小句；残片解释依赖上下文"
+  },
+  {
+   "section": "3.9",
+   "title": "Thematic interpretation of a text",
+   "first_print": 128,
+   "last_print": 133,
+   "first_pdf": 147,
+   "last_pdf": 152,
+   "families": [
+    "C",
+    "R"
+   ],
+   "implementation_note": "追踪相邻主位的词汇复现；篇章组织的整体解释仍需研究者判断"
+  },
+  {
+   "section": "4.1",
+   "title": "The nature of dialogue",
+   "first_print": 134,
+   "last_print": 138,
+   "first_pdf": 153,
+   "last_pdf": 157,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "根据语气、说话者和后续话轮区分命题/提议、问答、给予与索取"
+  },
+  {
+   "section": "4.2",
+   "title": "The Mood element",
+   "first_print": 139,
+   "last_print": 150,
+   "first_pdf": 158,
+   "last_pdf": 169,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "标出 Subject/Finite、融合形式和问尾候选"
+  },
+  {
+   "section": "4.3",
+   "title": "Other elements of Mood structure",
+   "first_print": 151,
+   "last_print": 159,
+   "first_pdf": 170,
+   "last_pdf": 178,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "区分 Predicator、Complement、不同类型的 Adjunct，容许不连续"
+  },
+  {
+   "section": "4.4",
+   "title": "Mood as system; further options",
+   "first_print": 160,
+   "last_print": 171,
+   "first_pdf": 179,
+   "last_pdf": 190,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "处理语气类型、极性和典型 KEY；实际调型从外部得到"
+  },
+  {
+   "section": "4.5",
+   "title": "POLARITY and MODAL ASSESSMENT (including modality)",
+   "first_print": 172,
+   "last_print": 192,
+   "first_pdf": 191,
+   "last_pdf": 211,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "模态类型、量值、作用域及评论附加语保留可竞争读法"
+  },
+  {
+   "section": "4.6",
+   "title": "Absence of elements of the modal structure",
+   "first_print": 193,
+   "last_print": 196,
+   "first_pdf": 212,
+   "last_pdf": 215,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "借助前后话轮识别残留的 Mood 或 Residue"
+  },
+  {
+   "section": "4.7",
+   "title": "Clause as Subject",
+   "first_print": 197,
+   "last_print": 199,
+   "first_pdf": 216,
+   "last_pdf": 218,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "识别嵌入小句作主语和 anticipatory it"
+  },
+  {
+   "section": "4.8",
+   "title": "Texts",
+   "first_print": 200,
+   "last_print": 210,
+   "first_pdf": 219,
+   "last_pdf": 229,
+   "families": [
+    "D",
+    "E",
+    "R"
+   ],
+   "implementation_note": "用完整访谈与讨论测试跨话轮选择；原书示例分析可在验证报告核对"
+  },
+  {
+   "section": "5.1",
+   "title": "Modelling experience of change",
+   "first_print": 211,
+   "last_print": 223,
+   "first_pdf": 230,
+   "last_pdf": 242,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "配置过程、参与者和环境，连接构式线索与动词词典"
+  },
+  {
+   "section": "5.2",
+   "title": "Material clauses: processes of doing-&-happening",
+   "first_print": 224,
+   "last_print": 244,
+   "first_pdf": 243,
+   "last_pdf": 263,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "细化物质过程、影响及变化结果"
+  },
+  {
+   "section": "5.3",
+   "title": "Mental clauses: processes of sensing",
+   "first_print": 245,
+   "last_print": 258,
+   "first_pdf": 264,
+   "last_pdf": 277,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "区分感知、情感、意愿、认知及其方向、现象类型"
+  },
+  {
+   "section": "5.4",
+   "title": "Relational clauses: processes of being & having",
+   "first_print": 259,
+   "last_print": 299,
+   "first_pdf": 278,
+   "last_pdf": 318,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "归属和识别与内涵、环境、领属构成交叉选择"
+  },
+  {
+   "section": "5.5",
+   "title": "Other process types; summary of process types",
+   "first_print": 300,
+   "last_print": 309,
+   "first_pdf": 319,
+   "last_pdf": 328,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "言语、行为、存在的边界依靠过程配置和候选"
+  },
+  {
+   "section": "5.6",
+   "title": "Circumstantial elements",
+   "first_print": 310,
+   "last_print": 331,
+   "first_pdf": 329,
+   "last_pdf": 350,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "环境分类型，介词性实现也可能是参与者"
+  },
+  {
+   "section": "5.7",
+   "title": "Transitivity and voice: another interpretation",
+   "first_print": 332,
+   "last_print": 355,
+   "first_pdf": 351,
+   "last_pdf": 374,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "及物与作格角色并行，区分 Middle、Effective 及不同语态"
+  },
+  {
+   "section": "5.8",
+   "title": "Text illustrations",
+   "first_print": 356,
+   "last_print": 358,
+   "first_pdf": 375,
+   "last_pdf": 377,
+   "families": [
+    "F",
+    "G",
+    "H",
+    "I"
+   ],
+   "implementation_note": "贯穿整篇的经验分析，可复查跨句争议和词表覆盖范围"
+  },
+  {
+   "section": "6.1",
+   "title": "Groups and phrases",
+   "first_print": 361,
+   "last_print": 363,
+   "first_pdf": 380,
+   "last_pdf": 382,
+   "families": [
+    "J",
+    "JT"
+   ],
+   "implementation_note": "词组/短语与小句分层，保留词类和有序跨度"
+  },
+  {
+   "section": "6.2",
+   "title": "Nominal group",
+   "first_print": 364,
+   "last_print": 395,
+   "first_pdf": 383,
+   "last_pdf": 414,
+   "families": [
+    "J",
+    "JT"
+   ],
+   "implementation_note": "识别指示、数词、修饰、Thing、Head、Qualifier 与部分逻辑修饰"
+  },
+  {
+   "section": "6.3",
+   "title": "Verbal group",
+   "first_print": 396,
+   "last_print": 418,
+   "first_pdf": 415,
+   "last_pdf": 437,
+   "families": [
+    "J",
+    "JT"
+   ],
+   "implementation_note": "动词组内区分操作词、事件、语态、连续时态及非限定形式"
+  },
+  {
+   "section": "6.4",
+   "title": "Adverbial group, conjunction group, preposition group",
+   "first_print": 419,
+   "last_print": 423,
+   "first_pdf": 438,
+   "last_pdf": 442,
+   "families": [
+    "J",
+    "JT"
+   ],
+   "implementation_note": "副词组、连词组和介词组的可观察形式分别定位"
+  },
+  {
+   "section": "6.5",
+   "title": "Prepositional phrase",
+   "first_print": 424,
+   "last_print": 425,
+   "first_pdf": 443,
+   "last_pdf": 444,
+   "families": [
+    "J",
+    "JT"
+   ],
+   "implementation_note": "介词短语可承担环境或经验参与者等不同功能"
+  },
+  {
+   "section": "6.6",
+   "title": "Word classes and group functions",
+   "first_print": 426,
+   "last_print": 427,
+   "first_pdf": 445,
+   "last_pdf": 446,
+   "families": [
+    "J",
+    "JT"
+   ],
+   "implementation_note": "保留词类与词组功能，允许同一词跨层承担多项功能"
+  },
+  {
+   "section": "7.1",
+   "title": "The notion of ‘clause complex’",
+   "first_print": 428,
+   "last_print": 437,
+   "first_pdf": 447,
+   "last_pdf": 456,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "从依存结构提出小句联结与复合体，另存嵌入宿主"
+  },
+  {
+   "section": "7.2",
+   "title": "Types of relationship between clauses",
+   "first_print": 438,
+   "last_print": 450,
+   "first_pdf": 457,
+   "last_pdf": 469,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "taxis 与逻辑语义关系在同一条边独立编码"
+  },
+  {
+   "section": "7.3",
+   "title": "Taxis: parataxis and hypotaxis",
+   "first_print": 451,
+   "last_print": 459,
+   "first_pdf": 470,
+   "last_pdf": 478,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "主次地位、并列和主从标在有方向的结构边"
+  },
+  {
+   "section": "7.4",
+   "title": "Elaborating, extending, enhancing: three kinds of expansion",
+   "first_print": 460,
+   "last_print": 507,
+   "first_pdf": 479,
+   "last_pdf": 526,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "详述、延伸、增强及其词汇/句法信号"
+  },
+  {
+   "section": "7.5",
+   "title": "Reports, ideas and facts: three kinds of projection",
+   "first_print": 508,
+   "last_print": 548,
+   "first_pdf": 527,
+   "last_pdf": 567,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "区分言辞、思想、引述、转述与嵌入的事实"
+  },
+  {
+   "section": "7.6",
+   "title": "The clause complex as textual domain",
+   "first_print": 549,
+   "last_print": 552,
+   "first_pdf": 568,
+   "last_pdf": 571,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "嵌套结构边记录依赖及篇章范围，远距离附着是误差来源"
+  },
+  {
+   "section": "7.7",
+   "title": "Clause complex and tone",
+   "first_print": 553,
+   "last_print": 554,
+   "first_pdf": 572,
+   "last_pdf": 573,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "可对照有来源的调群跨度与小句关系，文字不生成实测韵律"
+  },
+  {
+   "section": "7.8",
+   "title": "Texts",
+   "first_print": 555,
+   "last_print": 556,
+   "first_pdf": 574,
+   "last_pdf": 575,
+   "families": [
+    "K",
+    "L"
+   ],
+   "implementation_note": "使用书面、口语与回顾片段检查多小句叙述"
+  },
+  {
+   "section": "8.1",
+   "title": "Overview of complexing at group/phrase rank",
+   "first_print": 557,
+   "last_print": 559,
+   "first_pdf": 576,
+   "last_pdf": 578,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "组级关系与小句 nexus 位于不同层"
+  },
+  {
+   "section": "8.2",
+   "title": "Parataxis: groups and phrases",
+   "first_print": 560,
+   "last_print": 563,
+   "first_pdf": 579,
+   "last_pdf": 582,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "词组并列、同位及其语义关系"
+  },
+  {
+   "section": "8.3",
+   "title": "Hypotaxis: nominal group",
+   "first_print": 564,
+   "last_print": 564,
+   "first_pdf": 583,
+   "last_pdf": 583,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "名词组层的补述、修饰或级阶歧义保留候选"
+  },
+  {
+   "section": "8.4",
+   "title": "Hypotaxis: adverbial group/prepositional phrase",
+   "first_print": 565,
+   "last_print": 566,
+   "first_pdf": 584,
+   "last_pdf": 585,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "副词和介词短语间的补充及限定"
+  },
+  {
+   "section": "8.5",
+   "title": "Hypotaxis: verbal group, expansion (1): general",
+   "first_print": 567,
+   "last_print": 574,
+   "first_pdf": 586,
+   "last_pdf": 593,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "动词组的相位、尝试、结果、可能性按补语构式分析"
+  },
+  {
+   "section": "8.6",
+   "title": "Hypotaxis: verbal group, expansion (2): passives",
+   "first_print": 575,
+   "last_print": 577,
+   "first_pdf": 594,
+   "last_pdf": 596,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "被动、语态与组复合的解释需要联合考察"
+  },
+  {
+   "section": "8.7",
+   "title": "Hypotaxis: verbal group, expansion (3): causative",
+   "first_print": 578,
+   "last_print": 583,
+   "first_pdf": 597,
+   "last_pdf": 602,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "使役等级、发起者与受作用过程保留独立角色"
+  },
+  {
+   "section": "8.8",
+   "title": "Hypotaxis: verbal group, projection",
+   "first_print": 584,
+   "last_print": 587,
+   "first_pdf": 603,
+   "last_pdf": 606,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "意愿、打算、期待等引发的组级投射与小句投射竞争"
+  },
+  {
+   "section": "8.9",
+   "title": "Logical organization: complexes at clause and group/phrase structure, and groups",
+   "first_print": 588,
+   "last_print": 592,
+   "first_pdf": 607,
+   "last_pdf": 611,
+   "families": [
+    "M"
+   ],
+   "implementation_note": "按级阶区分组复合、小句联结和嵌入，登记替代分析"
+  },
+  {
+   "section": "9.1",
+   "title": "The concept of text; logogenetic patterns",
+   "first_print": 593,
+   "last_print": 602,
+   "first_pdf": 612,
+   "last_pdf": 621,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "跟踪语篇展开中的主位、复现和指向"
+  },
+  {
+   "section": "9.2",
+   "title": "The lexicogrammatical resources of COHESION",
+   "first_print": 603,
+   "last_print": 608,
+   "first_pdf": 622,
+   "last_pdf": 627,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "以关系、词汇链和消息范围组织衔接"
+  },
+  {
+   "section": "9.3",
+   "title": "CONJUNCTION",
+   "first_print": 609,
+   "last_print": 622,
+   "first_pdf": 628,
+   "last_pdf": 641,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "连接标记的关系类型、内部或外部取向均可复查"
+  },
+  {
+   "section": "9.4",
+   "title": "REFERENCE",
+   "first_print": 623,
+   "last_print": 634,
+   "first_pdf": 642,
+   "last_pdf": 653,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "照应保留方向、两端、范围和不确定候选，现场外指依赖额外证据"
+  },
+  {
+   "section": "9.5",
+   "title": "ELLIPSIS and SUBSTITUTION",
+   "first_print": 635,
+   "last_print": 641,
+   "first_pdf": 654,
+   "last_pdf": 660,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "识别多个级阶上的省略和替代，链接可能的恢复来源"
+  },
+  {
+   "section": "9.6",
+   "title": "LEXICAL COHESION",
+   "first_print": 642,
+   "last_print": 649,
+   "first_pdf": 661,
+   "last_pdf": 668,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "基于复现、WordNet、共现统计和可定制词汇对建立候选关系"
+  },
+  {
+   "section": "9.7",
+   "title": "The creation of texture",
+   "first_print": 650,
+   "last_print": 658,
+   "first_pdf": 669,
+   "last_pdf": 677,
+   "families": [
+    "N",
+    "O",
+    "P"
+   ],
+   "implementation_note": "按边和链呈现语篇纹理，不能从衔接次数推出连贯质量"
+  },
+  {
+   "section": "10.1",
+   "title": "Lexicogrammar and semantics",
+   "first_print": 659,
+   "last_print": 665,
+   "first_pdf": 678,
+   "last_pdf": 684,
+   "families": [
+    "Q"
+   ],
+   "implementation_note": "语义 figure、element、sequence 与措辞通过可追踪标识对照"
+  },
+  {
+   "section": "10.2",
+   "title": "Semantic domains",
+   "first_print": 666,
+   "last_print": 685,
+   "first_pdf": 685,
+   "last_pdf": 704,
+   "families": [
+    "Q"
+   ],
+   "implementation_note": "横向比较扩展、投射在不同级阶的实现"
+  },
+  {
+   "section": "10.3",
+   "title": "MODALITY",
+   "first_print": 686,
+   "last_print": 697,
+   "first_pdf": 705,
+   "last_pdf": 716,
+   "families": [
+    "Q"
+   ],
+   "implementation_note": "情态取向和量值并行记录，系统缺位作为元约束"
+  },
+  {
+   "section": "10.4",
+   "title": "Interpersonal metaphor: metaphors of mood",
+   "first_print": 698,
+   "last_print": 706,
+   "first_pdf": 717,
+   "last_pdf": 725,
+   "families": [
+    "Q"
+   ],
+   "implementation_note": "以语法语气与言语功能的错位提出人际隐喻候选"
+  },
+  {
+   "section": "10.5",
+   "title": "Ideational metaphors",
+   "first_print": 707,
+   "last_print": 731,
+   "first_pdf": 726,
+   "last_pdf": 750,
+   "families": [
+    "Q"
+   ],
+   "implementation_note": "识别降阶、名词化、因果谓词等，记录有文本依据的一致式重构与未表达成分"
+  }
+ ],
+ "system_entry_conditions": [
+  {
+   "system": "元功能",
+   "families": "A",
+   "unit": "同一小句",
+   "axes": "经验、人际、语篇并行；逻辑关系另建边",
+   "selection": "可并标",
+   "constraint": "不能把三元功能当三种互斥句子。"
+  },
+  {
+   "system": "语域",
+   "families": "B",
+   "unit": "情境片段",
+   "axes": "语场×语旨×语式",
+   "selection": "并行",
+   "constraint": "活动类型与学科领域分开；课堂可多次换活动。"
+  },
+  {
+   "system": "主位构成",
+   "families": "C",
+   "unit": "每个小句",
+   "axes": "语篇成分+人际成分+首个经验成分",
+   "selection": "成分多标",
+   "constraint": "从句首到首个经验成分末尾为整体Theme。"
+  },
+  {
+   "system": "主位标记性",
+   "families": "C",
+   "unit": "经验主位",
+   "axes": "依MOOD TYPE判有/无标记",
+   "selection": "同系统单选",
+   "constraint": "句首however不自动使主位有标记。"
+  },
+  {
+   "system": "信息结构",
+   "families": "C/R",
+   "unit": "信息单位",
+   "axes": "Given/New、焦点、调群划分",
+   "selection": "独立于主位",
+   "constraint": "需要音频，不能从词序直接推出。"
+  },
+  {
+   "system": "交换功能",
+   "families": "D",
+   "unit": "话语动作",
+   "axes": "商品×给予/索取",
+   "selection": "取主功能并留多解",
+   "constraint": "语法语气另标；课堂提问的认知层级不在此系统。"
+  },
+  {
+   "system": "语法语气",
+   "families": "D",
+   "unit": "小句",
+   "axes": "直陈→陈述/疑问→是非/特指；祈使另支",
+   "selection": "按入口选末级",
+   "constraint": "感叹及minor/省略特殊结构保留分析备注。"
+  },
+  {
+   "system": "人际结构",
+   "families": "D",
+   "unit": "成分",
+   "axes": "Mood(Subject,Finite)+Residue等",
+   "selection": "多成分",
+   "constraint": "一个词可融合Finite与Predicator。"
+  },
+  {
+   "system": "情态",
+   "families": "E/Q",
+   "unit": "情态表达",
+   "axes": "类型×量值×取向×否定作用域",
+   "selection": "跨维度并行",
+   "constraint": "表10-8存在系统缺位，不作全组合填充。"
+  },
+  {
+   "system": "评论评价",
+   "families": "E",
+   "unit": "评价跨度",
+   "axes": "整体命题/Subject/言语功能及细类",
+   "selection": "按作用域判",
+   "constraint": "同词可能实现连接衔接，允许不同层分别分析。"
+  },
+  {
+   "system": "过程类型",
+   "families": "F",
+   "unit": "小句",
+   "axes": "六类及各自细化",
+   "selection": "同精密度单选为主",
+   "constraint": "边缘项记录候选和理由；不用词典一锤定音。"
+  },
+  {
+   "system": "物质过程",
+   "families": "F/I",
+   "unit": "物质小句",
+   "axes": "影响×创造/转化×结果类型×语态",
+   "selection": "多维",
+   "constraint": "词汇细化为可选；不能把结果类型当小句联结类型。"
+  },
+  {
+   "system": "关系过程",
+   "families": "F/G",
+   "unit": "关系小句",
+   "axes": "内涵/环境/领属 × 归属/识别",
+   "selection": "两轴组合",
+   "constraint": "六格矩阵供阅读，不与两个父系统重复计数。"
+  },
+  {
+   "system": "参与者",
+   "families": "G",
+   "unit": "参与者跨度",
+   "axes": "角色由过程配置许可",
+   "selection": "一小句多行",
+   "constraint": "主语、主位与经验角色并行，不相互替代。"
+  },
+  {
+   "system": "环境",
+   "families": "H",
+   "unit": "环境跨度",
+   "axes": "九类及末级子类",
+   "selection": "一小句可多项",
+   "constraint": "核心参与者的介词实现不能一律划为环境。"
+  },
+  {
+   "system": "作格",
+   "families": "I",
+   "unit": "小句/参与者",
+   "axes": "Middle/Effective×Operative/Receptive等",
+   "selection": "按入口条件",
+   "constraint": "Middle不等于被动；无by短语不必Middle。"
+  },
+  {
+   "system": "词组结构",
+   "families": "J",
+   "unit": "词组及其成分",
+   "axes": "经验功能与逻辑修饰两层",
+   "selection": "并行",
+   "constraint": "Head与Thing可能分离。"
+  },
+  {
+   "system": "连续时态",
+   "families": "J2",
+   "unit": "动词组",
+   "axes": "从外层参照时点逐层定位",
+   "selection": "选实际序列",
+   "constraint": "36项为原书示范组合，罕见程度不作为不合语法结论。"
+  },
+  {
+   "system": "小句联结",
+   "families": "K/L",
+   "unit": "nexus",
+   "axes": "Taxis×Expansion/Projection及子类",
+   "selection": "两轴必分",
+   "constraint": "α/β是依赖地位，1/2是并列序列，非词语功能。"
+  },
+  {
+   "system": "嵌入",
+   "families": "K/L",
+   "unit": "降阶单位",
+   "axes": "宿主ID+嵌入功能",
+   "selection": "另层记录",
+   "constraint": "不赋第三种Taxis；也不当普通主从nexus。"
+  },
+  {
+   "system": "投射",
+   "families": "L",
+   "unit": "nexus",
+   "axes": "Idea/Locution×Quoting/Reporting×被投射言语功能",
+   "selection": "交叉选择",
+   "constraint": "Fact不能当与Idea/Locution并列的普通第三投射nexus。"
+  },
+  {
+   "system": "词组复合",
+   "families": "M",
+   "unit": "组/短语nexus",
+   "axes": "Taxis×逻辑语义类型",
+   "selection": "另立关系层",
+   "constraint": "先和小句复合或单组时态分析比较。"
+  },
+  {
+   "system": "连接衔接",
+   "families": "N",
+   "unit": "消息边",
+   "axes": "末级连接类型×内部/外部",
+   "selection": "并行",
+   "constraint": "与结构性连接分开，不因出现because就忽略级阶。"
+  },
+  {
+   "system": "照应",
+   "families": "O",
+   "unit": "指称边",
+   "axes": "形式×指向位置×所指范围",
+   "selection": "并行",
+   "constraint": "外指无文本先行词，可链接实物ID。"
+  },
+  {
+   "system": "省略替代",
+   "families": "O",
+   "unit": "省略/替代边",
+   "axes": "单位级阶×残留/替代形式",
+   "selection": "按恢复证据",
+   "constraint": "先行词、恢复内容与实际文本分列。"
+  },
+  {
+   "system": "词汇衔接",
+   "families": "P",
+   "unit": "词项边/链",
+   "axes": "重复/同义/上下义/整体部分/搭配",
+   "selection": "可多关系",
+   "constraint": "同一词项对可有聚合与组合关系，研究中预先规定计数。"
+  },
+  {
+   "system": "隐喻",
+   "families": "Q",
+   "unit": "实际表达与一致式对",
+   "axes": "元功能×源语义单位×目标实现域",
+   "selection": "多维",
+   "constraint": "一致式是分析重构，不能当原文真实说法。"
+  },
+  {
+   "system": "音系与KEY",
+   "families": "R",
+   "unit": "调群及语气组合",
+   "axes": "调型与MOOD组合",
+   "selection": "典型关联",
+   "constraint": "需要音频；不以态度印象反向指定调型。"
+  }
+ ]
+}

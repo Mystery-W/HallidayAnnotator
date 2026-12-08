@@ -1,0 +1,785 @@
+{
+  "documents": [
+    {
+      "source": "01_fog_report.txt",
+      "characters": 540,
+      "passages": 2,
+      "sentences": 10,
+      "clause_candidates": 16,
+      "relations": 20,
+      "records_by_status": {
+        "candidate": 429,
+        "inferred": 441,
+        "observed": 9
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "02_valve_lesson.txt",
+      "characters": 492,
+      "passages": 11,
+      "sentences": 15,
+      "clause_candidates": 19,
+      "relations": 21,
+      "records_by_status": {
+        "inferred": 336,
+        "candidate": 376,
+        "observed": 17
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "03_keepers_diary.txt",
+      "characters": 494,
+      "passages": 2,
+      "sentences": 11,
+      "clause_candidates": 20,
+      "relations": 21,
+      "records_by_status": {
+        "candidate": 474,
+        "inferred": 455,
+        "observed": 20,
+        "undetermined": 6
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "04_readers_letters.txt",
+      "characters": 559,
+      "passages": 6,
+      "sentences": 11,
+      "clause_candidates": 14,
+      "relations": 8,
+      "records_by_status": {
+        "inferred": 358,
+        "candidate": 374,
+        "observed": 13
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "05_archive_protocol.txt",
+      "characters": 514,
+      "passages": 2,
+      "sentences": 10,
+      "clause_candidates": 14,
+      "relations": 29,
+      "records_by_status": {
+        "candidate": 368,
+        "inferred": 361,
+        "observed": 10,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "06_oral_history.txt",
+      "characters": 504,
+      "passages": 2,
+      "sentences": 9,
+      "clause_candidates": 16,
+      "relations": 17,
+      "records_by_status": {
+        "candidate": 428,
+        "inferred": 430,
+        "observed": 22
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "07_hall_minutes.txt",
+      "characters": 532,
+      "passages": 2,
+      "sentences": 9,
+      "clause_candidates": 15,
+      "relations": 23,
+      "records_by_status": {
+        "candidate": 377,
+        "inferred": 361,
+        "observed": 4
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "08_soundwalk.txt",
+      "characters": 466,
+      "passages": 9,
+      "sentences": 17,
+      "clause_candidates": 19,
+      "relations": 15,
+      "records_by_status": {
+        "inferred": 345,
+        "candidate": 394,
+        "observed": 18
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "09_editorial.txt",
+      "characters": 541,
+      "passages": 2,
+      "sentences": 10,
+      "clause_candidates": 20,
+      "relations": 25,
+      "records_by_status": {
+        "candidate": 447,
+        "inferred": 357,
+        "observed": 11,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "10_museum_pitch.txt",
+      "characters": 485,
+      "passages": 2,
+      "sentences": 9,
+      "clause_candidates": 13,
+      "relations": 20,
+      "records_by_status": {
+        "candidate": 335,
+        "inferred": 335,
+        "observed": 13,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "11_workshop.txt",
+      "characters": 411,
+      "passages": 10,
+      "sentences": 14,
+      "clause_candidates": 17,
+      "relations": 24,
+      "records_by_status": {
+        "inferred": 318,
+        "candidate": 369,
+        "observed": 13
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "12_field_notes.txt",
+      "characters": 479,
+      "passages": 2,
+      "sentences": 9,
+      "clause_candidates": 14,
+      "relations": 21,
+      "records_by_status": {
+        "candidate": 367,
+        "inferred": 359,
+        "observed": 11
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "13_stage.txt",
+      "characters": 416,
+      "passages": 9,
+      "sentences": 15,
+      "clause_candidates": 20,
+      "relations": 12,
+      "records_by_status": {
+        "inferred": 331,
+        "candidate": 383,
+        "observed": 15
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "14_repair_log.txt",
+      "characters": 533,
+      "passages": 2,
+      "sentences": 10,
+      "clause_candidates": 27,
+      "relations": 34,
+      "records_by_status": {
+        "candidate": 589,
+        "inferred": 428,
+        "observed": 16,
+        "undetermined": 4
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "15_inventory.txt",
+      "characters": 539,
+      "passages": 2,
+      "sentences": 9,
+      "clause_candidates": 13,
+      "relations": 28,
+      "records_by_status": {
+        "candidate": 345,
+        "inferred": 354,
+        "observed": 12,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "16_river_broadcast.txt",
+      "characters": 489,
+      "passages": 2,
+      "sentences": 8,
+      "clause_candidates": 17,
+      "relations": 14,
+      "records_by_status": {
+        "candidate": 414,
+        "inferred": 370,
+        "observed": 7,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "17_lab_argument.txt",
+      "characters": 539,
+      "passages": 2,
+      "sentences": 8,
+      "clause_candidates": 16,
+      "relations": 24,
+      "records_by_status": {
+        "candidate": 388,
+        "inferred": 368,
+        "observed": 9,
+        "undetermined": 2
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "18_itinerary.txt",
+      "characters": 481,
+      "passages": 2,
+      "sentences": 8,
+      "clause_candidates": 12,
+      "relations": 17,
+      "records_by_status": {
+        "candidate": 305,
+        "inferred": 336,
+        "observed": 4
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "19_editor_chat.txt",
+      "characters": 525,
+      "passages": 6,
+      "sentences": 11,
+      "clause_candidates": 17,
+      "relations": 17,
+      "records_by_status": {
+        "inferred": 362,
+        "candidate": 391,
+        "observed": 14
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "20_oath.txt",
+      "characters": 434,
+      "passages": 8,
+      "sentences": 11,
+      "clause_candidates": 18,
+      "relations": 16,
+      "records_by_status": {
+        "inferred": 332,
+        "candidate": 407,
+        "observed": 12
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "21_weather.txt",
+      "characters": 425,
+      "passages": 2,
+      "sentences": 9,
+      "clause_candidates": 14,
+      "relations": 12,
+      "records_by_status": {
+        "candidate": 334,
+        "inferred": 364,
+        "observed": 9,
+        "undetermined": 3
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "22_policy_hearing.txt",
+      "characters": 511,
+      "passages": 7,
+      "sentences": 9,
+      "clause_candidates": 17,
+      "relations": 22,
+      "records_by_status": {
+        "inferred": 349,
+        "candidate": 402,
+        "observed": 14,
+        "undetermined": 2
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "23_cartographer.txt",
+      "characters": 497,
+      "passages": 2,
+      "sentences": 8,
+      "clause_candidates": 14,
+      "relations": 13,
+      "records_by_status": {
+        "candidate": 360,
+        "inferred": 330,
+        "observed": 4,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "24_reading_demo.txt",
+      "characters": 408,
+      "passages": 14,
+      "sentences": 16,
+      "clause_candidates": 16,
+      "relations": 30,
+      "records_by_status": {
+        "inferred": 269,
+        "candidate": 339,
+        "observed": 22
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "25_forgers_statement.txt",
+      "characters": 1226,
+      "passages": 3,
+      "sentences": 23,
+      "clause_candidates": 68,
+      "relations": 94,
+      "records_by_status": {
+        "candidate": 1535,
+        "inferred": 1069,
+        "observed": 52,
+        "undetermined": 9
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "26_river_inquiry.txt",
+      "characters": 895,
+      "passages": 10,
+      "sentences": 23,
+      "clause_candidates": 35,
+      "relations": 44,
+      "records_by_status": {
+        "inferred": 727,
+        "candidate": 806,
+        "observed": 31,
+        "undetermined": 5
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "27_archivists_account.txt",
+      "characters": 1699,
+      "passages": 4,
+      "sentences": 30,
+      "clause_candidates": 38,
+      "relations": 77,
+      "records_by_status": {
+        "candidate": 1125,
+        "inferred": 1079,
+        "observed": 41,
+        "undetermined": 6
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "28_chamber_explanation.txt",
+      "characters": 1111,
+      "passages": 3,
+      "sentences": 18,
+      "clause_candidates": 30,
+      "relations": 48,
+      "records_by_status": {
+        "candidate": 762,
+        "inferred": 734,
+        "observed": 25,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "29_tomorrows_rehearsal.txt",
+      "characters": 1437,
+      "passages": 7,
+      "sentences": 21,
+      "clause_candidates": 35,
+      "relations": 104,
+      "records_by_status": {
+        "inferred": 947,
+        "candidate": 997,
+        "observed": 68,
+        "undetermined": 5
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "30_todays_rehearsal.txt",
+      "characters": 1240,
+      "passages": 7,
+      "sentences": 20,
+      "clause_candidates": 29,
+      "relations": 72,
+      "records_by_status": {
+        "inferred": 778,
+        "candidate": 810,
+        "observed": 45,
+        "undetermined": 5
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "31_yesterdays_rehearsal.txt",
+      "characters": 1271,
+      "passages": 7,
+      "sentences": 21,
+      "clause_candidates": 30,
+      "relations": 99,
+      "records_by_status": {
+        "inferred": 809,
+        "candidate": 844,
+        "observed": 53,
+        "undetermined": 3
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "32_review_of_the_decision.txt",
+      "characters": 1701,
+      "passages": 9,
+      "sentences": 38,
+      "clause_candidates": 51,
+      "relations": 46,
+      "records_by_status": {
+        "inferred": 1084,
+        "candidate": 1271,
+        "observed": 40,
+        "undetermined": 3
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "33_voice_coach.txt",
+      "characters": 1263,
+      "passages": 31,
+      "sentences": 35,
+      "clause_candidates": 42,
+      "relations": 71,
+      "records_by_status": {
+        "inferred": 800,
+        "candidate": 877,
+        "observed": 46,
+        "undetermined": 2
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "34_lens_archive.txt",
+      "characters": 658,
+      "passages": 5,
+      "sentences": 12,
+      "clause_candidates": 16,
+      "relations": 25,
+      "records_by_status": {
+        "inferred": 424,
+        "candidate": 409,
+        "observed": 23
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "35_foundry_report.txt",
+      "characters": 927,
+      "passages": 2,
+      "sentences": 17,
+      "clause_candidates": 27,
+      "relations": 39,
+      "records_by_status": {
+        "candidate": 683,
+        "inferred": 696,
+        "observed": 14
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "36_market_morning.txt",
+      "characters": 828,
+      "passages": 7,
+      "sentences": 22,
+      "clause_candidates": 32,
+      "relations": 38,
+      "records_by_status": {
+        "inferred": 691,
+        "candidate": 762,
+        "observed": 38,
+        "undetermined": 6
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "37_rescue_log.txt",
+      "characters": 893,
+      "passages": 2,
+      "sentences": 15,
+      "clause_candidates": 19,
+      "relations": 26,
+      "records_by_status": {
+        "candidate": 521,
+        "inferred": 595,
+        "observed": 15,
+        "undetermined": 5
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "38_hearing.txt",
+      "characters": 986,
+      "passages": 10,
+      "sentences": 23,
+      "clause_candidates": 32,
+      "relations": 48,
+      "records_by_status": {
+        "inferred": 773,
+        "candidate": 769,
+        "observed": 28
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "39_guesthouse_instructions.txt",
+      "characters": 746,
+      "passages": 2,
+      "sentences": 15,
+      "clause_candidates": 25,
+      "relations": 21,
+      "records_by_status": {
+        "candidate": 588,
+        "inferred": 591,
+        "observed": 10,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "40_pond_supervisor.txt",
+      "characters": 1430,
+      "passages": 3,
+      "sentences": 29,
+      "clause_candidates": 40,
+      "relations": 58,
+      "records_by_status": {
+        "candidate": 1078,
+        "inferred": 1105,
+        "observed": 44,
+        "undetermined": 2
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "41_departure_minutes.txt",
+      "characters": 860,
+      "passages": 6,
+      "sentences": 16,
+      "clause_candidates": 24,
+      "relations": 41,
+      "records_by_status": {
+        "inferred": 603,
+        "candidate": 612,
+        "observed": 29
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "42_crossing_rehearsal.txt",
+      "characters": 454,
+      "passages": 8,
+      "sentences": 10,
+      "clause_candidates": 14,
+      "relations": 26,
+      "records_by_status": {
+        "inferred": 318,
+        "candidate": 334,
+        "observed": 16
+      },
+      "catalogue_entries": 585
+    },
+    {
+      "source": "45_glossary_meeting.txt",
+      "characters": 821,
+      "passages": 5,
+      "sentences": 15,
+      "clause_candidates": 24,
+      "relations": 43,
+      "records_by_status": {
+        "inferred": 556,
+        "candidate": 589,
+        "observed": 32,
+        "undetermined": 1
+      },
+      "catalogue_entries": 585
+    }
+  ],
+  "catalogue_entries": 585,
+  "codes_with_records": 515,
+  "codes_with_primary_or_axis": 504,
+  "codes_with_text_based_primary_or_axis": 504,
+  "missing_codes": [
+    "A-001",
+    "A-002",
+    "A-003",
+    "A-004",
+    "A-005",
+    "A-006",
+    "A-007",
+    "A-008",
+    "A-009",
+    "A-010",
+    "A-012",
+    "A-013",
+    "A-015",
+    "A-016",
+    "A-017",
+    "A-018",
+    "A-020",
+    "A-021",
+    "A-022",
+    "A-024",
+    "A-025",
+    "A-026",
+    "A-027",
+    "A-028",
+    "A-029",
+    "A-030",
+    "B-001",
+    "B-002",
+    "B-003",
+    "B-004",
+    "B-009",
+    "B-010",
+    "B-011",
+    "B-013",
+    "B-014",
+    "B-015",
+    "B-018",
+    "B-019",
+    "B-020",
+    "B-021",
+    "C-021",
+    "C-022",
+    "C-023",
+    "C-024",
+    "C-025",
+    "C-026",
+    "D-034",
+    "P-011",
+    "Q-012",
+    "R-001",
+    "R-002",
+    "R-003",
+    "R-004",
+    "R-005",
+    "R-006",
+    "R-007",
+    "R-008",
+    "R-009",
+    "R-010",
+    "R-011",
+    "R-012",
+    "R-013",
+    "R-014",
+    "R-015",
+    "R-016",
+    "R-017",
+    "R-018",
+    "R-019",
+    "R-020",
+    "R-021"
+  ],
+  "family_counts": {
+    "A": {
+      "observed_in_examples": 4,
+      "catalogue": 30
+    },
+    "B": {
+      "observed_in_examples": 8,
+      "catalogue": 22
+    },
+    "C": {
+      "observed_in_examples": 25,
+      "catalogue": 31
+    },
+    "D": {
+      "observed_in_examples": 33,
+      "catalogue": 34
+    },
+    "E": {
+      "observed_in_examples": 43,
+      "catalogue": 43
+    },
+    "F": {
+      "observed_in_examples": 60,
+      "catalogue": 60
+    },
+    "G": {
+      "observed_in_examples": 26,
+      "catalogue": 26
+    },
+    "H": {
+      "observed_in_examples": 23,
+      "catalogue": 23
+    },
+    "I": {
+      "observed_in_examples": 12,
+      "catalogue": 12
+    },
+    "J": {
+      "observed_in_examples": 44,
+      "catalogue": 44
+    },
+    "JT": {
+      "observed_in_examples": 36,
+      "catalogue": 36
+    },
+    "K": {
+      "observed_in_examples": 38,
+      "catalogue": 38
+    },
+    "L": {
+      "observed_in_examples": 18,
+      "catalogue": 18
+    },
+    "M": {
+      "observed_in_examples": 39,
+      "catalogue": 39
+    },
+    "N": {
+      "observed_in_examples": 41,
+      "catalogue": 41
+    },
+    "O": {
+      "observed_in_examples": 25,
+      "catalogue": 25
+    },
+    "P": {
+      "observed_in_examples": 10,
+      "catalogue": 11
+    },
+    "Q": {
+      "observed_in_examples": 30,
+      "catalogue": 31
+    },
+    "R": {
+      "observed_in_examples": 0,
+      "catalogue": 21
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "text": "Well, I used to think that you are nothing but a despicable bastard, but you have proved that you're not such a bad guy. Anyway, I would apologize now. Sorry.",
+  "notes": [
+    {
+      "quote": "Well",
+      "label": "话轮起始",
+      "note": "Well 开启这段发言，也给接下来难以启齿的旧评价留出缓冲。具体语气还取决于读法。"
+    },
+    {
+      "quote": "used to think",
+      "label": "往昔的认知立场",
+      "note": "I 是感知者，think 引出下文的思想内容。used to 将这个看法置于过去，结合后文才读出说话者已经改观。程序将 used 单列为物质过程，是这里的切分误差。"
+    },
+    {
+      "quote": "that you are nothing but a despicable bastard",
+      "label": "被投射的旧看法",
+      "note": "that 引出过去所想的内容。保留原文 are；态度的时间归属由 used to think 和后面的转折建立。"
+    },
+    {
+      "quote": "nothing but",
+      "label": "排他性强化",
+      "note": "这里相当于 only，把对方压缩为单一的负面身份。这个 but 与后面的转折连词功能不同。"
+    },
+    {
+      "quote": "a despicable bastard",
+      "label": "对人的强烈贬评",
+      "note": "despicable 表达道德贬斥；bastard 在这一搭配中用作辱称。说话者在转述自己从前的看法。"
+    },
+    {
+      "quote": "but you have proved",
+      "label": "转折与改观",
+      "note": "第二个 but 把过去的判断和对方后来给出的证据相对置。现在完成时 have proved 把证据带到当前判断。"
+    },
+    {
+      "quote": "that you're not such a bad guy",
+      "label": "结论的内容",
+      "note": "that 从句交代 what you have proved。自动结果保留了这个小句，没有输出从 proved 指向该内容的关系边。"
+    },
+    {
+      "quote": "not such a bad guy",
+      "label": "否定负评，缓和改判",
+      "note": "not 的作用域包括 such a bad guy。这里可以读作收回或减轻原先的贬评，对方得到有限度的肯定。"
+    },
+    {
+      "quote": "Anyway",
+      "label": "转入当前行动",
+      "note": "说话者用 Anyway 收束对旧评价的解释，转向当下要做的事。"
+    },
+    {
+      "quote": "I would apologize now",
+      "label": "带情态的道歉表态",
+      "note": "I 重新成为发话行动的承担者。would 可表达意愿，也可作试探性的缓和；now 把行动定位于此刻。其力度取决于语境。"
+    },
+    {
+      "quote": "Sorry.",
+      "label": "直接道歉",
+      "note": "在上一句点明 apologize 后，独立的 Sorry. 直接实施道歉，可按小句语法中的小型句（minor clause）分析。文本不足以判断诚意或实际语调。"
+    }
+  ]
+}

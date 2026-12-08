@@ -1,0 +1,78 @@
+{
+  "source_sha256": "a91afd15f7b3db8b13853924640e704f34b9d2f5a60357d0fbed21ecc5bbf1db",
+  "register": {
+    "medium": "spoken",
+    "interaction": "dialogic",
+    "activity": "B-015",
+    "field": "theatre rehearsal of tone sequences",
+    "tenor": "director coaching an actor"
+  },
+  "prosody": [
+    {
+      "start": 48,
+      "end": 73,
+      "tone": 4,
+      "tonic": [
+        64,
+        73
+      ],
+      "source": "authored stage direction for this fictional performance; no audio",
+      "basis": "illustration"
+    },
+    {
+      "start": 75,
+      "end": 92,
+      "tone": 1,
+      "tonic": [
+        85,
+        91
+      ],
+      "source": "authored stage direction for this fictional performance; no audio",
+      "basis": "illustration"
+    },
+    {
+      "start": 145,
+      "end": 163,
+      "tone": 3,
+      "tonic": [
+        153,
+        162
+      ],
+      "source": "authored stage direction for this fictional performance; no audio",
+      "basis": "illustration"
+    },
+    {
+      "start": 164,
+      "end": 185,
+      "tone": 1,
+      "tonic": [
+        178,
+        184
+      ],
+      "source": "authored stage direction for this fictional performance; no audio",
+      "basis": "illustration"
+    },
+    {
+      "start": 257,
+      "end": 275,
+      "tone": 1,
+      "tonic": [
+        265,
+        274
+      ],
+      "source": "authored stage direction for this fictional performance; no audio",
+      "basis": "illustration"
+    },
+    {
+      "start": 276,
+      "end": 298,
+      "tone": 1,
+      "tonic": [
+        291,
+        297
+      ],
+      "source": "authored stage direction for this fictional performance; no audio",
+      "basis": "illustration"
+    }
+  ]
+}

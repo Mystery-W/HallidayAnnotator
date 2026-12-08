@@ -1,0 +1,7 @@
+Editor: Our library is considering a late opening on Fridays. What would an extra hour mean to you?
+Reader: It would let me borrow books after my shift. The present timetable looks generous on paper. In practice, however, the doors close before my bus arrives.
+Editor: Would a return box serve the same purpose?
+Reader: No. I can return books anywhere, but I cannot browse a shelf through a slot.
+Librarian: We can offer one evening each month as a trial. Shall I publish the dates?
+Reader: Please do. The trial will tell us more than another questionnaire.
+

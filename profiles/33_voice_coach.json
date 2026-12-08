@@ -1,0 +1,183 @@
+{
+  "register": {
+    "field": "performance of alternative intonation patterns",
+    "mode": "authored script representing spoken interaction",
+    "medium": "spoken",
+    "interaction": "dialogic"
+  },
+  "prosody": [
+    {
+      "start": 90,
+      "end": 110,
+      "tone": 1,
+      "tonic": [
+        101,
+        109
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording.",
+      "given": [
+        90,
+        97
+      ],
+      "new": [
+        101,
+        109
+      ]
+    },
+    {
+      "start": 170,
+      "end": 190,
+      "tone": 4,
+      "tonic": [
+        181,
+        189
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 255,
+      "end": 275,
+      "tone": 5,
+      "tonic": [
+        266,
+        274
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 334,
+      "end": 354,
+      "tone": 3,
+      "tonic": [
+        345,
+        353
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 420,
+      "end": 440,
+      "tone": 2,
+      "tonic": [
+        431,
+        439
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 484,
+      "end": 502,
+      "tone": 1,
+      "tonic": [
+        498,
+        501
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 547,
+      "end": 565,
+      "tone": 2,
+      "tonic": [
+        561,
+        564
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 652,
+      "end": 670,
+      "tone": 2,
+      "tonic": [
+        652,
+        655
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 722,
+      "end": 743,
+      "tone": 2,
+      "tonic": [
+        739,
+        742
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 776,
+      "end": 797,
+      "tone": 1,
+      "tonic": [
+        784,
+        788
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 840,
+      "end": 857,
+      "tone": 1,
+      "tonic": [
+        852,
+        856
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 899,
+      "end": 916,
+      "tone": 3,
+      "tonic": [
+        911,
+        915
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 979,
+      "end": 999,
+      "tone": 13,
+      "tonic": [
+        979,
+        981
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 1040,
+      "end": 1064,
+      "tone": 4,
+      "tonic": [
+        1059,
+        1063
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    },
+    {
+      "start": 1155,
+      "end": 1172,
+      "tone": 53,
+      "tonic": [
+        1158,
+        1163
+      ],
+      "basis": "illustration",
+      "source": "Author-specified performance score; no audio recording."
+    }
+  ]
+}

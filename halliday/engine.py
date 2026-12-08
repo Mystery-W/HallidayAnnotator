@@ -1,0 +1,82 @@
+"""Orchestrate rank-based analysis and document-wide discourse relations."""
+from __future__ import annotations
+
+import hashlib
+import json
+from collections import Counter
+from . import __version__, architecture, experiential, interpersonal, discourse, book_features, semantics, phonology
+from .common import catalogue
+from .configuration import config_for
+from .parsing import parse
+
+
+def annotate(text: str, config: dict | None = None) -> dict:
+    """Analyze the complete text. Parser batches share one coordinate system and discourse history."""
+    if not isinstance(text,str):
+        raise TypeError("text must be a Unicode string")
+    cfg = config_for(config,len(text))
+    doc = {"schema_version":"1.0", "software_version":__version__, "id":"document",
+           "language":"en", "text":text,"start":0,"end":len(text),
+           "source_sha256":hashlib.sha256(text.encode("utf-8")).hexdigest(),
+           "config_sha256":hashlib.sha256(json.dumps(cfg,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),
+           "configuration":cfg, "passages":[], "sentences":[], "units":[], "relations":[],
+           "annotations":[], "warnings":[]}
+    if cfg["source_sha256"] and doc["source_sha256"] != cfg["source_sha256"]:
+        raise ValueError("The supplied profile belongs to a different source text (SHA-256 mismatch).")
+    parse(doc,cfg)
+    experiential.analyze(doc,cfg)
+    interpersonal.analyze(doc,cfg)
+    discourse.analyze(doc,cfg)
+    architecture.enrich(doc,cfg)
+    semantics.realization_network(doc)
+
+    def selected(row: dict) -> bool:
+        """Apply selection filters after inference so upstream evidence survives downstream analysis."""
+        return ((not cfg["systems"] or row["code"].split("-")[0] in cfg["systems"])
+                and (not cfg["statuses"] or row["status"] in cfg["statuses"]))
+
+    counts = Counter()
+    for container in [doc,*doc["units"]]:
+        container["annotations"]=[a for a in container["annotations"] if selected(a)]
+        counts.update(a["status"] for a in container["annotations"])
+    # Taxis, projection and reference have simultaneous axes. Keep one relation edge, even
+    # when the user selects only an accompanying axis (e.g. K in reported locution L).
+    kept=[]
+    for relation in doc["relations"]:
+        axes={key:value for key,value in relation.items()
+              if key!="code" and isinstance(value,str) and value in catalogue()}
+        relation["axis_codes"]=axes
+        if selected(relation) or any(selected({"code":c,"status":relation["status"]}) for c in axes.values()):
+            kept.append(relation)
+    doc["relations"]=kept
+    if cfg["systems"] or cfg["statuses"]:
+        def shows(code: str, status: str = "candidate") -> bool:
+            """Auxiliary views obey the same active family/status selection as annotation rows."""
+            return selected({"code":code,"status":status})
+        visible={r["id"] for r in kept}
+        for r in kept:
+            if r.get("parent_relation_id") and r["parent_relation_id"] not in visible:
+                r["parent_relation_id"]=None
+        for item in doc.get("clause_complexes",[]):
+            item["relation_ids"]=[i for i in item["relation_ids"] if i in visible]
+        doc["clause_complexes"]=[c for c in doc.get("clause_complexes",[]) if shows("K-001") and c["relation_ids"]]
+        if not shows("P-009"):
+            doc.pop("lexical_chains",None)
+        if not shows("Q-029"):
+            doc.pop("discourse_metrics",None)
+            doc.pop("realization_network",None)
+        if not (shows("P-010") or shows("N-001")):
+            doc.pop("cohesion_profile",None)
+        elif "cohesion_profile" in doc:
+            doc["cohesion_profile"]["relation_counts"]=dict(Counter(r.get("layer","") for r in kept
+                if r["code"].startswith(("N-","O-","P-"))))
+    counts.update(r["status"] for r in doc["relations"])
+    book_features.extend(doc)
+    if cfg["systems"] or (cfg["statuses"] and "candidate" not in cfg["statuses"]):
+        doc.pop("book_features",None)
+    architecture.hierarchy(doc)
+    phonology.analyze(doc,cfg)
+    doc["summary"]={"characters":len(text),"passages":len(doc["passages"]),"sentences":len(doc["sentences"]),
+                    "clause_candidates":len(doc["units"]),"relations":len(doc["relations"]),
+                    "records_by_status":dict(counts),"catalogue_entries":len(catalogue())}
+    return doc

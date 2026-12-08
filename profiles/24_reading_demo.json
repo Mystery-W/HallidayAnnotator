@@ -1,0 +1,42 @@
+{
+  "source_sha256": "2fb06102069c4f886f5b7ccf3a973060ba2e1d4775277b19ae5172014c8454d2",
+  "register": {
+    "medium": "spoken",
+    "interaction": "dialogic",
+    "activity": "B-015",
+    "field": "performance and information focus",
+    "tenor": "tutor and student"
+  },
+  "prosody": [
+    {
+      "start": 53,
+      "end": 77,
+      "tone": 1,
+      "tonic": [
+        53,
+        57
+      ],
+      "new": [
+        53,
+        57
+      ],
+      "source": "constructed stage direction; no recording",
+      "basis": "illustration"
+    },
+    {
+      "start": 147,
+      "end": 171,
+      "tone": 1,
+      "tonic": [
+        163,
+        170
+      ],
+      "new": [
+        163,
+        170
+      ],
+      "source": "constructed stage direction; no recording",
+      "basis": "illustration"
+    }
+  ]
+}

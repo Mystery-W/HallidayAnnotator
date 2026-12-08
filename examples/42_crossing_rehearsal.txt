@@ -1,0 +1,8 @@
+Director: Tell us why the ferry stopped.
+Actor: Because the fog thickened, the pilot waited.
+Director: Now give us two successive events.
+Actor: The fog thickened, and the pilot waited.
+Director: This time leave space between the two pieces of news.
+Actor: The fog thickened. Then the pilot waited.
+Director: Keep the same silence at the end. That gives the audience a moment to find the ferry in the dark.
+Actor: I will try it again after the interval.

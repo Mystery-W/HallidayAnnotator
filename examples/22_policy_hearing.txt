@@ -1,0 +1,8 @@
+Chair: Suppose we grant the licence. What happens if the operator sells the building?
+Clerk: The licence expires, unless the buyer signs a fresh agreement.
+Chair: And if we refuse?
+Clerk: The present rooms remain available, whereas the proposed extension must wait.
+Owner: Whether you approve it today or defer it for a month, I will keep the reading room open.
+Chair: Thank you. In that case we can defer the decision without depriving anybody of a seat.
+Clerk: I shall enter that undertaking in the minutes.
+

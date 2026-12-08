@@ -1,0 +1,4 @@
+A timetable expresses a promise about access. To publish a timetable and repeatedly cancel the last service is to make that promise hollow. Certainly, an empty bus costs money. Yet a bus that never arrives can never attract passengers.
+
+There are two ways of examining the accounts. One is to count each journey separately. The other is to ask whether the service holds a route together. On the first reading the evening bus is expensive. On the second it is indispensable. I would keep it for one winter and publish the figures in spring.
+

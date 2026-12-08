@@ -1,0 +1,12 @@
+{
+ "construction": "18 repetitions of the first 12 authored texts flattened into one paragraph",
+ "characters": 108090,
+ "whitespace_tokens": 19836,
+ "elapsed_seconds": 15.49,
+ "clause_candidates": 3814,
+ "relations": 12975,
+ "parser_boundaries": 6,
+ "crossing_relations": 2179,
+ "last_token_end": 108089,
+ "last_nonwhitespace_end": 108089
+}

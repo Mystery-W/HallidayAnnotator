@@ -1,0 +1,7 @@
+# Preserve model serialization and resource checksums across Windows and Unix checkouts.
+models/** -text
+halliday/data/** -text
+examples/** -text
+profiles/** -text
+samples/** -text
+*.cmd text eol=crlf

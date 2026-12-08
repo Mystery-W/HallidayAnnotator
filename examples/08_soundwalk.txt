@@ -1,0 +1,10 @@
+Guide: Stop here. Can you hear the water?
+Visitor: I can hear something. Where?
+Guide: Beyond the bridge, between the wall and the wheel. The wheel itself is silent.
+Visitor: Now I hear it. What a difference a few steps make!
+Guide: If you like, I can wait while you record it.
+Visitor: Yes, please. Is that your recorder?
+Guide: This one is mine. Yours is still running.
+Visitor: Oh! Then we already have the sound.
+Guide: So we do. Let's listen to the beginning.
+

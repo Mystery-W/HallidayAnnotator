@@ -1,0 +1,17 @@
+{
+  "process_lexicon": {
+    "signal": ["F-005", "F-001"],
+    "take off": ["F-001"]
+  },
+  "lexical_relations": [
+    ["gauge", "dial", "P-008"]
+  ],
+  "cohesion_window": 12,
+  "token_rules": [
+    {
+      "code": "Q-028",
+      "pattern": [{"lemma": "thermal"}, {"lemma": "expansion"}],
+      "evidence": "The research project's glossary lists thermal expansion as a technical term."
+    }
+  ]
+}

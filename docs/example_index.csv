@@ -1,0 +1,44 @@
+﻿file,medium,interaction,register field,supplied tone groups,profile,characters
+01_fog_report.txt,written,monologic,greenhouse condensation,0,01_fog_report.json,540
+02_valve_lesson.txt,spoken,dialogic,measuring air pressure,0,02_valve_lesson.json,492
+03_keepers_diary.txt,written,monologic,a winter crossing,0,03_keepers_diary.json,494
+04_readers_letters.txt,written,dialogic,library opening hours,0,04_readers_letters.json,559
+05_archive_protocol.txt,written,monologic,handling archive parcels,0,05_archive_protocol.json,514
+06_oral_history.txt,spoken,monologic,village memory,0,06_oral_history.json,504
+07_hall_minutes.txt,written,monologic,maintenance meeting,0,07_hall_minutes.json,532
+08_soundwalk.txt,spoken,dialogic,a guided sound walk,0,08_soundwalk.json,466
+09_editorial.txt,written,monologic,public bus service,0,09_editorial.json,541
+10_museum_pitch.txt,spoken,monologic,clock exhibit,0,10_museum_pitch.json,485
+11_workshop.txt,spoken,dialogic,repairing two doors,0,11_workshop.json,411
+12_field_notes.txt,written,monologic,pool survey,0,12_field_notes.json,479
+13_stage.txt,written,dialogic,a garden promise,0,13_stage.json,416
+14_repair_log.txt,written,monologic,motor repair,0,14_repair_log.json,533
+15_inventory.txt,written,monologic,collection inventory,0,15_inventory.json,539
+16_river_broadcast.txt,spoken,monologic,night crossing,0,16_river_broadcast.json,489
+17_lab_argument.txt,written,monologic,pressure loss,0,17_lab_argument.json,539
+18_itinerary.txt,written,monologic,ridge route,0,18_itinerary.json,481
+19_editor_chat.txt,written,dialogic,editing a news item,0,19_editor_chat.json,525
+20_oath.txt,spoken,dialogic,custody of a map,0,20_oath.json,434
+21_weather.txt,written,monologic,lighting a tower,0,21_weather.json,425
+22_policy_hearing.txt,spoken,dialogic,licensing hearing,0,22_policy_hearing.json,511
+23_cartographer.txt,written,monologic,river survey and bridge siting,0,23_cartographer.json,497
+24_reading_demo.txt,spoken,dialogic,performance and information focus,2,24_reading_demo.json,408
+25_forgers_statement.txt,written,monologic,recollections of learning clock repair,0,25_forgers_statement.json,1226
+26_river_inquiry.txt,spoken,dialogic,public inquiry at the river,0,26_river_inquiry.json,895
+27_archivists_account.txt,written,monologic,reopening a local archive,0,27_archivists_account.json,1699
+28_chamber_explanation.txt,written,monologic,pressure and seal failure,0,28_chamber_explanation.json,1111
+29_tomorrows_rehearsal.txt,spoken,dialogic,future viewpoints in a rehearsal,0,29_tomorrows_rehearsal.json,1437
+30_todays_rehearsal.txt,spoken,dialogic,present viewpoints in a rehearsal,0,30_todays_rehearsal.json,1240
+31_yesterdays_rehearsal.txt,spoken,dialogic,past viewpoints in a rehearsal,0,31_yesterdays_rehearsal.json,1271
+32_review_of_the_decision.txt,spoken,dialogic,evaluation of a boat's condition,0,32_review_of_the_decision.json,1701
+33_voice_coach.txt,spoken,dialogic,performance of alternative intonation patterns,15,33_voice_coach.json,1263
+34_lens_archive.txt,spoken,dialogic,preparing a family lens collection for exhibition,0,34_lens_archive.json,658
+35_foundry_report.txt,written,monologic,,0,,927
+36_market_morning.txt,spoken,dialogic,,0,,828
+37_rescue_log.txt,written,monologic,,0,,893
+38_hearing.txt,spoken,dialogic,,0,,986
+39_guesthouse_instructions.txt,written,monologic,,0,,746
+40_pond_supervisor.txt,spoken,monologic,supervising a pond inspection,0,40_pond_supervisor.json,1430
+41_departure_minutes.txt,written,dialogic,minutes of arrangements for a boat departure,0,41_departure_minutes.json,860
+42_crossing_rehearsal.txt,spoken,dialogic,theatre rehearsal of tone sequences,6,42_crossing_rehearsal.json,454
+45_glossary_meeting.txt,spoken,dialogic,thermal expansion and terminology,0,45_glossary_meeting.json,821

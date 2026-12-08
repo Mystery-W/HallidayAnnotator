@@ -1,0 +1,15 @@
+Tutor: Anna packed the lantern. Who packed it?
+Tess: Anna packed the lantern.
+Tutor: Now listen to a different question. What did Anna pack?
+Tess: Anna packed the lantern.
+Tutor: Has it arrived?
+Tess: Has it arrived?
+Tutor: Which parcel?
+Tess: Which parcel?
+Tutor: Open the box.
+Tess: Open the box.
+Tutor: Come inside.
+Tess: Come inside.
+Tutor: We have finished for today.
+Tess: We have finished for today.
+

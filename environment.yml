@@ -1,0 +1,8 @@
+name: halliday-ifg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - spacy==3.8.2

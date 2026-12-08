@@ -1,0 +1,31 @@
+Coach: Imagine a keeper holding a key. The first line simply reports its location.
+Actor: The key is upstairs.
+Coach: Now give the same report with a reservation.
+Actor: The key is upstairs.
+Coach: The inspector doubts you. Insist on the location.
+Actor: The key is upstairs.
+Coach: Try the location as a tentative suggestion.
+Actor: The key is upstairs.
+Coach: Protest when the inspector sends everyone outside.
+Actor: The key is upstairs.
+Coach: Find the person responsible.
+Actor: Who moved the key?
+Coach: Ask it again more cautiously.
+Actor: Who moved the key?
+Coach: You missed the name. Echo the question back with the wh-word prominent.
+Actor: Who moved the key?
+Coach: Now check whether the keeper has it.
+Actor: Did you take the key?
+Coach: Demand an answer.
+Actor: Did you take the key?
+Coach: Tell the keeper what to do.
+Actor: Put the key here.
+Coach: Invite her to put it down.
+Actor: Put the key here.
+Coach: Insist on the positive polarity of the request.
+Actor: Do put the key here.
+Coach: Plead with her once more.
+Actor: Please put the key here.
+Coach: End with a rising-falling movement and a second low rise on the last group.
+Actor: We found the key.
+Coach: Good. Tomorrow we will record these readings and compare the sound with the score.

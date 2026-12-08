@@ -1,0 +1,255 @@
+"use strict";
+// The diagram is a projection of the engine JSON. All offsets are Unicode code points.
+const $=id=>document.getElementById(id);
+const layers=[
+  ["rank","级阶与结构",["A"]],["group","词与词组",["J","JT","M"]],
+  ["experience","经验与作格",["F","G","H","I"]],["exchange","语气与评价",["D","E"]],
+  ["theme","主位与信息",["C"]],["logic","复合与投射",["K","L"]],
+  ["cohesion","语篇衔接",["N","O","P"]],["semantics","语义、语境与韵律",["B","Q","R"]]
+];
+const familyLayer=new Map(layers.flatMap(([id,,fs])=>fs.map(f=>[f,id])));
+const layerNames=Object.fromEntries(layers.map(([id,name])=>[id,name]));
+const colors={研读:["#fbecd6","#805323"],复合体:["#e4eaf7","#435986"],小句:["#e7eaf5","#4c567c"],词组:["#e8ecf1","#4f6178"],exchange:["#f0e7f3","#704f79"],theme:["#f4edd9","#786027"],logic:["#e6eaf7","#475c89"],cohesion:["#e9ecd9","#546834"]};
+const statuses={candidate:"候选",inferred:"规则推断",observed:"观察记录",undetermined:"未定"};
+const groupNames={nominal_group:"名词组",prepositional_phrase:"介词短语",preposition_group:"介词组",verbal_group_core:"动词组核心",conjunction_group:"连词组",adverbial_group:"副词组"};
+const extraKeys=new Set(["token_rules","process_lexicon","lexical_relations","register","prosody","review","source_sha256"]);
+const size=36;
+let setup, result, cps=[], activeLayers=new Set(), index, pageIndex=0, visibleItems=[],downloadURL,editVersion=0;
+function elem(tag,txt){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;return x;}
+function button(txt,fn,cls){const b=elem("button",txt);b.type="button";b.onclick=fn;if(cls)b.className=cls;return b;}
+function opt(value,label){const o=elem("option",label);o.value=value;return o;}
+function surface(spans){
+  // Render consecutive members with their original whitespace. An ellipsis marks an actual omission.
+  let previous=null,out="";
+  for(const [a,b] of spans){
+    if(previous!==null){const gap=a>=previous?cps.slice(previous,a).join(""):null;out+=gap!==null&&!gap.trim()?gap:" … ";}
+    out+=cps.slice(a,b).join("");previous=b;
+  }
+  return out;
+}
+function error(msg){$("error").textContent=msg;$("error").hidden=!msg;}
+function showRaw(parent,obj){const d=elem("details");d.append(elem("summary","原始记录"),elem("pre",JSON.stringify(obj,null,2)));parent.append(d);}
+function codeFamily(code){return code?.split("-")[0];}
+function spans(row){return row.segments?.length?row.segments:[[row.start,row.end]];}
+function putMap(map,k,value){if(!map.has(k))map.set(k,[]);map.get(k).push(value);}
+function endpoint(r,key){
+  // Some thematic relations identify a clause but carry no more precise lexical anchor.
+  return r[key+"_span"]?[r[key+"_span"]]:(index.units.get(r[key])?.segments??[]);
+}
+function hit(a,b){return a[0]<b[1]&&b[0]<a[1];}
+function isCore(a){
+  return /^(F-00[1-6]|[GH]-\d+|I-00[12]|C-00[123679]|D-0(12|13|19|22|23|24|29)|E-\d+|J-010)$/.test(a.code)
+    || Boolean(a.reviewer||a.origin==="user_rule")
+    || result.configuration.token_rules.some(r=>r.code===a.code&&r.evidence===a.evidence)
+    || result.configuration.review.some(r=>r.code===a.code&&r.evidence===a.evidence);
+}
+function addLesson(items,s){
+  if(!$("reading").checked||result.text!==setup.lesson.text)return;
+  for(const n of setup.lesson.notes){
+    const i=result.text.indexOf(n.quote);
+    if(i<0)continue;
+    const start=Array.from(result.text.slice(0,i)).length, range=[start,start+Array.from(n.quote).length];
+    if(hit(range,[s.start,s.end]))items.push({track:"研读",label:n.label,ranges:[range],evidence:n.note,status:"本例的语境解读",raw:n});
+  }
+}
+function makeIndex(){
+  const units=new Map(result.units.map(u=>[u.id,u])), relations=new Map(),complexes=new Map(),figures=new Map();
+  for(const r of result.relations){for(const id of new Set([r.source,r.target]))putMap(relations,id,r);}
+  for(const cx of result.clause_complexes??[]){for(const id of cx.unit_ids)putMap(complexes,id,cx);}
+  for(const f of result.realization_network?.figures??[])figures.set(f.clause,f);
+  return {units,relations,complexes,figures};
+}
+function gather(s){
+  const items=[],tokens=new Map(),relations=new Set(),complexes=new Set(),all=$("density").value==="all";
+  const add=(track,label,ranges,raw,more={})=>items.push({track,label,ranges,raw,status:statuses[raw.status]??"结构记录",...more});
+  addLesson(items,s);
+  for(const a of result.annotations){
+    const track=familyLayer.get(codeFamily(a.code));
+    const localized=a.start>0||a.end<result.end||a.origin==="supplied_annotation"||track==="semantics"&&a.code.startsWith("R-");
+    if(localized&&activeLayers.has(track)&&hit([a.start,a.end],[s.start,s.end])&&(all||isCore(a)||a.status==="observed")){
+      add(track,a.zh,spans(a),a,{code:a.code,evidence:a.evidence});
+    }
+  }
+  for(const id of s.clause_ids){
+    const u=index.units.get(id);if(!u)continue;
+    for(const t of u.tokens)tokens.set(t.start,t);
+    if(activeLayers.has("rank"))add("小句",id+" · 小句",spans(u),{id,segments:u.segments,rank_status:u.rank_status,parent_clause_id:u.parent_clause_id},
+      {status:"级阶候选",evidence:"直接归属的文本片段按原文位置排列。"});
+    if(activeLayers.has("group"))for(const g of u.groups){
+      const starts=new Set(g.word_starts);
+      const parts=u.tokens.filter(t=>starts.has(t.start)).map(t=>[t.start,t.end]);
+      add("词组",groupNames[g.kind]??g.kind,parts,g);
+    }
+    for(const a of u.annotations){
+      const track=familyLayer.get(codeFamily(a.code));
+      if(activeLayers.has(track)&&(all||isCore(a)))add(track,a.zh,spans(a),a,{code:a.code,evidence:a.evidence});
+    }
+    for(const r of index.relations.get(id)??[])relations.add(r);
+    for(const cx of index.complexes.get(id)??[])complexes.add(cx);
+    const f=index.figures.get(id);
+    if(f&&activeLayers.has("semantics")&&all)add("semantics","语义配置 "+id,f.segments,f,{code:f.code});
+  }
+  for(const cx of complexes)if(activeLayers.has("logic")||activeLayers.has("rank")){
+    const parts=cx.unit_ids.flatMap(id=>index.units.get(id)?.segments??[]).sort((a,b)=>a[0]-b[0]);
+    add("复合体",cx.id+" · "+cx.unit_ids.join(" + "),parts,cx,{code:cx.code,evidence:"复合体成员按同一记录编号关联。"});
+  }
+  for(const r of relations){
+    const codes=[r.code,...Object.values(r.axis_codes??{})];
+    const matched=codes.find(c=>activeLayers.has(familyLayer.get(codeFamily(c))));if(!matched)continue;
+    const track=familyLayer.get(codeFamily(matched)),label=setup.catalogue[matched]?.zh??r.zh;
+    for(const [key,name] of [["source","源"],["target","目标"]]){
+      const parts=endpoint(r,key);if(!parts.some(part=>hit(part,[s.start,s.end])))continue;
+      const scope=r[key+"_span"]?"":"（本端仅定位到小句）";
+      add(track,r.id+" "+name+" · "+label,parts,r,{code:matched,evidence:r.evidence+" "+scope,link:r});
+    }
+  }
+  return {items,tokens:[...tokens.values()].sort((a,b)=>a.start-b.start)};
+}
+function highlighted(s,ranges){
+  const p=$("original");p.replaceChildren();let pos=s.start;
+  const sorted=ranges.map(([a,b])=>[Math.max(s.start,a),Math.min(s.end,b)]).filter(([a,b])=>a<b).sort((a,b)=>a[0]-b[0]);
+  for(const [a,b] of sorted){if(b<=pos)continue;p.append(surface([[pos,Math.max(pos,a)]]),elem("mark",surface([[Math.max(pos,a),b]])));pos=b;}
+  p.append(surface([[pos,s.end]]));
+}
+function inspect(item){
+  const pane=$("inspect"),s=result.sentences[Number($("sentence").value)];pane.replaceChildren();
+  for(const b of $("chart").querySelectorAll(".band"))b.setAttribute("aria-pressed",String(visibleItems[Number(b.dataset.key)]===item));
+  const ranges=item?.ranges??[];highlighted(s,ranges);
+  for(const b of $("chart").querySelectorAll(".word"))b.classList.toggle("active",ranges.some(r=>hit(r,[+b.dataset.start,+b.dataset.end])));
+  if(!item){pane.append("点击词查看它承载的标注，或点击色带查看原文范围、证据和状态。");return;}
+  pane.append(elem("strong",item.label+"　"),elem("small",[item.code,item.status].filter(Boolean).join(" · ")));
+  const quote=elem("p","“"+surface(ranges)+"”");quote.lang="en";pane.append(quote);
+  if(item.evidence)pane.append(elem("p",item.evidence));
+  if(item.link){const r=item.link;
+    pane.append(elem("p",r.source+" “"+surface(endpoint(r,"source"))+"” → "+r.target+" “"+surface(endpoint(r,"target"))+"”"));
+    for(const id of new Set([r.source,r.target])){const u=index.units.get(id);if(!u||u.sentence_id===s.id)continue;
+      pane.append(button("转到 "+u.sentence_id,()=>goTo(result.sentences.findIndex(z=>z.id===u.sentence_id)),"wordchoice"));}
+  }
+  if(item.token){
+    const others=visibleItems.filter(x=>x.ranges.some(r=>hit(r,ranges[0])));
+    for(const other of others)pane.append(button((other.code?other.code+" ":"")+other.label,()=>inspect(other),"wordchoice"));
+  }
+  pane.append(elem("small","全文字符区间 "+ranges.map(([a,b])=>"["+a+", "+b+")").join(" ∪ ")));
+  if(item.raw)showRaw(pane,item.raw);
+}
+// Map a discontinuous record to contiguous runs of visible token columns. A gap never gets its label.
+function runsFor(item,ts){
+  const groups=[];let run=null;
+  for(let i=0;i<ts.length;i++){const t=ts[i];if(item.ranges.some(r=>hit(r,[t.start,t.end]))){
+    if(run&&run[1]===i)run[1]=i+1;else{run=[i,i+1];groups.push(run);}
+  }}
+  return groups;
+}
+function draw(){
+  const s=result.sentences[+$("sentence").value];if(!s)return;
+  const {items,tokens}=gather(s),pages=Math.max(1,Math.ceil(tokens.length/size));
+  pageIndex=Math.min(pageIndex,pages-1);
+  const ts=tokens.slice(pageIndex*size,(pageIndex+1)*size),t=$("chart");t.replaceChildren();t.parentElement.scrollTo(0,0);
+  const columns=elem("colgroup");const col=w=>{const c=elem("col");c.style.width=w+"px";columns.append(c);return w;};
+  let width=col(innerWidth<680?76:102);
+  for(const token of ts)width+=col(Math.max(66,Math.min(235,token.text.length*10+28)));
+  t.style.width=width+"px";t.append(elem("caption",s.id+" 词与多层标注横向对齐图"),columns);
+  const hr=t.createTHead().insertRow(),corner=elem("th","层次 / 词");corner.scope="col";hr.append(corner);
+  for(const token of ts){const h=elem("th");h.scope="col";const word=button(token.text,()=>inspect({label:token.text,
+    ranges:[[token.start,token.end]],token:true,status:token.pos+" · "+token.dep,raw:token,evidence:"当前视图中覆盖该词的标注"}),"word");
+    word.lang="en";word.dataset.start=token.start;word.dataset.end=token.end;h.append(word);hr.append(h);}
+  const tb=t.createTBody(),tracks=new Map();
+  visibleItems=[];
+  for(const item of items){const runs=runsFor(item,ts);if(!runs.length)continue;
+    const k=visibleItems.push(item)-1;for(const [a,b] of runs)putMap(tracks,item.track,{a,b,item,k});}
+  const order=["研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
+  for(const track of order){
+    const bars=tracks.get(track);if(!bars)continue;
+    const lanes=[];
+    for(const bar of bars.sort((x,y)=>x.a-y.a||y.b-x.b)){
+      let lane=lanes.find(row=>row[row.length-1].b<=bar.a);
+      if(!lane){lane=[];lanes.push(lane);}lane.push(bar);
+    }
+    for(const [i,lane] of lanes.entries()){
+      const tr=tb.insertRow(),h=elem("th",(layerNames[track]??track)+(lanes.length>1?" "+(i+1):""));h.scope="row";tr.append(h);
+      let pos=0;const gap=n=>{if(n>0)tr.insertCell().colSpan=n;};
+      for(const {a,b,item,k} of lane){gap(a-pos);const td=tr.insertCell();td.colSpan=b-a;
+        const label=button(item.label,()=>inspect(item),"band");label.dataset.key=k;
+        label.title=[item.label,item.code,surface(item.ranges)].filter(Boolean).join(" · ");
+        label.setAttribute("aria-label",label.title);label.setAttribute("aria-pressed","false");
+        const [bg,fg]=colors[track]??["#e6f0e9","#2e6254"];label.style.setProperty("--bg",bg);label.style.setProperty("--fg",fg);
+        td.append(label);pos=b;}gap(ts.length-pos);
+    }
+  }
+  inspect(null);
+  const hint=$("hint");hint.replaceChildren();
+  if(pages>1){
+    const p=button("← 上一段词列",()=>{pageIndex--;draw();}),n=button("下一段词列 →",()=>{pageIndex++;draw();});
+    p.disabled=pageIndex===0;n.disabled=pageIndex+1===pages;hint.append(p,"　词列 "+(1+pageIndex*size)+"–"+Math.min(tokens.length,(pageIndex+1)*size)+" / "+tokens.length+"　",n,"　");
+  }
+  hint.append(visibleItems.length+" 条可见记录。色带跨过的词列对应原文范围；同一记录的分离片段可分别点击。");
+  syncPan();
+}
+function syncPan(){
+  const box=$("chart").parentElement;
+  $("panTools").hidden=box.scrollWidth<=box.clientWidth+1;
+  $("panLeft").disabled=box.scrollLeft<1;
+  $("panRight").disabled=box.scrollLeft+box.clientWidth>=box.scrollWidth-1;
+}
+function goTo(i){
+  if(i<0||i>=result.sentences.length)return;$("sentence").value=String(i);pageIndex=0;
+  $("prev").disabled=i===0;$("next").disabled=i===result.sentences.length-1;draw();
+}
+function present(d,ids){
+  result=d;activeLayers=new Set(ids);cps=Array.from(d.text);index=makeIndex();$("results").hidden=false;
+  $("readingLabel").hidden=d.text!==setup.lesson.text;
+  $("counts").textContent=d.summary.sentences+" 个书写句 · "+d.summary.clause_candidates+" 个小句候选 · "+d.summary.relations+" 条关系";
+  const options=document.createDocumentFragment();
+  d.sentences.forEach((s,i)=>options.append(opt(i,(i+1)+" / "+d.sentences.length+"　"+surface([[s.start,Math.min(s.end,s.start+32)]]))));
+  $("sentence").replaceChildren(options);
+  const extra=$("document");extra.replaceChildren();
+  for(const a of d.annotations){const x=elem("p",a.code+" · "+a.zh+"　"+(statuses[a.status]??a.status)+"　"+(a.value??a.evidence));x.className="docitem";extra.append(x);}
+  if(d.discourse_metrics)showRaw(extra,d.discourse_metrics);
+  for(const w of d.warnings)extra.append(elem("p",w.type==="prosody_unobserved"?"没有提供语调观察，调核与调型留待音频或外部标注。":(w.reason??JSON.stringify(w))));
+  if(d.sentences.length)goTo(0);else{$("chart").replaceChildren();$("inspect").textContent="没有可定位的句子。";$("original").textContent=d.text;$("prev").disabled=$("next").disabled=true;$("hint").textContent="";}
+  if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=null;
+}
+function config(ids){
+  const raw=$("custom").value.trim(),custom=raw?JSON.parse(raw):{};
+  if(!custom||typeof custom!=="object"||Array.isArray(custom)||Object.keys(custom).some(k=>!extraKeys.has(k)))throw Error("请检查自定义参数。层次、回看窗口和状态请使用相应控件指定。");
+  return {...custom,systems:layers.filter(([id])=>ids.includes(id)).flatMap(x=>x[2]),
+    statuses:$("status").value?[$("status").value]:[],speaker_labels:$("speakers").checked,
+    cohesion_window:Number($("window").value),pronunciations:ids.includes("group")};
+}
+async function run(){
+  error("");const source=$("source").value,version=editVersion;
+  const ids=[...$("layers").querySelectorAll("input:checked")].map(c=>c.value);
+  if(!source.trim()||!ids.length){error("请输入原文，并至少选择一个分析层次。");return;}
+  let cfg;try{cfg=config(ids);}catch(e){error(e.message);return;}
+  // Empty family filter means all families to the engine and preserves its complete supplementary outputs.
+  if(ids.length===layers.length)cfg.systems=[];
+  $("submit").disabled=true;$("progress").textContent="本机正在分析…";$("editor").setAttribute("aria-busy","true");
+  try{const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:source,config:cfg})});
+    const d=await r.json();if(!r.ok)throw Error(d.error??"请求失败");present(d,ids);
+    $("progress").textContent=editVersion===version?"分析完成":"分析完成，当前输入或参数已更改";
+  }catch(e){error(e.message);$("progress").textContent=result?"分析失败，下方保留上次结果":"分析失败";}
+  finally{$("submit").disabled=false;$("editor").removeAttribute("aria-busy");}
+}
+async function init(){
+  for(const [id,name] of layers){const label=elem("label"),c=elem("input");c.type="checkbox";c.checked=true;c.value=id;label.append(c,name);$("layers").append(label);}
+  $("editor").onsubmit=e=>{e.preventDefault();if(!$("submit").disabled)run();};
+  $("editor").oninput=()=>{editVersion++;if(result)$("progress").textContent="输入或参数已修改，运行后更新结果";};
+  $("sample").onchange=()=>{if(setup){$("source").value=setup.examples[$("sample").value];$("progress").textContent="已载入例文，可调整参数后运行";}};
+  $("dictionary").onclick=()=>{if($("custom").value.trim()&&!confirm("用评价词规则示例替换编辑框中的配置？"))return;
+    $("custom").value=JSON.stringify({token_rules:[{code:"J-010",pattern:[{lemma:"despicable",pos:"ADJ"}],evidence:"自定义词典将 despicable 列为人际修饰语候选。"}]},null,2);
+    editVersion++;$("progress").textContent="已填入规则，运行后生效";};
+  $("sentence").onchange=()=>goTo(+$("sentence").value);
+  $("prev").onclick=()=>goTo(+$("sentence").value-1);$("next").onclick=()=>goTo(+$("sentence").value+1);
+  $("density").onchange=$("reading").onchange=()=>draw();
+  const scroll=$("chart").parentElement;
+  scroll.onscroll=syncPan;window.addEventListener("resize",syncPan);
+  for(const [id,direction] of [["panLeft",-1],["panRight",1]])$(id).onclick=()=>scroll.scrollBy({left:direction*Math.max(120,scroll.clientWidth-115)});
+  $("download").onclick=()=>{if(!downloadURL)downloadURL=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:"application/json"}));
+    const a=elem("a");a.href=downloadURL;a.download="halliday-analysis.json";a.click();};
+  try{const r=await fetch("/api/setup");if(!r.ok)throw Error("无法获取本地目录");setup=await r.json();
+    const key=location.hash.slice(1);$("sample").value=Object.hasOwn(setup.examples,key)?key:"apology";
+    $("source").value=setup.examples[$("sample").value];await run();
+  }catch(e){error(e.message);$("progress").textContent="请检查本地服务后刷新。";}
+}
+init();
+

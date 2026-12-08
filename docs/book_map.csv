@@ -1,0 +1,74 @@
+﻿小节,原书标题,起始印刷页,起始PDF页,代码表,实现和证据边界
+1.1,Text and grammar,3,22,"A,B,R",以整篇文本为实例，保留不可变原文和分层跨度
+1.2,Phonology and grammar,11,30,"A,B,R",词典音段和词重音供比较，调群、调核和调型可读入另行采集的证据
+1.3,Basic concepts for the study of language,20,39,"A,B,R",层次、级阶、元功能、实例化与精密度分别建模，见框架坐标
+1.4,"Context, language and other semiotic systems",31,50,"A,B,R",支持语场、语旨、语式元数据，词汇线索给出活动候选
+1.5,The location of grammar in language; the role of the corpus,48,67,"A,B,R",提供按状态分层的语料计数；领域和语域的代表性须由抽样设计建立
+1.6,"Theory, description and analysis",54,73,"A,B,R",保留书籍术语、代码本操作化、程序判断各自来源
+2.1,Towards a grammatical analysis,58,77,"A,B,C,D,F,G",词类、人称数、集合或分配意义、成分组合可同时观察
+2.2,The lexicogrammar cline,64,83,"A,B,C,D,F,G",词元语义先验、构式、补语和参与者共同约束过程类型
+2.3,Grammaticalization,67,86,"A,B,C,D,F,G",语法化作为理论关系；历时演变需另有跨时期材料
+2.4,Grammar and the corpus,69,88,"A,B,C,D,F,G",可批量生成分层结果，词表覆盖率单独在 EWT 核查
+2.5,Classes and functions,74,93,"A,B,C,D,F,G",每词保留类别与依存，每个功能跨度归属相应系统
+2.6,"Subject, Actor, Theme",76,95,"A,B,C,D,F,G",以 A-019 和平行视图比较同一成分的 Subject、Actor、Theme
+2.7,Three lines of meaning in the clause,82,101,"A,B,C,D,F,G",经验、人际和语篇分析并存，逻辑关系另建边
+3.1,Theme and Rheme,88,107,"C,R",定位小句起始至首个经验成分，并标出述位范围
+3.2,Group/phrase complexes as Theme; thematic equatives,92,111,"C,R",对复合主位、what 型主位等同式给出构式候选
+3.3,Theme and mood,97,116,"C,R",依语气计算陈述、疑问、祈使等典型主位
+3.4,"Textual, interpersonal and topical Themes",105,124,"C,R",主位复合体内分别定位语篇、人际和话题成分
+3.5,The information unit: Given + New,114,133,"C,R",按提供的调群和已知/新信息边界登记，可保留不确定
+3.6,Given + New and Theme + Rheme,119,138,"C,R",跨信息单位回查文字主位及其与调核的错位
+3.7,Predicated Themes,122,141,"C,R",给出 it-cleft 等突显结构的候选跨度
+3.8,"Theme in bound, minor and elliptical clauses",125,144,"C,R",处理依赖小句、非限定式、省略及 minor 小句；残片解释依赖上下文
+3.9,Thematic interpretation of a text,128,147,"C,R",追踪相邻主位的词汇复现；篇章组织的整体解释仍需研究者判断
+4.1,The nature of dialogue,134,153,"D,E,R",根据语气、说话者和后续话轮区分命题/提议、问答、给予与索取
+4.2,The Mood element,139,158,"D,E,R",标出 Subject/Finite、融合形式和问尾候选
+4.3,Other elements of Mood structure,151,170,"D,E,R",区分 Predicator、Complement、不同类型的 Adjunct，容许不连续
+4.4,Mood as system; further options,160,179,"D,E,R",处理语气类型、极性和典型 KEY；实际调型从外部得到
+4.5,POLARITY and MODAL ASSESSMENT (including modality),172,191,"D,E,R",模态类型、量值、作用域及评论附加语保留可竞争读法
+4.6,Absence of elements of the modal structure,193,212,"D,E,R",借助前后话轮识别残留的 Mood 或 Residue
+4.7,Clause as Subject,197,216,"D,E,R",识别嵌入小句作主语和 anticipatory it
+4.8,Texts,200,219,"D,E,R",用完整访谈与讨论测试跨话轮选择；原书示例分析可在验证报告核对
+5.1,Modelling experience of change,211,230,"F,G,H,I",配置过程、参与者和环境，连接构式线索与动词词典
+5.2,Material clauses: processes of doing-&-happening,224,243,"F,G,H,I",细化物质过程、影响及变化结果
+5.3,Mental clauses: processes of sensing,245,264,"F,G,H,I",区分感知、情感、意愿、认知及其方向、现象类型
+5.4,Relational clauses: processes of being & having,259,278,"F,G,H,I",归属和识别与内涵、环境、领属构成交叉选择
+5.5,Other process types; summary of process types,300,319,"F,G,H,I",言语、行为、存在的边界依靠过程配置和候选
+5.6,Circumstantial elements,310,329,"F,G,H,I",环境分类型，介词性实现也可能是参与者
+5.7,Transitivity and voice: another interpretation,332,351,"F,G,H,I",及物与作格角色并行，区分 Middle、Effective 及不同语态
+5.8,Text illustrations,356,375,"F,G,H,I",贯穿整篇的经验分析，可复查跨句争议和词表覆盖范围
+6.1,Groups and phrases,361,380,"J,JT",词组/短语与小句分层，保留词类和有序跨度
+6.2,Nominal group,364,383,"J,JT",识别指示、数词、修饰、Thing、Head、Qualifier 与部分逻辑修饰
+6.3,Verbal group,396,415,"J,JT",动词组内区分操作词、事件、语态、连续时态及非限定形式
+6.4,"Adverbial group, conjunction group, preposition group",419,438,"J,JT",副词组、连词组和介词组的可观察形式分别定位
+6.5,Prepositional phrase,424,443,"J,JT",介词短语可承担环境或经验参与者等不同功能
+6.6,Word classes and group functions,426,445,"J,JT",保留词类与词组功能，允许同一词跨层承担多项功能
+7.1,The notion of ‘clause complex’,428,447,"K,L",从依存结构提出小句联结与复合体，另存嵌入宿主
+7.2,Types of relationship between clauses,438,457,"K,L",taxis 与逻辑语义关系在同一条边独立编码
+7.3,Taxis: parataxis and hypotaxis,451,470,"K,L",主次地位、并列和主从标在有方向的结构边
+7.4,"Elaborating, extending, enhancing: three kinds of expansion",460,479,"K,L",详述、延伸、增强及其词汇/句法信号
+7.5,"Reports, ideas and facts: three kinds of projection",508,527,"K,L",区分言辞、思想、引述、转述与嵌入的事实
+7.6,The clause complex as textual domain,549,568,"K,L",嵌套结构边记录依赖及篇章范围，远距离附着是误差来源
+7.7,Clause complex and tone,553,572,"K,L",可对照有来源的调群跨度与小句关系，文字不生成实测韵律
+7.8,Texts,555,574,"K,L",使用书面、口语与回顾片段检查多小句叙述
+8.1,Overview of complexing at group/phrase rank,557,576,M,组级关系与小句 nexus 位于不同层
+8.2,Parataxis: groups and phrases,560,579,M,词组并列、同位及其语义关系
+8.3,Hypotaxis: nominal group,564,583,M,名词组层的补述、修饰或级阶歧义保留候选
+8.4,Hypotaxis: adverbial group/prepositional phrase,565,584,M,副词和介词短语间的补充及限定
+8.5,"Hypotaxis: verbal group, expansion (1): general",567,586,M,动词组的相位、尝试、结果、可能性按补语构式分析
+8.6,"Hypotaxis: verbal group, expansion (2): passives",575,594,M,被动、语态与组复合的解释需要联合考察
+8.7,"Hypotaxis: verbal group, expansion (3): causative",578,597,M,使役等级、发起者与受作用过程保留独立角色
+8.8,"Hypotaxis: verbal group, projection",584,603,M,意愿、打算、期待等引发的组级投射与小句投射竞争
+8.9,"Logical organization: complexes at clause and group/phrase structure, and groups",588,607,M,按级阶区分组复合、小句联结和嵌入，登记替代分析
+9.1,The concept of text; logogenetic patterns,593,612,"N,O,P",跟踪语篇展开中的主位、复现和指向
+9.2,The lexicogrammatical resources of COHESION,603,622,"N,O,P",以关系、词汇链和消息范围组织衔接
+9.3,CONJUNCTION,609,628,"N,O,P",连接标记的关系类型、内部或外部取向均可复查
+9.4,REFERENCE,623,642,"N,O,P",照应保留方向、两端、范围和不确定候选，现场外指依赖额外证据
+9.5,ELLIPSIS and SUBSTITUTION,635,654,"N,O,P",识别多个级阶上的省略和替代，链接可能的恢复来源
+9.6,LEXICAL COHESION,642,661,"N,O,P",基于复现、WordNet、共现统计和可定制词汇对建立候选关系
+9.7,The creation of texture,650,669,"N,O,P",按边和链呈现语篇纹理，不能从衔接次数推出连贯质量
+10.1,Lexicogrammar and semantics,659,678,Q,语义 figure、element、sequence 与措辞通过可追踪标识对照
+10.2,Semantic domains,666,685,Q,横向比较扩展、投射在不同级阶的实现
+10.3,MODALITY,686,705,Q,情态取向和量值并行记录，系统缺位作为元约束
+10.4,Interpersonal metaphor: metaphors of mood,698,717,Q,以语法语气与言语功能的错位提出人际隐喻候选
+10.5,Ideational metaphors,707,726,Q,识别降阶、名词化、因果谓词等，记录有文本依据的一致式重构与未表达成分

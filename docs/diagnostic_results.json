@@ -1,0 +1,294 @@
+{
+ "method": "Individually authored diagnostic expectations; partial assertions, not a gold corpus or an accuracy estimate.",
+ "passed": 41,
+ "checks": 41,
+ "details": [
+  {
+   "probe": "material-passive",
+   "code": "G-002",
+   "scope": "the parcels",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "material-passive",
+   "code": "D-012",
+   "scope": "the parcels",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "material-passive",
+   "code": "G-001",
+   "scope": "Noor",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "material-passive",
+   "code": "C-013",
+   "scope": "At the depot",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "material-passive",
+   "code": "G-001",
+   "scope": "the parcels",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "mental",
+   "code": "F-002",
+   "scope": "remember",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mental",
+   "code": "G-009",
+   "scope": "I",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mental2",
+   "code": "F-002",
+   "scope": "dislike",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mental2",
+   "code": "F-005",
+   "scope": "dislike",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "relational",
+   "code": "F-003",
+   "scope": "is",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "relational",
+   "code": "F-001",
+   "scope": "is",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "existential",
+   "code": "F-006",
+   "scope": "was",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "existential",
+   "code": "G-001",
+   "scope": "There",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "verbal",
+   "code": "F-005",
+   "scope": "said",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "verbal",
+   "code": "L-006",
+   "scope": "@edge",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mood",
+   "code": "D-023",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mood",
+   "code": "D-013",
+   "scope": "Could",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mood",
+   "code": "D-012",
+   "scope": "you",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "mood",
+   "code": "R-016",
+   "scope": "@any",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "imperative",
+   "code": "D-025",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "imperative",
+   "code": "F-001",
+   "scope": "Fold",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "theme-pass",
+   "code": "C-013",
+   "scope": "On the landing",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "theme-pass",
+   "code": "D-012",
+   "scope": "Lina",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "expansion",
+   "code": "K-028",
+   "scope": "@edge",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "expansion",
+   "code": "N-035",
+   "scope": "@edge",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "cohesion",
+   "code": "N-015",
+   "scope": "@edge",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "embedding",
+   "code": "K-034",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "embedding",
+   "code": "K-015",
+   "scope": "@edge",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "lexical",
+   "code": "P-001",
+   "scope": "@edge",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "tense",
+   "code": "JT-028",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "nominalization",
+   "code": "Q-023",
+   "scope": "expansion",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "spoken",
+   "code": "D-023",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "spoken",
+   "code": "O-015",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "spoken",
+   "code": "C-023",
+   "scope": "@any",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "wh",
+   "code": "D-024",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "wh",
+   "code": "D-025",
+   "scope": "@any",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "modal",
+   "code": "E-001",
+   "scope": "probably",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "ambiguity",
+   "code": "R-001",
+   "scope": "@any",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "ambiguity",
+   "code": "O-001",
+   "scope": "@edge",
+   "expected": false,
+   "passed": true
+  },
+  {
+   "probe": "retained-reference",
+   "code": "O-004",
+   "scope": "@any",
+   "expected": true,
+   "passed": true
+  },
+  {
+   "probe": "retained-reference",
+   "code": "C-023",
+   "scope": "@any",
+   "expected": false,
+   "passed": true
+  }
+ ]
+}
