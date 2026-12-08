@@ -22,14 +22,17 @@ TABLES = {
 "t10-8":[["主观隐式","寻找承担概率评估的操作词","She may arrive today."],["客观隐式","寻找概率附加语","She will probably arrive today."],["主观显式","定位说话者承担判断责任的小句","I think she has arrived."],["客观显式","定位独立表达概率的小句","It is likely that she has arrived."]],
 "t10-9":[["概率","同一命题在可能与确定之间分级","possibly → probably → certainly"],["通常性","比较不同场合出现的频度","sometimes → usually → always"],["义务","比较对行动的许可、期待和强制","allowed → supposed → required"],["意愿","比较行动者的愿意程度","willing → keen → determined"]]}
 MAP_SOURCES = {
-"overview":"t1-4 t2-7","speech":"t4-1 f4-1 f4-3 f4-10 f4-12 f4-13","mood":"f4-24 f4-13 f4-25 f4-26 t4-10",
+"overview":"t1-4 t2-7","speech":"t4-1 t4-2 f4-1 f4-3 f4-10 f4-12 f4-13","mood":"f4-24 f4-13 f4-25 f4-26 t4-10",
 "modality":"f4-23 f10-5 f10-7 t10-8 t10-9","comment":"f4-26 t4-10 t4-14","process":"f5-4 f5-46 t5-12",
-"agency":"f5-41 f5-46","theme":"f3-12 t3-2","groups":"f6-1 f6-19 t6-13 t6-15 t8-1","complex":"f7-3 f7-19 t7-17",
+"agency":"f5-41 f5-46","theme":"f3-12 t3-2","groups":"f6-1 f6-19 t6-13 t6-15 t8-1","complex":"f7-3 f7-19 t7-17 t7-12",
 "cohesion":"f9-2 f9-3 t9-5 t9-6 t9-8 t9-14 t9-17","metaphor":"f10-2 f10-5 f10-7 t10-8 t10-9","appraisal":""}
-MAP_SOURCES.update(moodadj="f4-25 t4-11 t4-12 t4-13",material="f5-10",mental="f5-16",relation="f5-17 t5-12",determination="f6-2",projection="f7-19 t7-17 t7-18",vgcomplex="f8-15 t8-1")
+MAP_SOURCES.update(moodadj="f4-25 t4-11 t4-12 t4-13",material="f5-10 t5-5",mental="f5-16",relation="f5-17 f5-22 t5-12",determination="f6-2 t6-3",projection="f7-19 t7-17 t7-18",vgcomplex="f8-15 t8-1")
 R_TESTS="定位调核并听取音高从核部向低处移动。|从调核听辨向较高音区的移动。|比较核后低平延续与小幅上扬。|在同一轮廓中依次记录下降和回升。|沿同一调核记录先升后降的转折。|定位前后两个突显音节，分别记录降与低平或低升。|定位前后两个突显音节，分别记录升降与低平或低升。|将陈述式与核部的无标记调型对读。|结合转折处和前后话轮，判断哪项断言附带保留。|定位重申同一断言的语段并听取调核。|核对陈述措辞怎样借语调向听者试探确认。|结合前一发言定位遭到抗议的内容，比较调型。|先定位待填的 WH 项，再记录其所在调群。|将试探的信息请求与同一问句的无标记读法对照。|定位重现前文的 WH 项并记录突显。|用录音对照是非问的未标记调型。|从话轮中辨认催促立即回答的位置并听核部变化。|固定祈使措辞，比较调型怎样体现命令。|观察邀请接受的行动并听取祈使措辞的调型。|定位请求中被突显的极性并结合核重音判断。|结合请求的重复、话轮与核部音高解释恳求读法。".split("|")
 # Explain the specific spans in these catalogue examples; all explanations are editorial.
 EXAMPLE_NOTES = {
+"F-029":"问句已给出红灯这个信号，回答确定其所指的指令。Token 同时是 Identified。",
+"F-030":"问句已给出停机指令，回答确定承载它的信号。同一句 The red light means stop 在这个话轮里编码；Value 同时是 Identified。",
+"J-005":"all 限定全体，a 表示部分且非选择；this 与 the 同属特指的指示性陈示路径，this 标示选择，the 标示非选择。",
 "C-001":"Well 接续话轮，perhaps 表示人际立场，this gas 是第一个经验成分。三者合起来构成多重主位，will expand 在述位中展开消息。",
 "C-003":"In the tube 给过程定位，并占据消息开头。这个环境既有经验功能，又在同一小句中充当话题主位。",
 "D-013":"expanded 一个词同时实现过去时的限定功能和 expand 的述谓功能。改写为 did expand 即可把两个功能位置显现出来。",

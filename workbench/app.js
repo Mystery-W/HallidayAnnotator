@@ -147,7 +147,8 @@ function inspect(item){
     const entry=setup.catalogue[item.code];
     pane.append(elem("p",readingAxis(item,setup.catalogue)+" ｜ "+entry.definition));
     const a=elem("a","查看体系位置与判据（"+item.code+"）");
-    a.href="/framework#"+encodeURIComponent(item.code);a.target="_blank";a.rel="noopener";pane.append(a);
+    const alt=(entry.other_paths||[]).indexOf(item.raw?.system_path);
+    a.href="/framework#"+encodeURIComponent(item.code)+(alt>=0?"?entry="+(alt+1):"");a.target="_blank";a.rel="noopener";pane.append(a);
   }
   const quote=elem("p","“"+surface(ranges)+"”");quote.lang="en";pane.append(quote);
   if(item.evidence)pane.append(elem("p",item.evidence));

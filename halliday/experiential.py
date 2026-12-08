@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from .common import add
+from .common import add, catalogue
 
 Token = dict[str, Any]
 DATA = Path(__file__).parent / "data"
@@ -439,7 +439,10 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
         clausal = [c for c in children if c.get("relation_hint") in {"ccomp", "xcomp"}]
         if clausal and v in {"regret", "resent", "notice", "forget", "remember", "realize"} and any(
                 any(lemma(t) == "that" for t in c["tokens"]) for c in clausal):
-            detail("F-021", "Factive embedding candidate; inspect presupposition in context.")
+            if subtype:
+                fact = f.mark("F-021", "Factive embedding candidate; inspect presupposition in context.", status="candidate")
+                if fact and subtype in {"F-014", "F-015"}:
+                    fact["system_path"] = catalogue()["F-021"]["other_paths"][0]
         elif clausal and subtype == "F-013" and any(
                 any(t.get("tag") in {"VBG", "VB"} for t in c["tokens"]) for c in clausal):
             detail("F-020", "Perception with an embedded activity candidate.")
@@ -449,8 +452,6 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
         prep = f.child(f.root, "prep")
         secondary = f.assigned(o)
         assigned = bool(s and o and secondary and (v in ASSIGN or v == "make"))
-        if assigned:
-            detail("F-031", "Explicit external assignment predicate with secondary complement.")
         # Definite NPs can also be attributes; do not treat definiteness as decisive.
         os = f.span(o)
         otext = f.text[slice(*os)].lower() if os else ""
@@ -465,7 +466,10 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
             dimension, column = "F-023", 1
         else:
             dimension, column = "F-022", 0
-        identifying = bool(v in REPRESENT or v in CAUSAL_REL or v in {"lead", "result"} or (assigned and v in ASSIGN)
+        if assigned and dimension == "F-022":
+            detail("F-031", "Intensive relation assigned by an external participant.")
+        identifying = bool(v in REPRESENT or v in CAUSAL_REL or v in {"lead", "result"} or (assigned and (v in ASSIGN or
+                           (secondary.get("pos") in NP_POS and lemma(secondary) in ROLES and v == "make")))
                            or (v == "be" and possessive)
                            or (v in BE and o and (o.get("pos") == "PROPN"
                                or (otext.startswith("the ") and stext.startswith(("the ", "this ", "that ", "which ", "who ")))
@@ -479,7 +483,7 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
         detail(matrix, "Intersection of " + dimension + " and " + mode + "; count once per selected delicacy.")
         if not identifying and o and dimension == "F-022":
             detail("F-027", "Entity or quality attribute: " + str(o.get("pos")))
-        if v in {"be", "become", "remain", "turn", "grow", "get"} and dimension == "F-022":
+        if matrix == "F-055" and v in {"be", "become", "remain", "turn", "grow", "get"}:
             detail("F-028", "Neutral relation." if v == "be" else "Phased relation.")
         return matrix
     elif p == BEHAVIOURAL:
@@ -614,7 +618,7 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
         assigned = f.assigned(o)
         small = next((c for c in children if c.get("relation_hint") in {"ccomp", "xcomp"}
                       and any(t["start"] == c["root_start"] and t.get("pos") == "ADJ" for t in c["tokens"])), None)
-        if v == "make" and small and actor:
+        if matrix == "F-055" and v == "make" and small and actor:
             f.role("G-018", actor, "Attributor in a complex causative adjectival construction.",
                    "I-002", provisional=True)
             f.mark("F-031", "Assigned quality is realized in a small clause.", status="candidate")
@@ -627,8 +631,8 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
             if not passive:
                 f.mark("I-007", "Operative realization of the external assignment.", status="candidate")
             return
-        if assigned and (v in ASSIGN or v == "make") and o and o != assigned:
-            f.role("G-019" if v in ASSIGN else "G-018", actor,
+        if matrix in {"F-055", "F-056"} and assigned and (v in ASSIGN or v == "make") and o and o != assigned:
+            f.role("G-019" if matrix == "F-056" else "G-018", actor,
                    "Explicit external assigner/attributor.", "I-002", provisional=True)
             s, o, affected = o, assigned, True
         else:

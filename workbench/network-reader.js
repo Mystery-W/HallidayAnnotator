@@ -15,12 +15,19 @@ function familyTree(fam){
   const root=make(D.families[fam]);
   for(const [code,entry] of Object.entries(D.codes)){
     if(code.split("-")[0]!==fam)continue;
-    let parent=root;
-    for(const part of entry.path.split(/\s*[>＞]\s*/).filter(Boolean)){
-      let child=parent.children.find(n=>!n.code&&n.label===part);
-      if(!child){child=make(part);parent.children.push(child);}parent=child;
+    // A coded choice can itself license a further system. Reuse its node in either insertion order.
+    for(const path of [entry.path,...(entry.other_paths||[])]){
+      let parent=root;
+      const parts=path.split(/\s*[>＞]\s*/).filter(Boolean);
+      // The six process types already constitute this family's first choice.
+      if(fam==="F"&&parts[0]==="六类过程")parts.shift();
+      for(const part of [...parts,entry.zh]){
+        let child=parent.children.find(n=>n.label===part);
+        if(!child){child=make(part);parent.children.push(child);}
+        parent=child;
+      }
+      parent.code=code;parent.codes=[code];parent.codePath=path;
     }
-    const end=make(entry.zh);end.code=code;end.codes=[code];parent.children.push(end);
   }
   state.trees[fam]=root;return root;
 }
@@ -82,7 +89,10 @@ function codeNotes(id){
   field(p,"定义",c.definition);field(p,"判定条件",c.test);if(c.form)field(p,"形式与证据",c.form);
   if(c.example)p.append(text("h3","例子"),text("blockquote",c.example));
   if(c.reading)field(p,"例释",c.reading);
-  field(p,"项目路径",c.path.split(">").join(" › "));field(p,"原书定位",c.reference+"　"+c.pdf_pages);
+  const paths=[c.path,...(c.other_paths||[])],active=paths[state.entryIndex]||paths[0];
+  field(p,"项目路径",active.split(">").join(" › "));
+  links(p,"其他入口",paths.flatMap((path,i)=>path===active?[]:[[id+(i?"?entry="+i:""),path.split(">").join(" › ")]]));
+  field(p,"原书定位",c.reference+"　"+c.pdf_pages);
   links(p,"对读原书图表",srcPairs(c.refs));links(p,"相关系统网络",mapsFor(id));
   const peers=Object.keys(D.codes).filter(k=>k!==id&&k.split("-")[0]===id.split("-")[0]&&D.codes[k].path===c.path);
   if(peers.length){const group=document.createElement("details");group.append(text("summary","同一项目路径下的 "+peers.length+" 项"));links(group,"对照阅读",codePairs(peers));p.append(group);}
@@ -108,7 +118,13 @@ function draw(){
   const graph=$("#graph");graph.replaceChildren();graph.style.zoom=state.zoom+"%";$("#scale").value=state.zoom+"%";
   function branch(n,path){
     const t=text("div","","twig"),head=text("div","","head");t.append(head);
-    const b=btn("",()=>n.code?go(n.code):selectNode(n,path,true),"node");b.append(text("span",n.code||(n.children.length?n.kind:(n.go?"关联网络":"选择项")),"rel"),text("strong",n.label));head.append(b);
+    const b=btn("",()=>{
+      if(n.code){
+        const i=(D.codes[n.code].other_paths||[]).indexOf(n.codePath);
+        go(n.code+(i>=0?"?entry="+(i+1):""));
+      }
+      else selectNode(n,path,true);
+    },"node");b.append(text("span",n.code||(n.children.length?n.kind:(n.go?"关联网络":"选择项")),"rel"),text("strong",n.label));head.append(b);
     if(path===state.selected){b.classList.add("selected");b.setAttribute("aria-current","true");}
     if(n.children.length){
       const open=state.expanded.has(path);const f=btn(open?"−":"+",()=>{if(open)state.expanded.delete(path);else state.expanded.add(path);draw();$("#graph [data-fold='"+path+"']").focus({preventScroll:true});},"fold");f.dataset.fold=path;f.setAttribute("aria-label",(open?"收起":"展开")+n.label);f.setAttribute("aria-expanded",String(open));head.append(f);
@@ -126,7 +142,13 @@ function openGraph(hash){
   }else{
     const code=D.codes[hash]?hash:"",fam=code?code.split("-")[0]:hash.slice(6);
     state.root=familyTree(fam);titleBlock("项目代码　/　"+fam,D.families[fam],"依项目路径展开。选择末端项目可读定义、判据与原书例证。");
-    if(code){walk(state.root,(n,path)=>{if(n.code===code){state.selected=path;const a=path.split(".");while(a.length>1){a.pop();state.expanded.add(a.join("."));}}});}
+    if(code){
+      const entry=D.codes[code],target=[entry.path,...(entry.other_paths||[])][state.entryIndex]||entry.path;
+      walk(state.root,(node,path)=>{if(node.code===code&&node.codePath===target)state.selected=path;});
+      const a=state.selected.split(".");
+      while(a.length>1){a.pop();state.expanded.add(a.join("."));}
+      state.expanded.add(state.selected);
+    }
   }
   draw();
   if(D.codes[hash]){codeNotes(hash);requestAnimationFrame(()=>{const stage=$("#stage"), el=$("#graph .selected");if(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();stage.scrollLeft+=r.left-s.left-stage.clientWidth/2+el.clientWidth/2;stage.scrollTop+=r.top-s.top-stage.clientHeight/2;}});}
@@ -166,7 +188,9 @@ function sourceView(id){
   if(!matches.length&&!maps.length)field(p,"原书阅读","可从本章图表目录继续核对相邻例图、分析表与章节正文。");
 }
 function route(){
-  let id=decodeURIComponent(location.hash.slice(1))||"fig-overview";
+  const [fragment,query]=location.hash.slice(1).split("?");
+  let id=decodeURIComponent(fragment)||"fig-overview";
+  state.entryIndex=Number(new URLSearchParams(query).get("entry"))||0;
   if(!D.sources[id]&&!D.codes[id]&&!(id.startsWith("fig-")&&D.maps[id.slice(4)])&&!(id.startsWith("group-")&&D.families[id.slice(6)]))id="fig-overview";
   state.hash=id;state.mode=D.sources[id]?"sources":id.startsWith("fig-")?"maps":"codes";
   catalog();$("#stage").scrollTo(0,0);$("#inspector").scrollTop=0;

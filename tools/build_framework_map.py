@@ -36,6 +36,8 @@ def referenced_sources(reference: str, sources: dict) -> list[str]:
 def diagram_links(family: str, number: int) -> list[str]:
     """Point individual options to the diagram that introduces the relevant system or model."""
     if family == "F":
+        if number in (29,30):
+            return ["f5-17","f5-22"]
         if number == 1 or 7 <= number <= 12 or 36 <= number <= 54:
             return ["f5-10","f5-4"]
         if number == 2 or 13 <= number <= 21:
@@ -50,12 +52,14 @@ def diagram_links(family: str, number: int) -> list[str]:
             return ["f4-23","t10-9"]
         if number >= 11:
             return ["f4-25"]
-    if family == "D" and number <= 6:
-        return ["t4-1","f4-1"]
+    if family == "D" and number <= 10:
+        return ["t4-2","t4-1","f4-1"]
     if family == "D" and 22 <= number <= 30:
         return ["f4-13","f4-24"]
     if family == "J" and 2 <= number <= 6:
-        return ["f6-2"]
+        return ["f6-2","t6-3"] if number==5 else ["f6-2"]
+    if family == "K" and 34 <= number <= 38:
+        return ["t7-12"]
     if family == "K" and number <= 11:
         return ["f7-3"]
     if family == "L" and number <= 11:
@@ -82,6 +86,8 @@ def build_entries(records: dict, sources: dict) -> dict:
         if set(refs)-sources.keys():
             raise ValueError(f"Unknown source for {code}")
         entries[code] = {k:row[k] for k in ("zh","en","unit","path","example","reference","pdf_pages")}
+        if row.get("other_paths"):
+            entries[code]["other_paths"]=row["other_paths"]
         form = re.split(r"[；;](?=不能|不可|不要|不是|不把)", row["diagnostic"])[0]
         entries[code].update(reading=EXAMPLE_NOTES.get(code,""),definition=DEFINITIONS.get(code,row["definition"]),test=test,
                              form=form if form.strip("。") != test.strip("。") else "",refs=refs)

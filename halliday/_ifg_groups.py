@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any, Iterable
 
-from .common import add
+from .common import add, catalogue
 from .appraisal import lookup
 
 Token = dict[str, Any]
@@ -163,6 +163,32 @@ _FACETS = set("top bottom tip edge side middle center centre front rear inside o
 _MEASURES = set("litre liter cup gram kilogram ounce pound millilitre milliliter meter metre inch foot gallon bottle pinch handful pair dozen".split())
 
 
+def deictic_selection(c: Clause, child: Token) -> None:
+    """Record the applicable J-005 system, preserving the observed determiner in value.
+
+    Figure 6-2 distinguishes the definite article from selective demonstratives.
+    Table 6-3 gives a separate partial-determiner contrast. Written 'some' leaves
+    the strong/weak contrast open when no prosodic evidence is available.
+    """
+    word = form(child)
+    if word in {"the", "this", "that", "these", "those"}:
+        facets = {"entry": "specific.demonstrative.determinative",
+                  "selectivity": "non-selective" if word == "the" else "selective"}
+        path = catalogue()["J-005"]["other_paths"][0]
+    elif word in {"all", "both", "each", "every", "neither", "no"}:
+        facets = {"entry": "non-specific", "extent": "total"}
+        path = catalogue()["J-005"]["path"]
+    elif word in {"a", "an", "either", "any", "some"}:
+        selection = "undetermined" if word == "some" else "non-selective" if word in {"a","an"} else "selective"
+        facets = {"entry": "non-specific", "extent": "partial", "selectivity": selection}
+        path = catalogue()["J-005"]["path"]
+    else:
+        return
+    item = c.note("J-005", [child], "Nominal determiner in the " + facets["entry"] + " system.", value=word)
+    if item:
+        item.update(facets=facets, system_path=path)
+
+
 def nominal_groups(c: Clause, appraisal_lexicon: dict | None = None) -> None:
     """Map nominal heads and dependents to experiential slots and logical modification.
 
@@ -192,8 +218,7 @@ def nominal_groups(c: Clause, appraisal_lexicon: dict | None = None) -> None:
                 code = 2 if spelling in _SPECIFIC or relation in {"poss", "nmod:poss"} else 3 if spelling in _GENERIC else None
                 if spelling in _SPECIFIC - {"the"} or relation in {"poss", "nmod:poss"}:
                     c.note("J-004", c.nominal(child), "Demonstrative or possessive dependent")
-                if spelling in {"all", "both", "some", "each", "every", "either", "neither", "any"}:
-                    c.note("J-005", [child], "Non-specific Deictic quantification/selection", value=spelling)
+                deictic_selection(c, child)
             elif spelling in {"same", "other", "certain", "particular", "own", "usual"} and relation == "amod":
                 code = 6
             elif spelling in _ORDINAL or spelling.endswith(("1st", "2nd", "3rd")) or (spelling[:-2].isdigit() and spelling.endswith("th")):
