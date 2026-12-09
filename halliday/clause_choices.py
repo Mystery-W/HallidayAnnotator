@@ -7,6 +7,10 @@ from ._ifg_groups import Clause, NEGATIVE, SUBJECT, Token, form
 
 def freedom_of(unit: dict, units: dict[str, dict], source: str) -> str | None:
     """Follow the coordination host; an overtly quoted clause can have its own mood."""
+    if unit.get("rank_status") == "rank_undetermined":
+        return None
+    if unit.get("infinitive_analysis", {}).get("rank") in {"purpose","projection","embedded"}:
+        return "bound"
     seen = set()
     while unit["relation_hint"] == "conj":
         if any(t["dep"] == "mark" and t["head"] == unit["root_start"] for t in unit["tokens"]):

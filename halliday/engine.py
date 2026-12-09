@@ -50,8 +50,13 @@ def annotate(text: str, config: dict | None = None) -> dict:
     discourse.analyze(doc,cfg)
     architecture.enrich(doc,cfg)
     semantics.realization_network(doc)
-    if (not cfg["systems"] or "E" in cfg["systems"]) and (not cfg["statuses"] or "candidate" in cfg["statuses"]):
-        doc["appraisal"] = appraisal.analyze(doc,cfg)
+    if cfg["appraisal_systems"] and (not cfg["systems"] or "E" in cfg["systems"]):
+        candidates = not cfg["statuses"] or "candidate" in cfg["statuses"]
+        reviews = appraisal.reviewed(doc,cfg) if not cfg["statuses"] or "observed" in cfg["statuses"] else []
+        if candidates or reviews:
+            layer = appraisal.analyze(doc,cfg) if candidates else appraisal.empty_layer(cfg)
+            layer["reviews"] = reviews
+            doc["appraisal"] = layer
 
     def selected(row: dict) -> bool:
         """Apply selection filters after inference so upstream evidence survives downstream analysis."""
@@ -111,7 +116,12 @@ def annotate(text: str, config: dict | None = None) -> dict:
         doc.pop("book_features",None)
     architecture.hierarchy(doc)
     phonology.analyze(doc,cfg)
+    rank_counts = Counter(u["rank_status"] for u in doc["units"])
+    excluded = sum(rank_counts[k] for k in ("group_complex_member","conjunctive_expression","rank_undetermined"))
     doc["summary"]={"characters":len(text),"passages":len(doc["passages"]),"sentences":len(doc["sentences"]),
-                    "clause_candidates":len(doc["units"]),"relations":len(doc["relations"]),
+                    "clause_candidates":len(doc["units"])-excluded,
+                    "ranking_verbal_clauses":sum(discourse.is_ranking_verbal(u) for u in doc["units"]),
+                    "embedded_clauses":rank_counts["embedded"]+rank_counts["embedding_candidate"],
+                    "rank_undetermined":rank_counts["rank_undetermined"],"relations":len(doc["relations"]),
                     "records_by_status":dict(counts),"catalogue_entries":len(catalogue())}
     return doc

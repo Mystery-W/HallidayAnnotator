@@ -903,6 +903,13 @@ def analyze(doc: dict, config: dict) -> None:
         if not f.root:
             continue
         s, o, indirect = f.arguments()
+        # In a shared-actor expansion ("we were allowed to extend the licence"),
+        # the secondary Event supplies the lexical process and its objects.
+        for link in unit.get("verbal_complexes", []):
+            if (link["head_start"] == f.root["start"] and (not link["code"] or 9 <= int(link["code"][2:]) <= 28)
+                    and not o):
+                f.root = f.by_start[link["event_start"]]
+                _, o, indirect = f.arguments()
         # In a prospective "is going to melt", the dependent event supplies the
         # experiential predicate while the prospective chain belongs to tense.
         if lemma(f.root) == "go" and f.root.get("tag") == "VBG" and f.child(f.root, "aux"):

@@ -27,7 +27,7 @@ class SelectionTests(unittest.TestCase):
             self.assertTrue(rows(clause, "D-025"))
             self.assertFalse(rows(clause, "D-028"))
             self.assertEqual(rows(clause, "J-024")[0]["value"], "nonfinite")
-        nonfinite = annotate("Mia hopes to leave.")["units"][-1]
+        nonfinite = annotate("Mia stopped to rest.")["units"][-1]
         self.assertEqual(rows(nonfinite, "D-028")[0]["value"], "nonfinite")
 
     def test_coordination_quotation_and_scope(self):

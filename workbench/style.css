@@ -6,3 +6,8 @@ table{table-layout:fixed;border-spacing:0;width:max-content;font-size:.87rem}cap
 
 
 #chart tbody th small{display:block;font-weight:400;color:#53675d}#chart tbody th span{display:block;line-height:1.4}.mast nav{display:flex;flex-wrap:wrap;gap:.4em 1em}.foot a,.inspect a{color:#165d50}
+#chart.compact tbody td{height:auto;padding:1px 2px}
+#chart.compact tbody th{padding:3px 6px}
+#chart.compact .band{min-height:26px;padding-block:2px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
+#chart.compact .band+.band{margin-top:2px}
+@media(pointer:coarse){#chart.compact .band{min-height:38px}}

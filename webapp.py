@@ -14,6 +14,7 @@ from urllib.error import URLError
 
 from halliday import annotate, __version__
 from halliday.common import catalogue
+from halliday.appraisal_systems import network
 
 ROOT = Path(__file__).resolve().parent
 ASSETS = ROOT / "workbench"
@@ -22,9 +23,9 @@ MODEL_LOCK = threading.Lock()
 # Allow only semantic settings. A browser request cannot select a model or file path.
 OPTIONS = {"systems", "statuses", "cohesion_window", "speaker_labels", "pronunciations",
            "process_lexicon", "token_rules", "register", "lexical_relations", "prosody",
-           "review", "source_sha256", "appraisal_lexicon", "appraisal_window"}
+           "review", "source_sha256", "appraisal_lexicon", "appraisal_window","appraisal_systems","appraisal_review"}
 EXAMPLES = {"courtyard": "samples/courtyard.txt", "hearing": "examples/32_review_of_the_decision.txt",
-            "archive": "examples/34_lens_archive.txt"}
+            "archive": "examples/34_lens_archive.txt","appraisal_projection":"samples/appraisal_projection.txt"}
 
 
 class Workbench(BaseHTTPRequestHandler):
@@ -64,7 +65,7 @@ class Workbench(BaseHTTPRequestHandler):
             examples = {k:(ROOT/v).read_text(encoding="utf-8-sig") for k,v in EXAMPLES.items()}
             lesson = json.loads((ASSETS/"apology.json").read_text(encoding="utf-8"))
             return self.reply({"software_version":__version__, "catalogue":catalogue(), "examples":{"apology":lesson["text"], "inversion":"Under no circumstances should we destroy our souls which are hot.", **examples},
-                               "lesson":lesson})
+                               "lesson":lesson, "appraisal_network":network()})
         files = {"/":("index.html","text/html"), "/app.js":("app.js","text/javascript"),
                  "/style.css":("style.css","text/css"), "/reference":("reference.html","text/html"),
                  "/framework":("framework.html","text/html"), "/framework-rows.js":("framework-rows.js","text/javascript")}

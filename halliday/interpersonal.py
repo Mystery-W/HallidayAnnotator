@@ -333,6 +333,8 @@ def _structure(c: Clause, mood: str | None, freedom: str | None) -> None:
         c.note("D-011", [*subject, *([f] if f else [])], "Subject plus Finite where overt")
     if c.event:
         predicator = [t for t in vg if t is not f or t is c.event]
+        for link in c.unit.get("verbal_complexes", []):
+            predicator.extend(c.by_start[start] for start in link["secondary_words"])
         c.note("D-015", predicator,"Non-finite verbal group remainder or fused lexical Event")
         rest = [t for t in c.tokens if t not in subject and (t is not f or t is c.event)
                 and t["pos"] != "PUNCT" and t["dep"] not in {"mark","cc","vocative","discourse","neg"}
@@ -656,6 +658,12 @@ def analyze(doc: dict, config: dict) -> None:
         nominal_groups(c,config.get("appraisal_lexicon"))
         phrase_groups(c)
         verbal_group(c,mood)
+        for link in unit.get("verbal_complexes", []):
+            if link.get("construction") != "single_verbal_group":
+                members = [c.by_start[start] for start in link["secondary_words"]]
+                c.note("J-024", members, "Non-finite secondary group in a verbal group complex (§8.5–8.8)",
+                       "inferred", "nonfinite")
+                c.note("J-023", [c.by_start[link["event_start"]]], "Event of the secondary verbal group")
         if c.subject and len(c.words) > 2 and c.subject["pos"] == "PRON" and c.words[0]["pos"] in NOMINAL | {"DET"}:
             head = next((t for t in c.words if t["dep"] in {"dislocated","npadvmod","dep"} and t["start"] < c.subject["start"]),None)
             if head and "," in doc["text"][head["end"]:c.subject["start"]]:

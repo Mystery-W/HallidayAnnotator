@@ -28,7 +28,7 @@ def measure() -> dict:
         raise RuntimeError("Lost the last token or all cross-boundary links.")
     return {"construction":"18 repetitions of the first 12 authored texts flattened into one paragraph",
             "characters":len(text),"whitespace_tokens":len(text.split()),"elapsed_seconds":round(time.perf_counter()-start,2),
-            "clause_candidates":len(units),"relations":len(doc["relations"]),"parser_boundaries":len(bounds),
+            "clause_candidates":doc["summary"]["clause_candidates"],"relations":len(doc["relations"]),"parser_boundaries":len(bounds),
             "crossing_relations":crossings,"last_token_end":last,"last_nonwhitespace_end":len(text.rstrip())}
 
 

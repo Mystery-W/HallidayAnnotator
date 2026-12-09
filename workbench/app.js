@@ -38,8 +38,9 @@ function selectionLabel(a){
   if(typeof a.value==="number")return a.zh+" "+Number(a.value.toFixed(3));
   return choiceCodes.has(a.code)&&Object.hasOwn(selections,a.value)?selections[a.value]:a.zh;
 }
-const groupNames={nominal_group:"名词组",prepositional_phrase:"介词短语",preposition_group:"介词组",verbal_group_core:"动词组核心",conjunction_group:"连词组",adverbial_group:"副词组"};
-const extraKeys=new Set(["token_rules","process_lexicon","appraisal_lexicon","appraisal_window","lexical_relations","register","prosody","review","source_sha256"]);
+const groupNames={nominal_group:"名词组",prepositional_phrase:"介词短语",preposition_group:"介词组",verbal_group_core:"动词组核心",verbal_group_complex:"动词组复合体",conjunction_group:"连词组",adverbial_group:"副词组"};
+const extraKeys=new Set(["token_rules","process_lexicon","appraisal_lexicon","appraisal_window","appraisal_review","lexical_relations","register","prosody","review","source_sha256"]);
+groupNames.single_verbal_group="动词组";
 const size=36;
 let setup, result, cps=[], activeLayers=new Set(), index, pageIndex=0, visibleItems=[],downloadURL,editVersion=0;
 function elem(tag,txt){const x=document.createElement(tag);if(txt!=null)x.textContent=txt;return x;}
@@ -60,6 +61,10 @@ function codeFamily(code){return code?.split("-")[0];}
 function spans(row){return row.segments?.length?row.segments:[[row.start,row.end]];}
 function putMap(map,k,value){if(!map.has(k))map.set(k,[]);map.get(k).push(value);}
 function endpoint(r,key){
+  if(r[key+"_words"]?.length){
+    const starts=new Set(r[key+"_words"]);
+    return (index.units.get(r[key])?.tokens??[]).filter(t=>starts.has(t.start)).map(t=>[t.start,t.end]);
+  }
   // Some thematic relations identify a clause but carry no more precise lexical anchor.
   return r[key+"_span"]?[r[key+"_span"]]:(index.units.get(r[key])?.segments??[]);
 }
@@ -81,16 +86,19 @@ function addLesson(items,s){
 }
 function makeIndex(){
   const units=new Map(result.units.map(u=>[u.id,u])), relations=new Map(),complexes=new Map(),figures=new Map();
-  for(const r of result.relations){for(const id of new Set([r.source,r.target]))putMap(relations,id,r);}
+  for(const r of result.relations){for(const id of new Set([r.source,r.target,...(r.quoted_clause_ids??[])]))putMap(relations,id,r);}
   for(const cx of result.clause_complexes??[]){for(const id of cx.unit_ids)putMap(complexes,id,cx);}
   for(const f of result.realization_network?.figures??[])figures.set(f.clause,f);
   const opinions=new Map(), changes=new Map(), byID=new Map();
+  const appraisalResources=new Map();
+  for(const r of result.appraisal?.resources??[])putMap(appraisalResources,r.sentence,r);
+  for(const r of result.appraisal?.reviews??[])for(const sid of r.sentences)putMap(appraisalResources,sid,r);
   for(const m of result.appraisal?.mentions??[]){byID.set(m.id,m);putMap(opinions,m.sentence,m);}
   for(const change of [...(result.appraisal?.changes??[]),...(result.appraisal?.contrasts??[])]){
     const old=byID.get(change.from), current=byID.get(change.to);
     for(const sid of new Set([old.sentence,current.sentence]))putMap(changes,sid,{change,old,current});
   }
-  return {units,relations,complexes,figures,opinions,changes};
+  return {units,relations,complexes,figures,opinions,changes,appraisalResources};
 }
 function gather(s){
   const items=[],tokens=new Map(),relations=new Set(),complexes=new Set(),all=$("density").value==="all";
@@ -100,13 +108,22 @@ function gather(s){
   const modes={asserted:"陈述",question:"疑问",conditional_or_modal:"条件或情态",negated_attribution:"转述立场被否定",multiple_negation:"多重否定"};
   for(const m of index.opinions.get(s.id)??[]){
     const parts=[m.span,...m.negators].sort((a,b)=>a[0]-b[0]);
-    const label=signs[m.polarity]+" · "+kind[m.type];
+    const subtype=setup.appraisal_network?.[m.feature]?.zh;
+    const label=[signs[m.polarity],kind[m.type],subtype!==kind[m.type]?subtype:null].filter(Boolean).join(" · ");
     const targets=m.targets??(m.target?[m.target]:[]);
-    const target=targets.map(t=>t.text).join("、")||"未定", source=m.holder.text;
+    const target=targets.map(t=>t.text).join("、")||m.target_clause||"未定", source=m.holder.text;
     const note="评价对象 "+target+"；观点来源 "+source+"；词典方向 "+signs[m.base_polarity]+
       (m.negators.length?"；否定形式 "+surface(m.negators)+"（方向按否定读法估计）":"")+"；表述环境 "+(modes[m.commitment]??m.commitment);
-    add("自动评价",label,parts,m,{evidence:note});
+    add("态度评价",label,parts,m,{evidence:note});
     for(const t of targets)add("评价对象",t.text+" ← "+m.expression,[t.span],m,{evidence:note});
+  }
+  for(const r of index.appraisalResources.get(s.id)??[]){
+    const name=setup.appraisal_network[r.feature].zh;
+    const label=name+(r.direction==="up"?" · 上调":r.direction==="down"?" · 下调":"");
+    const fields=[r.evidence,r.scope_clause&&"关联小句 "+r.scope_clause,r.source&&"来源 "+r.source.text,r.target&&"修饰对象 "+r.target.text];
+    const reviewed=r.origin==="human_review";
+    add(({engagement:"介入",graduation:"级差",attitude:"态度评价"})[r.system],label+(reviewed?" · 人工":""),
+      [r.span],r,{evidence:fields.filter(Boolean).join("　")});
   }
   for(const {change,old,current} of index.changes.get(s.id)??[]){
     const parts=[old,current].filter(m=>m.sentence===s.id).map(m=>m.span);
@@ -125,12 +142,18 @@ function gather(s){
   for(const id of s.clause_ids){
     const u=index.units.get(id);if(!u)continue;
     for(const t of u.tokens)tokens.set(t.start,t);
-    if(activeLayers.has("rank"))add("小句",id+" · 小句",spans(u),{id,segments:u.segments,rank_status:u.rank_status,parent_clause_id:u.parent_clause_id},
-      {status:"级阶候选",evidence:"直接归属的文本片段按原文位置排列。"});
+    const classification=u.infinitive_analysis;
+    const embedded=["embedded","embedding_candidate"].includes(u.rank_status);
+    const unitName=embedded?"嵌入小句":classification?.rank==="purpose"?"目的依赖小句":
+      classification?.rank==="projection"?"被投射小句":u.rank_status==="rank_undetermined"?"不定式 · 级阶待定":"小句";
+    if(activeLayers.has("rank")&&!["group_complex_member","conjunctive_expression"].includes(u.rank_status))
+      add(u.rank_status==="rank_undetermined"?"级阶待定":"小句",id+" · "+unitName,spans(u),
+        {id,segments:u.segments,rank_status:u.rank_status,parent_clause_id:u.parent_clause_id,classification},
+        {status:"级阶候选",evidence:classification?.evidence??"直接归属的文本片段按原文位置排列。"});
     if(activeLayers.has("group"))for(const g of u.groups){
       const starts=new Set(g.word_starts);
       const parts=u.tokens.filter(t=>starts.has(t.start)).map(t=>[t.start,t.end]);
-      add("词组",groupNames[g.kind]??g.kind,parts,g);
+      add("词组",groupNames[g.kind]??g.kind,parts,g,{code:g.code,evidence:g.evidence});
     }
     for(const a of u.annotations){
       const track=familyLayer.get(codeFamily(a.code));
@@ -152,8 +175,9 @@ function gather(s){
   for(const r of relations){
     const codes=[r.code,...Object.values(r.axis_codes??{})];
     const matched=codes.find(c=>activeLayers.has(familyLayer.get(codeFamily(c))));if(!matched)continue;
-    const track=familyLayer.get(codeFamily(matched)),label=setup.catalogue[matched]?.zh??r.zh;
-    for(const [key,name] of [["source","源"],["target","目标"]]){
+    const projecting=r.family==="projection",track=projecting?"投射关系":familyLayer.get(codeFamily(matched));
+    const label=setup.catalogue[matched]?.zh??r.zh;
+    for(const [key,name] of [["source",projecting?"投射端":"源"],["target",projecting?"被投射内容":"目标"]]){
       const parts=endpoint(r,key);if(!parts.some(part=>hit(part,[s.start,s.end])))continue;
       const scope=r[key+"_span"]?"":"（本端仅定位到小句）";
       add(track,r.id+" "+name+" · "+label,parts,r,{code:matched,evidence:r.evidence+" "+scope,link:r});
@@ -174,6 +198,13 @@ function inspect(item){
   for(const b of $("chart").querySelectorAll(".word"))b.classList.toggle("active",ranges.some(r=>hit(r,[+b.dataset.start,+b.dataset.end])));
   if(!item){pane.append("点击词查看它承载的标注，或点击色带查看原文范围、证据和状态。");return;}
   pane.append(elem("strong",item.label+"　"),elem("small",[item.code,item.status].filter(Boolean).join(" · ")));
+  if(item.raw?.feature && setup.appraisal_network?.[item.raw.feature]){
+    const r=item.raw,entry=setup.appraisal_network[r.feature];
+    pane.append(elem("p",r.path.map(id=>setup.appraisal_network[id]?.zh??"评价").join(" › ")),elem("p",entry.definition));
+    if(r.realisation)pane.append(elem("p","表达方式　"+setup.appraisal_network[r.realisation].zh));
+    const link=elem("a","理论网络 · "+entry.en+" · "+entry.source);
+    link.href="/framework#fig-appraisal?feature="+encodeURIComponent(r.feature);link.target="_blank";link.rel="noopener";pane.append(link);
+  }
   if(item.code && setup.catalogue[item.code]){
     const entry=setup.catalogue[item.code];
     pane.append(elem("p",readingAxis(item,setup.catalogue)+" ｜ "+entry.definition));
@@ -189,8 +220,10 @@ function inspect(item){
   if(item.evidence)pane.append(elem("p",item.evidence));
   if(item.link){const r=item.link;
     pane.append(elem("p",r.source+" “"+surface(endpoint(r,"source"))+"” → "+r.target+" “"+surface(endpoint(r,"target"))+"”"));
-    for(const id of new Set([r.source,r.target])){const u=index.units.get(id);if(!u||u.sentence_id===s.id)continue;
-      pane.append(button("转到 "+u.sentence_id,()=>goTo(result.sentences.findIndex(z=>z.id===u.sentence_id)),"wordchoice"));}
+    if(r.projector)pane.append(elem("p","投射者　"+r.projector.text));
+    const destinations=new Set([index.units.get(r.source)?.sentence_id,index.units.get(r.target)?.sentence_id,...(r.quoted_sentence_ids??[])]);
+    for(const id of destinations){if(!id||id===s.id)continue;
+      pane.append(button("转到 "+id,()=>goTo(result.sentences.findIndex(z=>z.id===id)),"wordchoice"));}
   }
   if(item.token){
     const others=visibleItems.filter(x=>x.ranges.some(r=>hit(r,ranges[0])));
@@ -206,6 +239,23 @@ function runsFor(item,ts){
     if(run&&run[1]===i)run[1]=i+1;else{run=[i,i+1];groups.push(run);}
   }}
   return groups;
+}
+// A cell can share records only within one reading axis and one visible word span.
+// Partially overlapping spans need separate rows to keep their endpoints legible.
+function axisRows(bars,compact){
+  const rows=[];
+  let previous;
+  for(const bar of bars.sort((x,y)=>x.a-y.a||y.b-x.b)){
+    if(compact && previous?.a===bar.a && previous.b===bar.b){
+      previous.bars.push(bar);
+      continue;
+    }
+    previous={a:bar.a,b:bar.b,bars:[bar]};
+    let row=rows.find(cells=>cells[cells.length-1].b<=bar.a);
+    if(!row){row=[];rows.push(row);}
+    row.push(previous);
+  }
+  return rows;
 }
 function draw(){
   const s=result.sentences[+$("sentence").value];if(!s)return;
@@ -225,8 +275,12 @@ function draw(){
   pageIndex=Math.min(pageIndex,pages-1);
   const ts=tokens.slice(pageIndex*size,(pageIndex+1)*size),t=$("chart");t.replaceChildren();t.parentElement.scrollTo(0,0);
   const columns=elem("colgroup");const col=w=>{const c=elem("col");c.style.width=w+"px";columns.append(c);return w;};
-  const semantic=$("rowMode").value==="function";
-  let width=col(semantic?(innerWidth<680?132:191):(innerWidth<680?90:138));
+  const compact=$("rowMode").value==="compact";
+  t.classList.toggle("compact",compact);
+  $("layoutHint").textContent=compact
+    ?"每行对应一种分析功能。同一功能覆盖相同词列的标注共用一格，可分别点选；范围部分重叠时另起续行。"
+    :"每行对应一种分析功能。同一功能的标注在词列上重叠时另起续行。";
+  let width=col(innerWidth<680?132:compact?166:191);
   for(const token of ts)width+=col(Math.max(66,Math.min(235,token.text.length*10+28)));
   t.style.width=width+"px";t.append(elem("caption",s.id+" 词与多层标注横向对齐图"),columns);
   const hr=t.createTHead().insertRow(),corner=elem("th","层次 / 词");corner.scope="col";hr.append(corner);
@@ -237,29 +291,32 @@ function draw(){
   visibleItems=[];
   for(const item of items){const runs=runsFor(item,ts);if(!runs.length)continue;
     const k=visibleItems.push(item)-1;for(const [a,b] of runs)putMap(tracks,item.track,{a,b,item,k});}
-  const order=["自动评价","评价对象","评价转变","评价反差","研读","复合体","小句","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
+  const order=["态度评价","评价对象","介入","级差","评价转变","评价反差","研读","复合体","小句","投射关系","级阶待定","词组","experience","exchange","theme","logic","cohesion","rank","group","semantics"];
   for(const track of order){
     const bars=tracks.get(track);if(!bars)continue;
     const axes=new Map();
-    for(const bar of bars)putMap(axes,semantic?readingAxis(bar.item,setup.catalogue):"",bar);
+    for(const bar of bars)putMap(axes,readingAxis(bar.item,setup.catalogue),bar);
     for(const [axis,group] of axes){
-      const lanes=[];
-      for(const bar of group.sort((x,y)=>x.a-y.a||y.b-x.b)){
-        let lane=lanes.find(row=>row[row.length-1].b<=bar.a);
-        if(!lane){lane=[];lanes.push(lane);}lane.push(bar);
-      }
-      for(const [i,lane] of lanes.entries()){
+      for(const [i,lane] of axisRows(group,compact).entries()){
         const tr=tb.insertRow(),name=layerNames[track]??track,h=elem("th");h.scope="row";tr.append(h);
-        if(semantic && axis!==name){
-          h.append(elem("small",name),elem("span",axis+(i?"（续行）":"")));
-        }else h.textContent=name+(semantic?(i?"（续行）":""):(lanes.length>1?" · 排版行 "+(i+1):""));
+        // With a concise header the rank rows still identify clauses versus complexes.
+        const heading=compact && axis==="级阶单位"?name:axis;
+        if(!compact && axis!==name)h.append(elem("small",name));
+        h.append(elem("span",heading+(i?"（续行）":"")));
         let pos=0;const gap=n=>{if(n>0)tr.insertCell().colSpan=n;};
-        for(const {a,b,item,k} of lane){gap(a-pos);const td=tr.insertCell();td.colSpan=b-a;
-          const label=button(item.label,()=>inspect(item),"band");label.dataset.key=k;
-          label.title=[item.label,item.code,surface(item.ranges)].filter(Boolean).join(" · ");
-          label.setAttribute("aria-label",label.title);label.setAttribute("aria-pressed","false");
-          const [bg,fg]=colors[track]??["#e6f0e9","#2e6254"];label.style.setProperty("--bg",bg);label.style.setProperty("--fg",fg);
-          td.append(label);pos=b;}gap(ts.length-pos);
+        for(const cell of lane){
+          gap(cell.a-pos);
+          const td=tr.insertCell();td.colSpan=cell.b-cell.a;
+          for(const {item,k} of cell.bars){
+            const label=button(item.label,()=>inspect(item),"band");label.dataset.key=k;
+            label.title=[item.label,axis,item.code,surface(item.ranges)].filter(Boolean).join(" · ");
+            label.setAttribute("aria-label",label.title);label.setAttribute("aria-pressed","false");
+            const [bg,fg]=colors[track]??["#e6f0e9","#2e6254"];label.style.setProperty("--bg",bg);label.style.setProperty("--fg",fg);
+            td.append(label);
+          }
+          pos=cell.b;
+        }
+        gap(ts.length-pos);
       }
     }
   }
@@ -285,7 +342,10 @@ function goTo(i){
 function present(d,ids){
   result=d;activeLayers=new Set(ids);cps=Array.from(d.text);index=makeIndex();$("results").hidden=false;
   $("readingLabel").hidden=d.text!==setup.lesson.text;
-  $("counts").textContent=d.summary.sentences+" 个书写句 · "+d.summary.clause_candidates+" 个小句候选 · "+d.summary.relations+" 条关系";
+  const summary=d.summary;
+  $("counts").textContent=summary.sentences+" 个书写句 · "+summary.clause_candidates+" 个小句候选"+
+    (summary.ranking_verbal_clauses!=null?"（其中级阶动词小句 "+summary.ranking_verbal_clauses+"，嵌入小句 "+summary.embedded_clauses+"）":"")+
+    (summary.rank_undetermined?" · 另有 "+summary.rank_undetermined+" 处级阶待定":"")+" · "+summary.relations+" 条关系";
   const options=document.createDocumentFragment();
   d.sentences.forEach((s,i)=>options.append(opt(i,(i+1)+" / "+d.sentences.length+"　"+surface([[s.start,Math.min(s.end,s.start+32)]]))));
   $("sentence").replaceChildren(options);
@@ -301,6 +361,7 @@ function config(ids){
   const raw=$("custom").value.trim(),custom=raw?JSON.parse(raw):{};
   if(!custom||typeof custom!=="object"||Array.isArray(custom)||Object.keys(custom).some(k=>!extraKeys.has(k)))throw Error("请检查自定义参数。层次、回看窗口和状态请使用相应控件指定。");
   return {...custom,systems:layers.filter(([id])=>ids.includes(id)).flatMap(x=>x[2]),
+    appraisal_systems:[...$("appraisalSystems").querySelectorAll("input:checked")].map(x=>x.value),
     statuses:$("status").value?[$("status").value]:[],speaker_labels:$("speakers").checked,
     cohesion_window:Number($("window").value),pronunciations:$("pronunciations").checked};
 }
@@ -320,6 +381,8 @@ async function run(){
 }
 async function init(){
   for(const [id,name] of layers){const label=elem("label"),c=elem("input");c.type="checkbox";c.checked=true;c.value=id;label.append(c,name);$("layers").append(label);}
+  const exchange=$("layers").querySelector('input[value="exchange"]');
+  exchange.addEventListener("change",()=>{$("appraisalSystems").disabled=!exchange.checked;});
   $("editor").onsubmit=e=>{e.preventDefault();if(!$("submit").disabled)run();};
   $("editor").oninput=()=>{editVersion++;if(result)$("progress").textContent="输入或参数已修改，运行后更新结果";};
   $("appraisalExample").onclick=()=>{

@@ -92,7 +92,7 @@ def _nexus(doc: Record, parent: Record, child: Record, code: str, taxis: str,
             order="interleaved_or_shared_scope"
         attrs["linear_sequence"]=order
         attrs["sequence_reference"]="IFG4 §7.6"
-    relation(doc, code, parent, child, evidence, "clause_nexus",
+    relation(doc, code, parent, child, evidence, attrs.pop("relation_layer","clause_nexus"),
              taxis=taxis, taxis_code="K-003" if taxis == "parataxis" else "K-004",
              family=family, primary=parent["id"], secondary=child["id"],
              parent_nexus_child=parent.get("parent_clause_id") and parent["id"], **attrs)
@@ -138,10 +138,10 @@ def _group_code(governor: Record, root: Record, parent: Record, child: Record) -
 
 
 def _projection(doc: Record, a: Record, b: Record, governor: Record,
-                child_head: Record, tokens: list[Record], direct: bool) -> bool:
+                child_head: Record, tokens: list[Record], direct: bool, **fields) -> bool:
     """Select only licensed speech/cognition predicates; facts and acts enter elsewhere."""
     lemma = governor["lemma"].lower()
-    if lemma not in SAY | THINK:
+    if lemma not in SAY | THINK and not fields.get("quote_frame"):
         return False
     idea = lemma in THINK and lemma not in SAY
     code = ("L-007" if direct else "L-008") if idea else ("L-005" if direct else "L-006")
@@ -149,23 +149,35 @@ def _projection(doc: Record, a: Record, b: Record, governor: Record,
     proposal = (not has_subject and child_head["tag"]=="VB" and
                 (direct or lemma in {"tell","want","ask","order","instruct","urge","advise","wish"}))
     mood = "L-010" if proposal else "L-009"
+    fields.setdefault("source_span",span(governor))
     _nexus(doc, a, b, code, "parataxis" if direct else "hypotaxis", "projection",
            f"{lemma} introduces {'quoted' if direct else 'reported'} content with its own predicate.",
            projection_level="L-002" if idea else "L-001", projection_mode="L-003" if direct else "L-004",
-           projected_speech_function=mood, source_span=span(governor),
+           projected_speech_function=mood, **fields,
            alternatives=["L-014"] if lemma in {"know","remember","forget"} else [])
     if not direct and governor["tag"]=="VBD" and any(t["tag"]=="VBD" or t["text"].lower() in {"could","would"} for t in tokens):
         add(b, "L-018", b["start"], b["end"], "Past reporting frame and past/modal form permit a shifted deictic perspective; original wording is unavailable.", "candidate")
     return True
 
 
-def structure(doc: Record, units: list[Record]) -> None:
+def structure(doc: Record, units: list[Record], quoted_pairs: set | None = None) -> None:
     """Analyse each parser-linked pair once, keeping group/embedded edges outside taxis."""
     by_id = {u["id"]:u for u in units}
     all_tokens = {t["start"]:t for u in units for t in u["tokens"]}
     text = doc["text"]
     bridges=_parenthetical_links(doc,units)
+    bridges.update(quoted_pairs or ())
+    def member_span(starts: list[int]) -> list[int]:
+        """Endpoints stay within one host but identify different verbal groups."""
+        return [starts[0], all_tokens[starts[-1]]["end"]]
     for child in units:
+        for group in child.get("verbal_complexes", []):
+            if not group["code"]:
+                continue
+            relation(doc, group["code"], child, child, group["evidence"], "verbal_group_complex",
+                     source_span=member_span(group["primary_words"]), target_span=member_span(group["secondary_words"]),
+                     source_words=group["primary_words"], target_words=group["secondary_words"],
+                     taxis="parataxis" if group["code"]=="M-006" else "hypotaxis")
         _nominal_groups(doc, child)
         parent = by_id.get(child.get("parent_clause_id"))
         if parent is None or not child["tokens"] or not parent["tokens"]:
@@ -184,6 +196,19 @@ def structure(doc: Record, units: list[Record]) -> None:
         first = tokens[0]["text"].lower()
         parent_tokens = words(parent)
         dep = child.get("relation_hint","").lower()
+        decision = child.get("infinitive_analysis")
+        if decision:
+            code, rank, reason = decision["code"], decision["rank"], decision["evidence"]
+            if rank == "purpose":
+                _nexus(doc,parent,child,code,"hypotaxis","enhancement",reason,
+                       source_role="action",target_role="purpose",marker_span=decision["marker_span"])
+            elif rank == "embedded":
+                relation(doc,code,parent,child,reason,"embedding",source_span=span(host),host_span=span(host))
+            elif rank == "projection":
+                _nexus(doc,parent,child,code,"hypotaxis","projection",reason,
+                       projection_level="L-002" if code=="L-008" else "L-001",projection_mode="L-004",
+                       projected_speech_function="L-010",source_span=span(host))
+            continue
         if dep in {"relcl","acl:relcl","acl","csubj","csubjpass","csubj:pass"} or host["pos"] in {"NOUN","PROPN"} and first == "that" and dep=="ccomp":
             nondef = (dep in {"relcl","acl:relcl"} and first in {"which","who","whom","whose","where"}
                       and text[max(0,tokens[0]["start"]-8):tokens[0]["start"]].rstrip().endswith(","))
@@ -228,11 +253,14 @@ def structure(doc: Record, units: list[Record]) -> None:
                 relation(doc,"L-016",parent,child,"Evaluative attribute with extraposed fact.", "embedding")
                 continue
             punct = text[max(0,tokens[0]["start"]-6):tokens[0]["start"]]
-            direct = any(c in punct for c in '"“‘') or any(t["text"] in {'“','"','‘'} for t in child["tokens"][:2])
+            marked = any(c in punct for c in '"“‘') or any(t["text"] in {'“','"','‘'} for t in child["tokens"][:2])
+            # Delimited quotations are resolved document-wide before this loop.
+            # An isolated or competing quote marker is insufficient for either mode.
+            direct = False
             if (root["start"]<parent_root["start"] and not any("subj" in t["dep"] for t in tokens)
                 and root["tag"]=="VB" and first==root["text"].lower()):
                 direct=True
-            if (dep in {"ccomp","xcomp","parataxis"} or direct) and _projection(doc,parent,child,parent_root,root,tokens,direct):
+            if not marked and (dep in {"ccomp","xcomp","parataxis"} or direct) and _projection(doc,parent,child,parent_root,root,tokens,direct):
                 continue
         cue = prefix(tokens,CLAUSE_CUES)
         if dep=="pcomp" and host["pos"] in {"ADP","SCONJ"}:

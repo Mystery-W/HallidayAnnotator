@@ -55,6 +55,12 @@ def enrich(doc: dict, cfg: dict) -> None:
         if verbal:
             groups["verbal",root]={"kind":"verbal_group_core","start":verbal[0]["start"],"end":verbal[-1]["end"],
                                    "word_starts":[t["start"] for t in verbal],"status":"candidate"}
+        for link in unit.get("verbal_complexes", []):
+            members = sorted(set(link["primary_words"] + link["secondary_words"]))
+            groups["complex",link["event_start"]] = {
+                "kind":link.get("construction","verbal_group_complex"), "word_starts":members, "code":link["code"],
+                "start":members[0], "end":tokens[bisect_left(starts,members[-1])]["end"],
+                "status":"candidate","evidence":link["evidence"]}
         unit["groups"]=list(groups.values())
         for (left,right), codes in roles.items():
             if len({ROLE_FAMILIES[c] for c in codes})>1:

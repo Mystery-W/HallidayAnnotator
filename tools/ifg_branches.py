@@ -78,7 +78,8 @@ def branch_metadata(entries: dict, families: dict, maps: dict, sources: dict) ->
     def visit(node: dict, scope: str) -> None:
         """Annotate each occurrence, since a choice may be reachable on several paths."""
         if node["children"]:
-            node["gloss"] = resolve(scope, node["label"])
+            if "gloss" not in node:
+                node["gloss"] = resolve(scope, node["label"])
             for child in node["children"]:
                 visit(child, scope)
 

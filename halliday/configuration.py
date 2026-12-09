@@ -4,11 +4,13 @@ from __future__ import annotations
 from collections.abc import Mapping
 from copy import deepcopy
 from .common import catalogue, STATUSES
+from .appraisal_systems import network, path
 
 DEFAULT = {"model": "en_core_web_sm", "chunk_chars": 20000, "speaker_labels": True,
            "cohesion_window": 8, "lexical_relations": [], "process_lexicon": {}, "register": {},
            "prosody": [], "systems": [], "statuses": [], "review": [], "token_rules": [],
-           "source_sha256": None, "pronunciations": False, "appraisal_lexicon": {}, "appraisal_window": 3}
+           "source_sha256": None, "pronunciations": False, "appraisal_lexicon": {}, "appraisal_window": 3,
+           "appraisal_systems": ["attitude", "engagement", "graduation"], "appraisal_review":[]}
 
 
 def span_ok(span, size: int) -> bool:
@@ -32,15 +34,31 @@ def config_for(raw: Mapping | None, size: int) -> dict:
     if not isinstance(cfg["model"],str) or not cfg["model"] or type(cfg["speaker_labels"]) is not bool:
         raise ValueError("Expected model name and boolean speaker_labels.")
     codes = catalogue()
+    branches = cfg["appraisal_systems"]
+    if not isinstance(branches, list) or any(x not in ("attitude","engagement","graduation") for x in branches):
+        raise ValueError("appraisal_systems expects attitude, engagement or graduation.")
+    reviews=cfg["appraisal_review"]
+    if not isinstance(reviews,list):
+        raise ValueError("appraisal_review expects a list.")
+    for row in reviews:
+        if (not isinstance(row,dict) or not isinstance(row.get("feature"),str) or row["feature"] not in network()
+                or not span_ok(row.get("span"),size)
+                or not all(isinstance(row.get(k),str) and row[k].strip() for k in ("quote","evidence"))):
+            raise ValueError("appraisal_review requires a feature ID, span, exact quote and evidence.")
     custom = cfg["appraisal_lexicon"]
     if not isinstance(custom,dict):
         raise ValueError("appraisal_lexicon must be an object keyed by lemma.")
     for word,item in custom.items():
         if (not isinstance(word,str) or not word.strip() or not isinstance(item,dict)
-                or set(item)-{"pos","polarity","type"} or item.get("pos") not in ("ADJ","VERB","NOUN")
+                or set(item)-{"pos","polarity","type","subtype"} or item.get("pos") not in ("ADJ","VERB","NOUN","ADV")
                 or item.get("polarity") not in ("positive","negative","exclude")
                 or item.get("type","attitude") not in ("attitude","affect","judgement","appreciation")):
             raise ValueError(f"Invalid appraisal_lexicon entry {word!r}")
+        if "subtype" in item:
+            sub = item["subtype"]
+            if (not isinstance(sub,str) or sub not in network() or item.get("type") not in
+                    ("affect","judgement","appreciation") or item["type"] not in path(sub)):
+                raise ValueError(f"Invalid appraisal subtype for {word!r}")
     cfg["appraisal_lexicon"]={k.strip().casefold():v.copy() for k,v in custom.items()}
     if type(cfg["pronunciations"]) is not bool:
         raise ValueError("pronunciations must be a boolean.")

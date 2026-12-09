@@ -12,6 +12,7 @@ from bisect import bisect_right
 from .common import add
 from .discourse_inventory import NOMINALS, QUALITIES, SAY, THINK
 from .message_context import contextual_messages
+from .quoted_projection import attach_quotations
 from .discourse_lexical import lexical, statistics
 from .discourse_structure import Record, relation, root_of, span, structure, surface, words
 
@@ -19,7 +20,13 @@ PERSONAL=set("i me my mine we us our ours you your yours he him his she her hers
 POINTERS=set("this that these those".split())
 FIRST_SECOND=set("i me my mine we us our ours you your yours".split())
 HUMAN_PRONOUNS=set("he him his she her hers".split())
-EMBEDDED={"embedding_candidate","embedded","group_complex_member","conjunctive_expression"}
+EMBEDDED={"embedding_candidate","embedded","group_complex_member","conjunctive_expression","rank_undetermined"}
+
+
+def is_ranking_verbal(unit: Record) -> bool:
+    """Use the same denominator in the workbench, summary and complexity metrics."""
+    return unit.get("rank_status") not in EMBEDDED and any(
+        t["pos"] in {"VERB","AUX"} for t in unit["tokens"])
 
 
 def _ellipsis(doc: Record, old: Record, new: Record) -> None:
@@ -260,7 +267,8 @@ def _metaphor(doc: Record, unit: Record) -> None:
 def analyze(doc: Record, config: Record) -> None:
     """Enrich a parsed document in place; all decisions refer to real text or supplied evidence."""
     units=[u for u in doc["units"] if u["tokens"]]
-    structure(doc,units)
+    quoted_pairs=attach_quotations(doc,units)
+    structure(doc,units,quoted_pairs)
     _reference(doc,units,config)
     sentences=defaultdict(list)
     for unit in units:
@@ -317,8 +325,7 @@ def _extended_reference(doc: Record, prior: Record, unit: Record) -> None:
 
 def _metrics(doc: Record, units: list[Record]) -> None:
     """Report approximations with reproducible denominators, including fragment policy."""
-    ranked=[u for u in units if u.get("rank_status") not in EMBEDDED
-            and any(t["pos"] in {"VERB","AUX"} for t in u["tokens"])]
+    ranked=[u for u in units if is_ranking_verbal(u)]
     phrases={u["id"] for u in ranked}
     structural=[r for r in doc["relations"] if r.get("layer")=="clause_nexus"
                 and r["source"] in phrases and r["target"] in phrases]

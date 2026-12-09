@@ -44,6 +44,9 @@ function catalog(){
   }
   const list=text("div","","navlist"), rows=[];
   if(q||state.mode==="maps")for(const [key,m] of Object.entries(D.maps))rows.push(["fig-"+key,m.name,"",m.name+" "+m.ref]);
+  if(q)walk(D.maps.appraisal.tree,n=>{
+    if(n.feature)rows.push(["fig-appraisal?feature="+n.feature,n.label,n.gloss.en,"评价 "+n.feature]);
+  });
   if(q)for(const [key,v] of Object.entries(D.codes))rows.push([key,key+"　"+v.zh,v.en,v.path]);
   else if(state.mode==="codes")for(const [f,name] of Object.entries(D.families))rows.push(["group-"+f,f+"　"+name,"",name]);
   if(q||state.mode==="sources")for(const [key,v] of Object.entries(D.sources)){
@@ -104,6 +107,7 @@ function nodeNotes(node,path){
   const kind=gloss?.editorial?"项目导读分组":node.kind==="概念"?"网络节点":node.kind;
   const p=readStart(kind,node.label,gloss?.en||entry?.en);
   field(p,"定义",gloss?.definition||entry?.definition);
+  if(node.feature){field(p,"原书定位",node.source);field(p,"识别方式",node.coverage);}
   if(node.note)field(p,"读法",node.note);
   if(entry)field(p,"判定条件",entry.test);
   if(gloss?.example){
@@ -115,6 +119,8 @@ function nodeNotes(node,path){
   if(node.children.length){const set=text("div","","pills");p.append(set);
     node.children.forEach((c,i)=>set.append(btn(c.label,()=>selectNode(c,path+"."+i,true))));}
   if(node.go)links(p,"继续展开",[["fig-"+node.go,D.maps[node.go].name]]);
+  if(state.mapKey==="appraisal" && (path==="0" || node.feature==="appreciation"))
+    links(p,"词组层的实现示例",codePairs(["J-010"]));
   links(p,"标注项目",codePairs(node.codes));if(map){links(p,"继续研读",(map.routes||[]).map(k=>["fig-"+k,D.maps[k].name]));links(p,"对读原书图表",srcPairs(map.refs));}
   if(!map&&path==="0")field(p,"目录依据","分组沿用项目代码本的路径，可逐项查看定义、例句和原书位置。");
 }
@@ -167,7 +173,14 @@ function openGraph(hash){
   }
   draw();
   if(D.codes[hash]){codeNotes(hash);requestAnimationFrame(()=>{const stage=$("#stage"), el=$("#graph .selected");if(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();stage.scrollLeft+=r.left-s.left-stage.clientWidth/2+el.clientWidth/2;stage.scrollTop+=r.top-s.top-stage.clientHeight/2;}});}
-  else nodeNotes(state.root,"0");
+  else {
+    const feature=new URLSearchParams(location.hash.split("?")[1]).get("feature");
+    let found=false;
+    if(feature && state.mapKey==="appraisal")walk(state.root,(n,p)=>{
+      if(n.feature===feature){found=true;selectNode(n,p,true);}
+    });
+    if(!found)nodeNotes(state.root,"0");
+  }
 }
 function originalImage(source){
   const img=document.createElement("img");img.alt=srcName(source.id)+"　"+source.title;

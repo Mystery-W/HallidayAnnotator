@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Iterator
 
 from .common import add
+from .infinitives import classify, verbal_members
 
 SPEAKER = re.compile(r"^([A-Z][\w.'’-]*(?:[ \t]+[A-Z][\w.'’-]*){0,3}):[ \t]+")
 CLAUSAL = {"advcl", "ccomp", "xcomp", "relcl", "acl", "csubj", "csubjpass", "parataxis","pcomp","oprd"}
@@ -122,6 +123,23 @@ def parse_sentence(sent, offset: int, passage: dict, doc: dict) -> None:
     if not words:
         return
     roots = {t.i: t for t in words if clause_anchor(t)}
+    decisions = {}
+    for i, candidate in list(roots.items()):
+        choice = classify(candidate, sent, offset)
+        if choice:
+            decisions[i] = choice
+            if choice["rank"] == "group":
+                del roots[i]
+    # An infinitive can coordinate further infinitives under the same governor
+    # ("allowed to stay and work"). An overt new Subject or tense starts a clause.
+    for i, candidate in list(roots.items()):
+        previous = decisions.get(candidate.head.i)
+        if (candidate.dep_ == "conj" and previous and previous["rank"] == "group"
+                and candidate.tag_ == "VB" and not any("subj" in t.dep_ or t.tag_ in {"MD","VBD","VBP","VBZ"}
+                                                        for t in candidate.children)):
+            decisions[i] = {**previous, "code":"M-006", "head_start":offset+candidate.head.idx,
+                            "event_start":offset+candidate.idx, "evidence":"Coordinated verbal group with shared infinitival governor."}
+            del roots[i]
     if not roots:
         roots[sent.root.i] = sent.root
     ordered = sorted(roots)
@@ -143,6 +161,20 @@ def parse_sentence(sent, offset: int, passage: dict, doc: dict) -> None:
     buckets = {i: [] for i in roots}
     for t in words:
         owner(t)
+    group_members = {}
+    for i, choice in decisions.items():
+        token = sent.doc[i]
+        if choice["rank"] == "group":
+            primary, secondary = verbal_members(token.head), verbal_members(token)
+            group_members.setdefault(owner(token), []).append({
+                **choice, "primary_words":[offset+t.idx for t in primary],
+                "secondary_words":[offset+t.idx for t in secondary]})
+        elif choice["rank"] == "purpose":
+            # spaCy may attach "in order" to the matrix. Keep the written marker together.
+            start, end = choice["marker_span"]
+            for t in sent.doc[max(sent.start,token.i-8):token.i]:
+                if start <= offset+t.idx < end:
+                    owners[t.i] = i
     # In the English spaCy scheme a coordinator is often attached to its left conjunct.
     # Transfer only when an actual right-hand clausal conjunct is present.
     for t in words:
@@ -169,6 +201,14 @@ def parse_sentence(sent, offset: int, passage: dict, doc: dict) -> None:
                 "rank_status": "embedding_candidate" if anchor.dep_ in {"relcl","acl","csubj","csubjpass"}
                 else "group_or_clause" if anchor.dep_ == "xcomp" else "ranking_candidate",
                 "segments": segments(tokens, doc["text"]), "tokens": tokens, "annotations": []}
+        if i in group_members:
+            unit["verbal_complexes"] = group_members[i]
+        if i in decisions:
+            unit["infinitive_analysis"] = decisions[i]
+            unit["rank_status"] = {"purpose":"ranking","embedded":"embedded","projection":"ranking",
+                                   "undetermined":"rank_undetermined"}[decisions[i]["rank"]]
+            if unit["rank_status"] == "rank_undetermined":
+                unit["kind"] = "rank_candidate"
         if anchor.lower_ == "let":
             event = next((t for t in anchor.children if imperative_let_event(t)),None)
             if event is not None:
@@ -179,10 +219,12 @@ def parse_sentence(sent, offset: int, passage: dict, doc: dict) -> None:
                                             "alternative":"permission" if person.lower_ in {"us","me"} else None})
         doc["units"].append(unit)
         sentence["clause_ids"].append(unit["id"])
-        add(unit, "A-011", unit["start"], unit["end"], "Dependency predicate or fragment root; see owned segments.",
-            "candidate").update(segments=unit["segments"])
-        if unit["rank_status"] == "embedding_candidate":
-            add(unit, "A-014", unit["start"], unit["end"], "Relative, adnominal or subject dependency; check restrictive reading.",
+        if unit["kind"] == "clause":
+            add(unit, "A-011", unit["start"], unit["end"], "Dependency predicate or fragment root; see owned segments.",
+                "candidate").update(segments=unit["segments"])
+        if unit["rank_status"] in {"embedded","embedding_candidate"}:
+            add(unit, "A-014", unit["start"], unit["end"], unit.get("infinitive_analysis",{}).get("evidence",
+                "Relative, adnominal or subject dependency; check restrictive reading."),
                 "candidate")
 
 

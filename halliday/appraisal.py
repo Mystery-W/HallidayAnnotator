@@ -5,17 +5,22 @@ import json
 from collections import defaultdict
 from functools import lru_cache
 from .common import DATA
-from . import literal
+from . import literal, appraisal_systems
+from .appraisal_vocabulary import NOUN_READINGS, PREDICATIVE_NOUNS, STANCE_VERBS
 
 # Conservative single-sense overrides, including familiar predicates and attitudinal nouns.
 # Other adjectives retain the generic category "attitude" when the subtype is not supported.
 SEEDS = {
-    ("ADJ","positive","appreciation"): "good great amazing excellent lovely beautiful wonderful magnificent brilliant fascinating effective reliable durable useful efficient elegant impressive clear superb delicious delightful practical intuitive outstanding affordable worthwhile appealing enjoyable exceptional",
+    ("ADJ","positive","attitude"): "clever",
+    ("ADV","negative","appreciation"): "disappointingly",
+    ("VERB","positive","attitude"): "praise commend",
+    ("VERB","negative","attitude"): "condemn denounce",
+    ("ADJ","positive","appreciation"): "good great amazing excellent lovely beautiful wonderful magnificent brilliant fascinating effective reliable durable useful efficient elegant impressive clear superb delicious delightful practical intuitive outstanding affordable worthwhile appealing enjoyable exceptional harmonious lucid captivating innovative",
     ("ADJ","negative","appreciation"): "bad poor awful terrible ugly outrageous ridiculous appalling dreadful disappointing inadequate useless inefficient unreliable unpleasant clumsy flimsy defective inconvenient disappointing tedious confusing hideous mediocre impractical worthless inaccurate ineffective inferior cumbersome uncomfortable",
     ("ADJ","positive","judgement"): "kind honest brave diligent considerate thoughtful dependable generous capable fair loyal patient competent courageous trustworthy ethical compassionate sincere respectful wise skillful skilful responsible",
     ("ADJ","negative","judgement"): "despicable cruel dishonest cowardly reckless lazy selfish deceitful careless incompetent arrogant rude disloyal foolish irresponsible unethical unjust corrupt vicious contemptible thoughtless disrespectful",
-    ("ADJ","positive","affect"): "happy delighted grateful pleased relieved satisfied proud glad contented excited fond hopeful cheerful",
-    ("ADJ","negative","affect"): "unhappy frustrated worried anxious sad angry afraid terrified disgusted ashamed disappointed miserable nervous distressed resentful furious dismayed",
+    ("ADJ","positive","affect"): "happy delighted grateful pleased relieved satisfied proud glad contented excited fond hopeful cheerful eager",
+    ("ADJ","negative","affect"): "unhappy frustrated worried anxious sad angry afraid terrified disgusted ashamed disappointed miserable nervous distressed resentful furious dismayed reluctant",
     ("VERB","positive","affect"): "like love adore enjoy appreciate admire cherish relish treasure",
     ("VERB","negative","affect"): "dislike hate detest despise resent loathe dread fear regret",
     ("NOUN","positive","judgement"): "hero saint genius",
@@ -41,6 +46,8 @@ def lexicon() -> dict:
     mapping = {(w,"ADJ"):(p,"attitude","pattern") for w,p in terms.items()}
     for (pos,polarity,kind), words in SEEDS.items():
         mapping.update({(w,pos):(polarity,kind,"project") for w in words.split()})
+    for lemma, (kind, _, polarity) in NOUN_READINGS.items():
+        mapping[lemma, "NOUN"] = (polarity, kind, "project")
     for polarity, words in (("positive",literal.POSITIVE),("negative",literal.NEGATIVE)):
         for word in words.split():
             mapping.setdefault((word,"ADJ"),(polarity,"appreciation","literal"))
@@ -53,6 +60,8 @@ def lookup(token: dict, custom: dict) -> tuple | None:
         item = custom.get(word)
         if item and item["pos"] == token["pos"]:
             return None if item["polarity"]=="exclude" else (item["polarity"],item.get("type","attitude"),"user")
+        if word in {"many","few","numerous","countless"} and token["dep"] in {"det","amod","nummod"}:
+            return None
         entry = lexicon().get((word,token["pos"]))
         if entry:
             return entry
@@ -106,6 +115,12 @@ class Sentence:
     def target(self,t: dict,chain: list[dict],kind: str, construction: bool=False) -> dict | None:
         """Resolve an appraised object from modification, affect verb objects or predication."""
         head=chain[1] if len(chain)>1 else t
+        if t["pos"] == "NOUN" and not construction:
+            if t["dep"] == "appos" and head["pos"] in NOMINAL:
+                return head
+            if t["dep"] in {"nsubj","nsubjpass","dobj","obj","vocative","ROOT","pobj"}:
+                if not (t["dep"] == "pobj" and head["lemma"] == "as"):
+                    return t
         if t["pos"]=="VERB":
             return self.child(t,SUBJECT if construction else OBJECT)
         if t["dep"]=="amod" and head["pos"] in NOMINAL:
@@ -167,6 +182,8 @@ class Sentence:
         governors=[]
         for ancestor in chain:
             governors.append(ancestor)
+            if t["pos"] == "NOUN" and t["dep"] in {"nsubj","dobj","obj","appos"}:
+                break
             if t["dep"]=="amod" and ancestor["pos"] in NOMINAL and ancestor["dep"] not in {"attr","oprd"}:
                 break
             if ancestor["pos"] in {"VERB","AUX"} or ancestor["dep"] in {"conj","ccomp","advcl","relcl","xcomp"}:
@@ -205,7 +222,7 @@ class Sentence:
                 commitment="conditional_or_modal"
             if any(x["dep"]=="advcl" and any(y["lemma"] in {"if","unless"} for y in self.children[x["start"]]) for x in children):
                 commitment="conditional_or_modal"
-            if a not in governors and a["lemma"].lower() in REPORT and any(x["dep"]=="neg" for x in children):
+            if a not in governors and self.is_report(a) and any(x["dep"]=="neg" for x in children):
                 commitment="negated_attribution"
         return list(cues.values()),list(modifiers.values()),commitment
 
@@ -215,7 +232,7 @@ class Sentence:
         for a in chain:
             experiencer = kind=="affect" and (a is t and a["pos"]=="VERB" or
                            t["dep"]=="acomp" and t["head"]==a["start"])
-            if a["lemma"].lower() in REPORT or experiencer:
+            if self.is_report(a) or experiencer:
                 subj=self.child(a,SUBJECT)
                 if not subj and a["dep"]=="xcomp":
                     parent=self.by.get(a["head"])
@@ -227,17 +244,71 @@ class Sentence:
                     return obj
         return base
 
+    def is_report(self, token: dict) -> bool:
+        """Extend attribution to new stance verbs when their complement supplies a proposition."""
+        lemma = token["lemma"].lower()
+        return lemma in REPORT or (lemma in STANCE_VERBS and bool(self.child(token, {"ccomp"})))
+
+    def licenses_noun(self, token: dict) -> bool:
+        """Restrict common descriptive senses and exclude a few identifiable uses of a word as a label."""
+        lemma = token["lemma"].lower()
+        children = self.children[token["start"]]
+        head = self.by.get(token["head"], token)
+        if lemma == "fool" and (any(c["lemma"].lower() in {"fruit","raspberry","gooseberry","strawberry","court","april"}
+                                    for c in children) or head["lemma"].lower() in {"gold","day","errand"}):
+            return False
+        if head["lemma"].lower() in {"word","term","noun","spelling","label"} and token["dep"] in {"appos","compound"}:
+            return False
+        if lemma in PREDICATIVE_NOUNS:
+            return token["dep"] in {"attr","oprd","appos"} or (token["dep"] == "pobj" and head["lemma"] == "as")
+        return True
+
+
+def empty_layer(config: dict) -> dict:
+    """Supply the same schema for automatically annotated and human-only outputs."""
+    return {"version":"1.2","systems":config["appraisal_systems"],"mentions":[],"resources":[],
+            "changes":[],"contrasts":[],"reviews":[]}
+
+
+def reviewed(doc: dict, config: dict) -> list[dict]:
+    """Anchor supplied readings to exact quotations; preserve multi-sentence interpretations."""
+    result=[]
+    for row in config["appraisal_review"]:
+        a,b=row["span"]
+        if doc["text"][a:b]!=row["quote"]:
+            raise ValueError("appraisal_review.quote does not match the source span.")
+        route=appraisal_systems.path(row["feature"])
+        if route[1] not in config["appraisal_systems"]:
+            continue
+        sentences=[s["id"] for s in doc["sentences"] if s["start"]<b and a<s["end"]]
+        if not sentences:
+            raise ValueError("appraisal_review must overlap analyzed discourse.")
+        result.append({"id":f"review{len(result)+1}","feature":row["feature"],"path":route,
+                       "system":route[1],"span":[a,b],"expression":row["quote"],"sentences":sentences,
+                       "evidence":row["evidence"],"origin":"human_review","status":"observed"})
+    return result
+
 
 def analyze(doc: dict,config: dict) -> dict:
     """Create explicit opinion mentions and licensed directional changes within a bounded discourse window."""
     mentions=[]
+    resources=[]
+    branches=config["appraisal_systems"]
     units={u["id"]:u for u in doc["units"]}
+    quotes=defaultdict(list)
+    for relation in doc["relations"]:
+        if relation.get("quote_frame") and relation.get("projector"):
+            for uid in relation["quoted_clause_ids"]:
+                quotes[uid].append(relation)
     # Keep history bounded by sentence distance; prohibit accidental cross-paragraph pronoun carryover.
     history=[]
     last_subjects=set()
     last_passage=None
     for si,s in enumerate(doc["sentences"]):
         sent=Sentence([units[c] for c in s["clause_ids"]],doc["text"])
+        resources.extend(appraisal_systems.resources(sent,s,branches))
+        if "attitude" not in branches:
+            continue
         if s["passage_id"]!=last_passage:
             last_subjects=set()
         last_passage=s["passage_id"]
@@ -266,18 +337,42 @@ def analyze(doc: dict,config: dict) -> dict:
             if not entry:
                 continue
             polarity,kind,origin=entry
+            noun_reading = NOUN_READINGS.get(t["lemma"].lower()) if t["pos"] == "NOUN" and origin == "project" else None
+            if noun_reading and not sent.licenses_noun(t):
+                continue
+            if (origin!="user" and t["dep"]=="amod" and t["lemma"] in {"true","real"}
+                    and sent.by[t["head"]]["lemma"].lower() in appraisal_systems.CATEGORY):
+                continue
             chain=sent.chain(t)
             if t["pos"]=="VERB" and not frame and not sent.child(t,OBJECT):
                 continue
             head=sent.target(t,chain,kind,bool(frame))
             targets=sent.targets(head,t)
             target=targets[0] if targets else None
+            if not override and t["lemma"]=="clever" and head:
+                human=head["ent_type"]=="PERSON" or head["lemma"].lower() in PERSON|{"i","we","you","they","he","she"}
+                kind="judgement" if human else "appreciation"
+            if not override and t["lemma"] in {"praise","commend","condemn","denounce"} and head:
+                if head["ent_type"]=="PERSON" or head["lemma"].lower() in PERSON | {"curator","teacher","editor","nurse","driver","worker","colleague"}:
+                    kind="judgement"
             # Duration adjectives require an overt duration target; ordinary physical size is unresolved.
             if not override and t["lemma"] in {"long","short"} and (not head or head["lemma"] not in literal.DURATION):
                 continue
             occupied=end
             speaker=sent.owner[t["start"]].get("speaker")
             holder=sent.holder(t,chain,speaker,kind)
+            if not override and t["lemma"] in {"praise","commend","condemn","denounce"}:
+                sayer=sent.child(t,{"nsubj"})
+                if sayer:
+                    holder=sent.entity(sayer)
+            # A named dialogue turn and a reported voice may differ. Use the innermost
+            # delimited frame only for evaluations without a more local viewpoint.
+            frames_here=[r for r in quotes.get(sent.owner[t["start"]]["id"],())
+                         if r["target_span"][0]<=t["start"]<r["target_span"][1]]
+            if frames_here and (holder.get("span") is None or holder.get("text","").casefold() in {"i","we"}):
+                frame_here=min(frames_here,key=lambda r:r["target_span"][1]-r["target_span"][0])
+                person=frame_here["projector"]
+                holder={**person,"key":person["text"].casefold(),"basis":"quoted voice","projection_id":frame_here["id"]}
             prior_voice=[o for o in history if o["passage"]==s["passage_id"] and si-o["sentence_index"]==1]
             prior_keys={o["holder"]["key"] for o in prior_voice}
             if holder["key"]=="@narrator" and len(prior_keys)==1 and "we@@narrator" in prior_keys and not holder["span"]:
@@ -310,13 +405,22 @@ def analyze(doc: dict,config: dict) -> dict:
                "scope_span":[min([t["start"]]+[r[0] for r in neg]),end],
                "degree":[{"text":x["text"],"span":span(x)} for x in mods],"target":target,"holder":holder,
                "attribution_negators":[span(x) for a in chain if commit=="negated_attribution" and
-                                      a["lemma"].lower() in REPORT for x in sent.children[a["start"]] if x["dep"]=="neg"],
+                                      sent.is_report(a) for x in sent.children[a["start"]] if x["dep"]=="neg"],
                "commitment":commit,"lexicon":origin,"status":"candidate"}
+            feature=appraisal_systems.attitude_feature(kind,t["lemma"].lower(),override if origin=="user" else None)
+            if noun_reading:
+                feature = noun_reading[1]
+            m.update(feature=feature,path=appraisal_systems.path(feature),
+                     realisation="invoked" if origin=="event_candidate" else "inscribed")
+            if t["pos"]=="ADV" and t["dep"]=="advmod" and sent.by[t["head"]]["pos"] in {"VERB","AUX"}:
+                m.update(target_clause=m["clause"],target=None,targets=[])
             mentions.append(m)
             sentence_mentions.append(m)
         history.extend(sentence_mentions)
         last_subjects=recent_subjects
     edges=literal.link(mentions,doc["text"],config["appraisal_window"])
-    return {"version":"1.1","mentions":mentions,"changes":[e for e in edges if e["relation_type"]!="coexisting"],
+    for i, resource in enumerate(resources,1):
+        resource["id"]=f"ar{i}"
+    return {**empty_layer(config),"resources":resources,"mentions":mentions,"changes":[e for e in edges if e["relation_type"]!="coexisting"],
             "contrasts":[e for e in edges if e["relation_type"]=="coexisting"]}
 

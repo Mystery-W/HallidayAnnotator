@@ -4,6 +4,8 @@ A project code can occur on several nodes. Nodes used only to express the book's
 entry conditions have no invented code. Cross-figure continuations use the map key.
 """
 from __future__ import annotations
+import json
+from pathlib import Path
 
 
 def node(label, kind="概念", *children, codes="", note="", go=""):
@@ -47,6 +49,29 @@ def jump(label,key,note=""):
     return leaf(label,note=note,go=key)
 
 
+def appraisal_tree() -> dict:
+    """Build the source-linked semantic tree from the same feature IDs as the tagger."""
+    file = Path(__file__).resolve().parents[1]/"halliday/data/appraisal_network.json"
+    entries = json.loads(file.read_text("utf8"))
+    manual = {"monogloss","invoked","provoke","invite","flag","afford","infusing","mass",
+              "extent","proximity","distribution","normality"}
+    def branch(key: str) -> dict:
+        row = by_id[key]
+        children = [branch(r["id"]) for r in entries if r["parent"]==key]
+        kind = "查阅" if key in {"attitude","graduation","force"} else "择一"
+        n = node(row["zh"],kind if children else "概念",*children)
+        n.update(feature=key,gloss={"en":row["en"],"definition":row["definition"],"example":row.get("example")},
+                 source="Martin & White (2005)，"+row["source"],
+                 coverage="语境研判" if key in manual else "含下级选项" if children else "规则候选")
+        return n
+    by_id = {r["id"]:r for r in entries}
+    root = parallel("评价 · Appraisal",*[branch(key) for key in ("attitude","engagement","graduation")])
+    root["gloss"]={"en":"Appraisal","definition":"语篇人际意义的三个系统可在同一段措辞中共同起作用。",
+                   "example":"Perhaps the index is very useful.　perhaps 引入其他可能，very 提高程度，useful 鉴赏索引的价值。"}
+    root["note"]="第 4–5 章把局部选择放回语篇，考察不同声音怎样积累为立场和评价基调。应用可定位表达、来源和对象；整篇立场需要结合体裁与语境解释。IFG4 表 10-6 可对读同一评估在不同语法位置的实现。"
+    return root
+
+
 def create_maps():
     """Return the authored systems, their primary printed locators and their reading scope."""
     maps={}
@@ -55,7 +80,7 @@ def create_maps():
     put("overview","语言系统总览","IFG4 第1–2章，尤见 §1.1–1.4、§2.5–2.7","全书阅读入口。这里的枝条按观察视角组织；进入具体系统后，再读选择、并选、结构组成和实现条件。",group("语言作为社会符号系统",
         group("情境与意义潜势",leaf("语域 · 语场／语旨／语式","B-001 B-002 B-003"),leaf("实例化 · 系统至语篇","A-002 A-027 A-028"),leaf("实现 · 意义、措辞与表达","A-001 A-022")),
         group("概念元功能",jump("经验 · 小句作为表征","process"),jump("作格 · 事件与致使","agency"),jump("逻辑 · 小句复合","complex")),
-        group("人际元功能",jump("言语交换与语气","speech"),jump("小句的语气评估","mood"),jump("情态系统","modality"),jump("评注附加语","comment"),jump("语篇态度 · 项目扩展","appraisal")),
+        group("人际元功能",jump("言语交换与语气","speech"),jump("小句的语气评估","mood"),jump("情态系统","modality"),jump("评注附加语","comment"),jump("语篇评价 · Martin 与 White","appraisal")),
         group("语篇元功能",jump("主位与信息","theme"),jump("消息连接及衔接","cohesion")),
         group("跨级阶与跨层实现",jump("组、短语与复合","groups"),jump("语法隐喻与表达层","metaphor"))))
     put("speech","交换与语气结构","图4-1、4-3、4-10、4-12、4-13；§4.1–4.4","语义层的交换选择与语法层的语气、结构分别观察。典型陈述用陈述式实现，疑问式也可实现行动请求。",group("小句作为交换",
@@ -128,10 +153,9 @@ def create_maps():
        choice("实现方式",leaf("一致式 congruent","Q-001"),leaf("隐喻式 metaphorical","Q-002")),
        group("隐喻的实现域",leaf("人际 · 语气与情态隐喻","Q-010 Q-011 Q-013"),leaf("概念 · 过程或性质事物化","Q-023 Q-024")),
        group("表达层",leaf("调群划分 tonality","A-024"),leaf("调核位置 tonicity","A-025"),leaf("调型 tone","A-026 R-001 R-002 R-003"))))
-    put("appraisal","语篇态度 · 项目扩展","项目 appraisal 输出；参照 Martin & White (2005)，联系 IFG4 §4.5","项目对字面态度表达、评价对象、来源、否定和跨句变化给出候选。这些字段使用项目内部结构，独立于原书的语气评估网络。",group("语篇态度候选",
-       group("态度表达",leaf("情感 affect"),leaf("判断 judgement"),leaf("鉴赏 appreciation")),
-       group("语境证据",leaf("评价者与评价对象"),leaf("局部否定、原始方向与语境方向")),
-       group("跨句关系",leaf("观点修正"),leaf("对象状态改变"),leaf("不同维度并存")),jump("对读 · 语法评注","comment")))
+    put("appraisal","评价理论 · 态度、介入与级差","Martin & White (2005)，图 1.18、2.3、3.4、3.8",
+        "选择节点查看中英文定义、原书定位与识别方式。态度的表达方式与方向、级差的调节方向均可与类别同时记录。",appraisal_tree())
+    maps["appraisal"]["routes"]=["comment","modality","projection"]
     put("moodadj","语气附加语","图4-25；表4-11–4-13","沿出现语气附加语的分支，再区分时间、情态和强度。",enter("语气附加语 mood Adjunct",
         choice("评估领域",choice("时间性",parallel("相对当下",choice("距离",leaf("远"),leaf("近")),choice("方向",leaf("未来"),leaf("非未来")),codes="E-011"),parallel("相对预期",choice("时限",leaf("自某时起"),leaf("到某时为止")),choice("极性",leaf("肯定"),leaf("否定")),codes="E-012")),
         choice("情态",choice("情态化",leaf("概率","E-001"),leaf("通常性","E-002")),choice("意态调节",leaf("义务","E-003"),leaf("意愿","E-004"))),
