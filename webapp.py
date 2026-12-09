@@ -67,6 +67,7 @@ class Workbench(BaseHTTPRequestHandler):
             return self.reply({"software_version":__version__, "catalogue":catalogue(), "examples":{"apology":lesson["text"], "inversion":"Under no circumstances should we destroy our souls which are hot.", **examples},
                                "lesson":lesson, "appraisal_network":network()})
         files = {"/":("index.html","text/html"), "/app.js":("app.js","text/javascript"),
+                 "/english.js":("english.js","text/javascript"), "/locale.js":("locale.js","text/javascript"),
                  "/style.css":("style.css","text/css"), "/reference":("reference.html","text/html"),
                  "/framework":("framework.html","text/html"), "/framework-rows.js":("framework-rows.js","text/javascript")}
         if path not in files:

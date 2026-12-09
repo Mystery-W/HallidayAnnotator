@@ -20,6 +20,7 @@ def main() -> None:
         page.on("pageerror",lambda e:errors.append(str(e)))
         page.goto(args.url)
         page.locator("#results").wait_for()
+        page.locator("[data-language]").select_option("zh")
         page.locator("#source").fill("I thought the draft was awful. Now it looks good.")
         def submit():
             """Wait for both the server result and the accessible completion feedback."""

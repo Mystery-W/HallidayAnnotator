@@ -146,9 +146,23 @@ def build(output: Path, preview_dir: Path | None, local_book: Path | None = None
     html=(WEB/"network-reader.template.html").read_text("utf-8")
     html=html.replace("/*READER_CSS*/",(WEB/"network-reader.css").read_text("utf-8"))
     html=html.replace("/*READER_JS*/",(WEB/"network-reader.js").read_text("utf-8"))
+    for marker, filename in (("/*ENGLISH_CATALOG*/", "english.js"), ("/*LOCALE_JS*/", "locale.js")):
+        html = html.replace(marker, (WEB / filename).read_text("utf-8"))
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(html.replace("/*READER_DATA*/",payload),encoding="utf-8",newline="\n")
     print(f"{output}: {len(maps)} networks, {len(entries)} codes, {len(sources)} sources, {len(media)} images")
+
+
+def build_reference(output: Path) -> None:
+    """Embed the current display catalogue in the standalone example-tree snapshot."""
+    source = (WEB / "reference.html").read_text("utf-8")
+    start, end = "<!-- BEGIN DISPLAY LOCALE -->", "<!-- END DISPLAY LOCALE -->"
+    before, middle = source.split(start, 1)
+    _, after = middle.split(end, 1)
+    scripts = [(WEB / name).read_text("utf-8") for name in ("english.js", "locale.js")]
+    embedded = "".join("<script>" + script + "</script>" for script in scripts)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(before + start + embedded + end + after, encoding="utf-8", newline="\n")
 
 
 def main() -> None:
@@ -157,8 +171,11 @@ def main() -> None:
     parser.add_argument("--output",type=Path,default=WEB/"framework.html")
     parser.add_argument("--preview-dir",type=Path,help="Optional local preview cache from index_ifg_sources.py")
     parser.add_argument("--local-book",type=Path,help="Private offline edition: link this machine's PDF directly")
+    parser.add_argument("--reference-output", type=Path, help="Also rebuild the self-contained example-tree page")
     args=parser.parse_args()
     build(args.output,args.preview_dir,args.local_book)
+    if args.reference_output:
+        build_reference(args.reference_output)
 
 
 if __name__=="__main__":

@@ -4,3 +4,5 @@
 .join{position:absolute;z-index:1;left:-17px;top:50%;transform:translateY(-50%);background:#f8f8f2;color:#28614c;font:600 14px/1 Georgia,serif;pointer-events:none}
 #inspector details{margin-top:14px}summary{cursor:pointer}
 .node-en{display:block;font:12px/1.35 Arial,sans-serif;color:var(--mute);white-space:normal;overflow-wrap:anywhere;margin-top:3px}
+
+.head-tools{flex-wrap:wrap}.head-tools [data-language]{font:inherit;color:var(--ink);max-width:100%}html[lang=en] .node-en{display:none}

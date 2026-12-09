@@ -11,3 +11,5 @@ table{table-layout:fixed;border-spacing:0;width:max-content;font-size:.87rem}cap
 #chart.compact .band{min-height:26px;padding-block:2px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}
 #chart.compact .band+.band{margin-top:2px}
 @media(pointer:coarse){#chart.compact .band{min-height:38px}}
+
+.mast nav{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}.mast{flex-wrap:wrap;gap:.6rem}.mast [data-language]{color:var(--ink);min-height:32px}

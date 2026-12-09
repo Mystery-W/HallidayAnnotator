@@ -53,9 +53,9 @@ function catalog(){
     if(!q&&((state.chapter&&v.chapter!==Number(state.chapter))||(state.type&&key[0]!==state.type)))continue;
     rows.push([key,srcName(key),v.title,srcName(key)+" "+key]);
   }
-  const filtered=q?rows.filter(r=>strip(r.join(" ")).includes(q)):rows;
+  const filtered=q?rows.filter(r=>strip([...r,...r.map(IFGLocale.english)].join(" ")).includes(q)):rows;
   if(q){
-    const exact=row=>strip(row[0])===q||strip(row[1])===q;
+    const exact=row=>strip(row[0])===q||strip(row[1])===q||strip(IFGLocale.english(row[1]))===q;
     filtered.sort((a,b)=>Number(exact(b))-Number(exact(a)));
   }
   box.append(text("p",q?filtered.length+" 项匹配":(state.mode==="maps"?Object.keys(D.maps).length+" 条研读路线":state.mode==="codes"?Object.keys(D.families).length+" 组 · "+Object.keys(D.codes).length+" 项":filtered.length+" 个编号"),"meta"),list);
@@ -71,7 +71,7 @@ function titleBlock(kicker,title,description){
 function readStart(label,title,desc=""){
   const p=$("#inspector");p.replaceChildren(text("p",label,"meta"),text("h2",title));if(desc)p.append(text("p",desc,"intro"));return p;
 }
-function field(p,label,value){if(value)p.append(text("h3",label),text("p",value));}
+function field(p,label,value,en){if(value){const v=text("p",value);if(en)v.dataset.english=en;p.append(text("h3",label),v);}}
 function links(p,label,pairs){
   if(!pairs.length)return;
   p.append(text("h3",label));const row=text("div","","pills");p.append(row);
@@ -89,11 +89,13 @@ function mapsFor(code){
 }
 function codeNotes(id){
   const c=D.codes[id],p=readStart("项目代码　/　"+id,c.zh,c.en+"　·　"+c.unit);
+  p.querySelector("h2").dataset.english=c.en;
   field(p,"定义",c.definition);field(p,"判定条件",c.test);if(c.form)field(p,"形式与证据",c.form);
   if(c.example)p.append(text("h3","例子"),text("blockquote",c.example));
   if(c.reading)field(p,"例释",c.reading);
   const paths=[c.path,...(c.other_paths||[])],active=paths[state.entryIndex]||paths[0];
-  field(p,"项目路径",active.split(">").join(" › "));
+  const glossary=D.branches[id.split("-")[0]];
+  field(p,"项目路径",active.split(">").join(" › "),active.split(">").map(part=>glossary?.[part]?.en||IFGLocale.english(part)).join(" › "));
   links(p,"其他入口",paths.flatMap((path,i)=>path===active?[]:[[id+(i?"?entry="+i:""),path.split(">").join(" › ")]]));
   field(p,"原书定位",c.reference+"　"+c.pdf_pages);
   links(p,"对读原书图表",srcPairs(c.refs));links(p,"相关系统网络",mapsFor(id));
@@ -106,6 +108,10 @@ function nodeNotes(node,path){
   const entry=node.codes.length===1?D.codes[node.codes[0]]:null;
   const kind=gloss?.editorial?"项目导读分组":node.kind==="概念"?"网络节点":node.kind;
   const p=readStart(kind,node.label,gloss?.en||entry?.en);
+  if(gloss?.en||entry?.en){
+    p.querySelector("h2").dataset.english=gloss?.en||entry.en;
+    p.querySelector(".intro")?.classList.add("node-en");
+  }
   field(p,"定义",gloss?.definition||entry?.definition);
   if(node.feature){field(p,"原书定位",node.source);field(p,"识别方式",node.coverage);}
   if(node.note)field(p,"读法",node.note);
@@ -142,6 +148,7 @@ function draw(){
       else selectNode(n,path,true);
     },"node");b.append(text("span",n.code||(n.children.length?n.kind:(n.go?"关联网络":"选择项")),"rel"),text("strong",n.label));
     const english=n.code?D.codes[n.code].en:n.gloss?.en;
+    if(english)b.querySelector("strong").dataset.english=english;
     if(n.children.length&&english&&!n.label.toLowerCase().includes(english.toLowerCase())){
       const term=text("small",english,"node-en");term.lang="en";b.append(term);
     }

@@ -217,7 +217,11 @@ function inspect(item){
     a.href="/framework#"+encodeURIComponent(item.code)+(alt>=0?"?entry="+(alt+1):"");a.target="_blank";a.rel="noopener";pane.append(a);
   }
   const quote=elem("p","“"+surface(ranges)+"”");quote.lang="en";pane.append(quote);
-  if(item.evidence)pane.append(elem("p",item.evidence));
+  if(item.evidence){
+    const note=elem("p",item.evidence);
+    if(item.raw?.reviewer||["user_rule","human_review"].includes(item.raw?.origin))note.translate=false;
+    pane.append(note);
+  }
   if(item.link){const r=item.link;
     pane.append(elem("p",r.source+" “"+surface(endpoint(r,"source"))+"” → "+r.target+" “"+surface(endpoint(r,"target"))+"”"));
     if(r.projector)pane.append(elem("p","投射者　"+r.projector.text));
@@ -343,6 +347,11 @@ function present(d,ids){
   result=d;activeLayers=new Set(ids);cps=Array.from(d.text);index=makeIndex();$("results").hidden=false;
   $("readingLabel").hidden=d.text!==setup.lesson.text;
   const summary=d.summary;
+  const count=(n,word)=>n+" "+word+(n===1?"":"s");
+  $("counts").dataset.english=count(summary.sentences,"sentence")+" · "+count(summary.clause_candidates,"clause candidate")+
+    (summary.ranking_verbal_clauses!=null?" (ranking verbal clauses: "+summary.ranking_verbal_clauses+
+      ", embedded clauses: "+summary.embedded_clauses+")":"")+
+    (summary.rank_undetermined?" · "+count(summary.rank_undetermined,"unresolved rank"):"")+" · "+count(summary.relations,"relation");
   $("counts").textContent=summary.sentences+" 个书写句 · "+summary.clause_candidates+" 个小句候选"+
     (summary.ranking_verbal_clauses!=null?"（其中级阶动词小句 "+summary.ranking_verbal_clauses+"，嵌入小句 "+summary.embedded_clauses+"）":"")+
     (summary.rank_undetermined?" · 另有 "+summary.rank_undetermined+" 处级阶待定":"")+" · "+summary.relations+" 条关系";
@@ -386,12 +395,12 @@ async function init(){
   $("editor").onsubmit=e=>{e.preventDefault();if(!$("submit").disabled)run();};
   $("editor").oninput=()=>{editVersion++;if(result)$("progress").textContent="输入或参数已修改，运行后更新结果";};
   $("appraisalExample").onclick=()=>{
-    if($("custom").value.trim()&&!confirm("用领域评价词典示例替换编辑框中的配置？"))return;
+    if($("custom").value.trim()&&!confirm(IFGLocale.text("用领域评价词典示例替换编辑框中的配置？")))return;
     $("custom").value=JSON.stringify({appraisal_window:3,appraisal_lexicon:{modular:{pos:"ADJ",type:"appreciation",polarity:"positive"}}},null,2);
     editVersion++;$("progress").textContent="已填入评价词典，运行后生效";
   };
   $("sample").onchange=()=>{if(setup){$("source").value=setup.examples[$("sample").value];$("progress").textContent="已载入例文，可调整参数后运行";}};
-  $("dictionary").onclick=()=>{if($("custom").value.trim()&&!confirm("用评价词规则示例替换编辑框中的配置？"))return;
+  $("dictionary").onclick=()=>{if($("custom").value.trim()&&!confirm(IFGLocale.text("用评价词规则示例替换编辑框中的配置？")))return;
     $("custom").value=JSON.stringify({token_rules:[{code:"J-010",pattern:[{lemma:"despicable",pos:"ADJ"}],evidence:"自定义词典将 despicable 列为人际修饰语候选。"}]},null,2);
     editVersion++;$("progress").textContent="已填入规则，运行后生效";};
   $("sentence").onchange=()=>goTo(+$("sentence").value);
