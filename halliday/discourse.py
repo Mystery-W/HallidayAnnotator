@@ -345,8 +345,12 @@ def _metrics(doc: Record, units: list[Record]) -> None:
         "counting_policy":"NOUN, PROPN, VERB, ADJ and ADV tokens divided by ranking verbal clauses; embedded clauses, group members and nonverbal fragments excluded from the denominator. Intricacy uses ranking clauses per rooted complex, including singleton complexes.",
     }
     if n:
-        add(doc,"Q-029",0,len(doc["text"]),"POS-based lexical item proxy divided by ranking verbal clause candidates; see discourse_metrics.","candidate")
-        add(doc,"Q-030",0,len(doc["text"]),"Ranking verbal clauses per rooted clause complex, including singletons; see discourse_metrics.","candidate")
+        for code, metric, numerator, denominator in (
+            ("Q-029", "lexical_density", lexical_items, n),
+            ("Q-030", "grammatical_intricacy", n, len(heads)),
+        ):
+            row = add(doc, code, 0, len(doc["text"]), doc["discourse_metrics"]["counting_policy"], "candidate")
+            row.update(value=doc["discourse_metrics"][metric], numerator=numerator, denominator=denominator)
 
 
 def _complexes(doc: Record, units: list[Record]) -> None:

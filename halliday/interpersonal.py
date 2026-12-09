@@ -12,7 +12,8 @@ from collections import defaultdict
 
 from .common import add, edge
 from .vocatives import detect as detect_vocatives
-from ._ifg_groups import (Clause, NEGATIVE, NOMINAL, SUBJECT, Token, form, key,
+from .clause_choices import freedom_of, polarity_of
+from ._ifg_groups import (Clause, NEGATIVE, NOMINAL, SUBJECT, Token, finiteness, form, key,
                           nominal_groups, phrase_groups, verbal_group)
 
 # Seed realizations, not a closed inventory of the meanings these realize.
@@ -188,28 +189,29 @@ def _fronted(c: Clause, t: Token) -> list[Token]:
     return c.nominal(current) if current["pos"] in NOMINAL | {"ADV","ADJ"} else [t]
 
 
-def _mood(c: Clause, i: int, previous: dict | None) -> str | None:
+def _mood(c: Clause, i: int, previous: dict | None, freedom: str | None) -> str | None:
     """Select grammatical mood separately from likely exchange function."""
     first = c.words[i]
     w, rest = form(first), [form(t) for t in c.words[i+1:]]
     segment = c.source[c.unit["start"]:c.unit["end"]].rstrip()
-    bound = c.unit.get("relation_hint") in {"advcl","relcl","acl","csubj","csubjpass","xcomp","ccomp"}
+    if freedom != "free":
+        return None
     wh = w in _WH or (first["pos"] == "ADP" or first["dep"] in {"prep","agent"}) and any(form(n) in _WH for n in _fronted(c,first))
-    if c.event and not bound and wh and segment.endswith("!") and (
+    if c.event and wh and segment.endswith("!") and (
         w == "what" and rest[:1] in (["a"], ["an"]) or w == "how" and len(rest) > 1 and c.words[i+1]["pos"] in {"ADJ","ADV"}
     ):
         code = "D-026"
-    elif wh and not bound and not (w == "what" and c.subject and c.subject["dep"] == "csubj") and (
+    elif wh and not (w == "what" and c.subject and c.subject["dep"] == "csubj") and (
             segment.endswith("?") or c.finite and (c.subject is first or c.subject is None or c.finite["start"] < c.subject["start"])):
         code = "D-024"
-    elif not bound and w == "do" and rest[:2] in (["not","you"],["n't","you"]) and not segment.endswith("?"):
+    elif w == "do" and rest[:2] in (["not","you"],["n't","you"]) and not segment.endswith("?"):
         c.note("D-025",c.tokens,"Negative DO before explicit addressee; a rhetorical question can compete",
                "candidate",alternatives=["D-023"])
         return "D-025"
-    elif c.subject and c.finite and c.finite["start"] < c.subject["start"] and not bound:
+    elif c.subject and c.finite and c.finite["start"] < c.subject["start"]:
         # A fronted negative or locative can also trigger inversion.
         code = "D-023" if first is c.finite or segment.endswith("?") else "D-022"
-    elif not bound and c.event and (c.unit.get("imperative_let") or
+    elif c.event and (c.unit.get("imperative_let") or
             c.subject is None and (c.event["tag"] == "VB" or
                                     any(a["code"] == "D-021" for a in c.unit["annotations"]) and c.event["tag"] == "VBP" or
                                     w == "do" and rest[:1] in (["not"], ["n't"]))):
@@ -314,7 +316,7 @@ def _functions(c: Clause, mood: str | None, previous: dict | None) -> None:
            "Commodity associated with proposed speech function","candidate")
 
 
-def _structure(c: Clause, mood: str | None) -> None:
+def _structure(c: Clause, mood: str | None, freedom: str | None) -> None:
     """Identify mood block, residue and polarity with token membership for overlap."""
     f, s, vg = c.finite, c.subject, c.verbs
     subject = c.nominal(s) if s else []
@@ -342,16 +344,18 @@ def _structure(c: Clause, mood: str | None) -> None:
         for t in c.words:
             if t["start"] not in c.address_starts and t["dep"] in {"dobj","obj","iobj","dative","attr","oprd","acomp"}:
                 c.note("D-016", c.subtree(t),"Complement identified by object/attribute dependency","candidate")
-        neg = [t for t in c.words if t["dep"] == "neg" or form(t) in NEGATIVE]
-        c.note("D-029", neg or ([f] if f else [c.event]), "Overt negative evidence" if neg else "No local negative operator found",
-               "inferred" if neg else "candidate", "negative" if neg else "positive")
-        c.note("D-028", vg, "Finite morphology or modal identified" if f else "Uninflected/participial predicate",
-               "candidate" if not f else "inferred","finite" if f else "nonfinite_or_imperative")
-        if c.unit.get("relation_hint") != "conj":
-            bound = bool(c.unit.get("parent_clause_id"))
-            c.note("D-027", c.tokens, "Local dependency relation to another clause", "candidate", "bound" if bound else "free")
-        if f and form(f) in {"do","did","does"} and mood == "D-022" and not neg and c.event is not f:
-            c.note("J-035", [f], "Affirmative emphatic DO in declarative", "candidate")
+        polarity, cues, reason = polarity_of(c)
+        c.note("D-029", cues, reason, "undetermined" if not polarity else
+               "inferred" if polarity == "negative" else "candidate", polarity)
+        c.note("D-027", c.tokens, "Position of this clause and its coordination host in the nexus",
+               "candidate" if freedom else "undetermined", freedom)
+        if freedom == "bound":
+            choice = finiteness(c, mood)
+            c.note("D-028", vg, "Bound clause: finite operator or non-finite predicate (Fig. 4-24)",
+                   "inferred" if choice else "undetermined", choice)
+        if f and form(f) in {"do","did","does"} and mood == "D-022" and polarity == "positive" and c.event is not f:
+            row = c.note("J-035", [f], "Written affirmative auxiliary DO; stress requires prosodic evidence", "candidate", "written_do")
+            row["origin"] = "written_form"
 
 
 def _response(c: Clause, previous: dict | None) -> None:
@@ -362,7 +366,7 @@ def _response(c: Clause, previous: dict | None) -> None:
     clause = " ".join(form(t) for t in c.words)
     if "D-005" in prior and re.match(r"^(yes|no|sure|thanks|thank you|please do)\b", clause):
         n = 7
-    elif "D-006" in prior and re.match(r"^(i (will|wo|can)|okay|ok|sure|all right)\b", clause):
+    elif "D-006" in prior and re.match(r"^(i (will|wo|can)|no|okay|ok|sure|all right)\b", clause):
         n = 8
     elif "D-004" in prior:
         n = 10
@@ -370,7 +374,18 @@ def _response(c: Clause, previous: dict | None) -> None:
         n = 9
     else:
         return
-    c.note(key("D",n),c.tokens,f"Response to previous speaker in {previous['id']}","candidate")
+    refusal = bool(re.match(r"^(no\b|i (?:will|wo|ca|can) (?:not|n't)\b)", clause))
+    if n == 7:
+        value = "decline" if refusal else "accept"
+    elif n == 8:
+        value = "refuse" if refusal else "undertake"
+    elif n == 9:
+        value = "contradict" if refusal else "acknowledge"
+    else:
+        ignorance = re.search(r"\b(?:do n't know|do not know|no idea|not sure)\b", clause)
+        value = "disclaim" if ignorance else "answer"
+    response = c.note(key("D",n),c.tokens,f"Response to previous speaker in {previous['id']}","candidate",value)
+    response["responds_to"] = previous["id"]
     if n == 10 and not c.event and clause not in _MINOR:
         c.note("C-029", c.tokens, "Fragment following a question; omitted material depends on prior turn", "candidate")
     if n in {8,9,10} and (not c.event or c.finite is c.event and c.finite and form(c.finite) in {"has","have","had","did","do","is","are","will","can"}):
@@ -558,7 +573,8 @@ def _prosody(doc: dict, supplied: list, clauses: dict[str, Clause]) -> None:
             raise ValueError("prosody.basis must be annotation or illustration")
         status = "candidate" if hypothetical else "observed"
         note = f"{provenance}; supplied tone {tone}"
-        add(doc,key("R",_TONE[tone]),start,end,note,status)["origin"] = obs.get("basis","annotation")
+        first_record = len(doc["annotations"])
+        add(doc,key("R",_TONE[tone]),start,end,note,status)
         add(doc,"D-034",start,end,note,status)["value"] = str(tone)
         add(doc,"C-021",start,end,"Externally delimited tone group interpreted as information unit","inferred")
         if "given" in parts:
@@ -588,6 +604,10 @@ def _prosody(doc: dict, supplied: list, clauses: dict[str, Clause]) -> None:
                 read = 20
             if read:
                 add(doc,key("R",read),start,end,"Typical KEY association of supplied tone with inferred grammatical mood","candidate")
+        for row in doc["annotations"][first_record:]:
+            row.update(origin=obs.get("basis","annotation"), source=provenance, tone_group_span=[start,end])
+            if hypothetical:
+                row["status"] = "candidate"
 
 
 def analyze(doc: dict, config: dict) -> None:
@@ -598,6 +618,7 @@ def analyze(doc: dict, config: dict) -> None:
     coordinates. Missing prosody is recorded once, outside the asserted labels.
     """
     clauses, previous_by_sentence = {}, {}
+    unit_index = {u["id"]: u for u in doc["units"]}
     previous = None
     speakers = {p["speaker"].casefold() for p in doc["passages"] if p.get("speaker")}
     for unit in doc["units"]:
@@ -619,14 +640,15 @@ def analyze(doc: dict, config: dict) -> None:
             continue
         phrases = _lexical_items(c)
         prefix,i = _onset(c,phrases)
-        mood = _mood(c,i,prior)
+        freedom = freedom_of(unit, unit_index, doc["text"])
+        mood = _mood(c,i,prior,freedom)
         words = " ".join(form(t) for t in c.words)
         if (words in _MINOR or addresses and remaining in _MINOR | _CONT) and not c.finite:
             c.note("C-030",c.tokens,"Conventional greeting, call or brief response","candidate")
         else:
             _theme(c,prefix,i,mood,addresses)
         _modality(c,phrases,mood)
-        _structure(c,mood)
+        _structure(c,mood,freedom)
         _functions(c,mood,prior)
         if not unit.get("parent_clause_id"):
             _response(c,prior)

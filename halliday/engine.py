@@ -11,6 +11,26 @@ from .parsing import parse
 from . import appraisal
 
 
+def clause_checks(unit: dict) -> dict:
+    """Report applicability apart from labels. Inspect unfiltered spans so hiding a row never implies absence."""
+    rows = unit["annotations"]
+    minor = any(a["code"] == "C-030" for a in rows)
+    freedom = next((a.get("value") for a in rows if a["code"] == "D-027"), None)
+    checks = {}
+    for code in ("D-027", "D-028", "D-029"):
+        choice = next((a for a in rows if a["code"] == code and a.get("value")), None)
+        if choice:
+            checks[code] = {"state":"selected", "value":choice["value"], "status":choice["status"]}
+        elif minor or code == "D-028" and freedom == "free":
+            checks[code] = {"state":"not_applicable", "reason":"minor_clause" if minor else "free_clause"}
+        else:
+            checks[code] = {"state":"undetermined"}
+    addresses = [a for a in rows if a["code"] == "D-021"]
+    checks["D-021"] = {"state":"detected" if addresses else "not_detected", "count":len(addresses),
+                       "spans":[[a["start"],a["end"]] for a in addresses]}
+    return checks
+
+
 def annotate(text: str, config: dict | None = None) -> dict:
     """Analyze the complete text. Parser batches share one coordinate system and discourse history."""
     if not isinstance(text,str):
@@ -39,8 +59,20 @@ def annotate(text: str, config: dict | None = None) -> dict:
                 and (not cfg["statuses"] or row["status"] in cfg["statuses"]))
 
     counts = Counter()
+    families = sorted({code.split("-")[0] for code in catalogue()})
+    doc["output_scope"] = {
+        "selected_families": cfg["systems"] or families,
+        "disabled_families": sorted(set(families) - set(cfg["systems"] or families)),
+        "status_filter": cfg["statuses"], "prosody_supplied": bool(cfg["prosody"]),
+        "pronunciation_dictionary_requested": cfg["pronunciations"],
+    }
     for container in [doc,*doc["units"]]:
+        if container is not doc and container.get("kind") == "clause" and not cfg["statuses"] and (
+                not cfg["systems"] or "D" in cfg["systems"]):
+            container["checks"] = clause_checks(container)
         container["annotations"]=[a for a in container["annotations"] if selected(a)]
+        for row in container["annotations"]:
+            row["owner_id"] = container["id"]
         counts.update(a["status"] for a in container["annotations"])
     # Taxis, projection and reference have simultaneous axes. Keep one relation edge, even
     # when the user selects only an accompanying axis (e.g. K in reported locution L).

@@ -8,7 +8,7 @@ from .common import catalogue, STATUSES
 DEFAULT = {"model": "en_core_web_sm", "chunk_chars": 20000, "speaker_labels": True,
            "cohesion_window": 8, "lexical_relations": [], "process_lexicon": {}, "register": {},
            "prosody": [], "systems": [], "statuses": [], "review": [], "token_rules": [],
-           "source_sha256": None, "pronunciations": True, "appraisal_lexicon": {}, "appraisal_window": 3}
+           "source_sha256": None, "pronunciations": False, "appraisal_lexicon": {}, "appraisal_window": 3}
 
 
 def span_ok(span, size: int) -> bool:

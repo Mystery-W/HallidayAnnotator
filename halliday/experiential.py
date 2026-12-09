@@ -205,14 +205,17 @@ class Frame:
 
     def mark(self, code: str, evidence: str, token: Token | None = None, *,
              status: str = "inferred", span: tuple[int, int] | None = None,
-             phrase: bool = False, alternatives: list[str] | None = None) -> dict | None:
+             phrase: bool = False, alternatives: list[str] | None = None, value: str | None = None) -> dict | None:
         """Emit an anchored category; repeated calls for the same code/span are avoided."""
         where = span or self.span(token or self.root, phrase)
         if not where:
             return None
         if any(a["code"] == code and (a["start"], a["end"]) == where for a in self.u["annotations"]):
             return None
-        return add(self.u, code, *where, evidence, status, alternatives)
+        row = add(self.u, code, *where, evidence, status, alternatives)
+        if value is not None:
+            row["value"] = value
+        return row
 
     def role(self, code: str, token: Token | None, reason: str,
              erg: str | None = None, *, provisional: bool = False,
@@ -408,9 +411,9 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
                     children: list[dict], overrides: dict) -> str | None:
     """Choose licensed delicacy axes and return the selected relational matrix cell."""
     v = lemma(f.root)
-    def detail(code: str, rationale: str, alternatives: list[str] | None = None) -> None:
+    def detail(code: str, rationale: str, alternatives: list[str] | None = None, value: str | None = None) -> None:
         """Subtyping of a lexically possible process remains an analysis candidate."""
-        f.mark(code, rationale, status="candidate", alternatives=alternatives)
+        f.mark(code, rationale, status="candidate", alternatives=alternatives, value=value)
     if p == MATERIAL:
         fine = MATERIAL_FINE.get(v)
         if v == "run" and lemma(s) in {"pump", "machine", "engine", "motor", "program", "programme"}:
@@ -466,8 +469,6 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
             dimension, column = "F-023", 1
         else:
             dimension, column = "F-022", 0
-        if assigned and dimension == "F-022":
-            detail("F-031", "Intensive relation assigned by an external participant.")
         identifying = bool(v in REPRESENT or v in CAUSAL_REL or v in {"lead", "result"} or (assigned and (v in ASSIGN or
                            (secondary.get("pos") in NP_POS and lemma(secondary) in ROLES and v == "make")))
                            or (v == "be" and possessive)
@@ -480,11 +481,17 @@ def process_details(f: Frame, p: str, s: Token | None, o: Token | None,
         detail(mode, "Identification/attribution hypothesis using complement, referential cues and lexical frame.",
                ["F-025" if identifying else "F-026"] if v == "be" and o and o.get("pos") != "ADJ" else None)
         matrix = f"F-{55 + 2 * column + int(identifying):03d}"
-        detail(matrix, "Intersection of " + dimension + " and " + mode + "; count once per selected delicacy.")
-        if not identifying and o and dimension == "F-022":
-            detail("F-027", "Entity or quality attribute: " + str(o.get("pos")))
+        cell = f.mark(matrix, "Intersection of " + dimension + " and " + mode, status="candidate")
+        if cell:
+            cell["derived_from"] = [dimension, mode]
+        attribute = secondary if assigned else o
+        if not identifying and attribute and dimension == "F-022":
+            pos = attribute.get("pos")
+            value = "quality" if pos == "ADJ" else "entity" if pos in NP_POS else None
+            f.mark("F-027", "Attribute realization: " + str(pos), span=f.span(attribute),
+                   status="candidate" if value else "undetermined", value=value)
         if matrix == "F-055" and v in {"be", "become", "remain", "turn", "grow", "get"}:
-            detail("F-028", "Neutral relation." if v == "be" else "Phased relation.")
+            detail("F-028", "Lexical phase of intensive attribution: " + v, value="neutral" if v == "be" else "phased")
         return matrix
     elif p == BEHAVIOURAL:
         detail("F-032", "Behaviour candidate; physiological and expressive acts grade into other processes.")
@@ -527,8 +534,6 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
     affected = False
     medium = False
     if p == MATERIAL:
-        f.mark("F-007", "Material configuration; transitivity depends on an affected participant.",
-               status="candidate")
         kind = "G-002"
         if patient and lemma(patient) in COGNATE.get(v, ()):
             kind = "G-004"
@@ -541,6 +546,8 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
             f.role("G-005", s, "Promoted Recipient with separate material goods.", "I-004",
                    provisional=True)
             patient, kind, converted = o, "G-002", True
+        f.mark("F-007", "Material configuration with or without an identified Goal.",
+               status="candidate", value="transitive" if converted else "intransitive")
         if lemma(s) == "it" and v in WEATHER and not o:
             f.mark("I-005", "Participantless meteorological event; dummy it has only interpersonal/textual function.",
                    status="candidate")
@@ -621,7 +628,7 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
         if matrix == "F-055" and v == "make" and small and actor:
             f.role("G-018", actor, "Attributor in a complex causative adjectival construction.",
                    "I-002", provisional=True)
-            f.mark("F-031", "Assigned quality is realized in a small clause.", status="candidate")
+            f.mark("F-031", "Assigned quality is realized in a small clause.", status="candidate", value="assigned")
             inner = Frame(small, f.text)
             quality = inner.by_start[small["root_start"]]
             bearer = inner.child(quality, "nsubj")
@@ -637,6 +644,9 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
             s, o, affected = o, assigned, True
         else:
             assigned = None
+        if matrix in {"F-055", "F-056"}:
+            f.mark("F-031", "Assignment inferred from the intensive relational frame and its participants.",
+                   status="candidate", value="assigned" if assigned else "unassigned")
         prep = f.child(f.root, "prep")
         pp_span = f.pp(prep)[0] if (not o and prep and v in BE | POSSESS | {"result", "depend", "lead", "hinge"}
                                     and prep["start"] > f.root["start"]) else None
@@ -675,7 +685,8 @@ def assign_roles(f: Frame, p: str, s: Token | None, o: Token | None,
         medium = bool(s)
     if passive:
         f.mark("I-008", "Receptive verbal frame with passive subject or auxiliary.")
-        f.mark("I-009", "Overt by-agent present." if agent else "No overt by-agent found.", status="candidate")
+        f.mark("I-009", "Overt by-agent present." if agent else "No overt by-agent found.",
+               status="candidate", value="overt_agent" if agent else "no_overt_agent")
     if affected or (passive and p == MATERIAL):
         f.mark("I-006", "Effective configuration candidate licensed by role configuration.", status="candidate")
         if not passive:
@@ -706,6 +717,27 @@ QUALITY = {"carefully", "slowly", "quickly", "fast", "rapidly", "gently", "smoot
            "loudly", "clearly", "accurately", "precisely", "efficiently", "eagerly", "well", "badly"}
 
 
+def location_facets(tokens: list[Token]) -> dict[str, str]:
+    """Describe independent axes in Tables 5-31/32, leaving unlicensed values open."""
+    words = [t["text"].casefold() for t in tokens]
+    first, forms = words[0], set(words)
+    near = {"here","now","nearby","recently","today"}
+    remote = {"there","then"}
+    facets = {"reference": "undetermined", "motion": "undetermined"}
+    if forms & (near | remote | {"yesterday","tomorrow","ago","last","next","this"}):
+        facets["reference"] = "relative"
+        if forms & (near | remote):
+            facets["distance"] = "near" if forms & near else "remote"
+    elif any(t.get("ent_type") in {"GPE","LOC","FAC"} for t in tokens) or any(
+            re.fullmatch(r"(?:\d{4}|\d{1,2}:\d{2}|noon|midnight)", word) for word in words):
+        facets["reference"] = "absolute"
+    if first in {"from","since","off","toward","towards","to","into","onto","until","till"}:
+        facets.update(motion="motion", direction="away" if first in {"from","since","off"} else "towards")
+    elif first in {"in","on","at","during"} or first in near | remote:
+        facets["motion"] = "rest"
+    return facets
+
+
 def circumstances(f: Frame, p: str) -> None:
     """Use attachment, PP idioms and measurement heads to propose circumstance types.
 
@@ -722,8 +754,12 @@ def circumstances(f: Frame, p: str) -> None:
         f.mark(code, why, span=where, status="candidate", alternatives=alternatives)
         covered.append(where)
         if code in {"H-004", "H-005"}:
-            f.mark("H-023", "Location also admits absolute/relative or rest/motion description.",
-                   span=where, status="candidate")
+            members = [t for t in f.tokens if where[0] <= t["start"] < where[1]]
+            facets = location_facets(members)
+            row = f.mark("H-023", "Locative expression and named or deictic anchor (Tables 5-31/32).",
+                         span=where, status="candidate" if any(v != "undetermined" for v in facets.values()) else "undetermined")
+            if row:
+                row["facets"] = facets
     lowers = [t["text"].lower() for t in f.tokens]
     # Longest lexical match, then extend it through the last marker's nominal argument.
     for idx, tok in enumerate(f.tokens):

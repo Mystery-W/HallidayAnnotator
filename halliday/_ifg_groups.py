@@ -36,6 +36,17 @@ def key(prefix: str, n: int) -> str:
     return f"{prefix}-{n:03d}"
 
 
+def finiteness(c: Clause, mood: str | None) -> str | None:
+    """IFG4 §6.3.5: free imperatives take a non-finite verbal group, including negative DO."""
+    if mood == "D-025":
+        return "nonfinite"
+    if c.finite:
+        return "finite"
+    if c.event and c.event["tag"] in {"VB", "VBG", "VBN"}:
+        return "nonfinite"
+    return None
+
+
 class Clause:
     """Index local dependency arcs, excluding words owned by another unit."""
 
@@ -216,7 +227,10 @@ def nominal_groups(c: Clause, appraisal_lexicon: dict | None = None) -> None:
             c.note("J-012", [t], "Lexical head or personal pronoun realizing Thing")
         if t["tag"] in {"NN", "NNS", "NNP", "NNPS", "PRP", "WP"}:
             number = "plural" if t["tag"] in {"NNS", "NNPS"} or form(t) in {"we", "us", "they", "them"} else "unspecified" if form(t) in {"you", "who"} else "singular"
-            c.note("J-019", [t], "Pronoun form or nominal inflection", value=number)
+            person = ("first" if form(t) in {"i","me","we","us"} else
+                      "second" if form(t) == "you" else "third")
+            row = c.note("J-019", [t], "Grammatical person and nominal number", value=number)
+            row["facets"] = {"person": person, "number": number}
         for child in c.children[t["start"]]:
             spelling, relation = form(child), child["dep"]
             code = None
@@ -310,8 +324,9 @@ def verbal_group(c: Clause, mood: str | None) -> None:
     c.note("J-023", [event], "Lexical Event at the end of the verbal group")
     if f:
         c.note("J-021", [f], "Finite operator or fused lexical finite")
-    c.note("J-024", vg, "Finiteness licensed by inflection or a modal" if f else "No finite inflection identified",
-           value="finite" if f else "nonfinite_or_imperative")
+    vg_finiteness = finiteness(c, mood)
+    c.note("J-024", vg, "Verbal-group form interpreted with clause mood (§6.3.5)",
+           "inferred" if vg_finiteness else "undetermined", value=vg_finiteness)
     for t in vg[:-1]:
         if t is not f and form(t) != "to":
             c.note("J-022", [t], "Auxiliary preceding the lexical Event")
@@ -324,7 +339,9 @@ def verbal_group(c: Clause, mood: str | None) -> None:
         c.note("J-034", [passive, event], "Choice of auxiliary in passive group", value="mutative" if passive["lemma"] == "get" else "neutral")
     modalized = bool(f and f["tag"] == "MD" and form(f) in MODAL)
     finite = bool(f and not modalized and mood != "D-025")
-    if not f and event["tag"] in {"VBG", "VB", "VBN"} and mood != "D-025":
+    if mood == "D-025":
+        c.note("J-025", vg, "Perfective aspect of a free imperative verbal group (§6.3.5)", value="perfective")
+    elif not f and event["tag"] in {"VBG", "VB", "VBN"}:
         c.note("J-025", vg, "Participial or infinitival realization of non-finite event",
                "candidate", "imperfective" if event["tag"] == "VBG" else "perfective")
         if event["tag"] == "VB":

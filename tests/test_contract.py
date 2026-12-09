@@ -88,7 +88,8 @@ class ContractTest(unittest.TestCase):
 
     def test_script_and_lexical_readings(self):
         """The English pipeline retains out-of-script paragraphs and distinguishes lexical from utterance stress."""
-        doc=annotate("中文段落。\n\nI read the note.")
+        self.assertNotIn("lexical_phonology", annotate("I read the note."))
+        doc=annotate("中文段落。\n\nI read the note.", {"pronunciations":True})
         self.assertTrue(any(w["type"]=="outside_english_script" for w in doc["warnings"]))
         self.assertEqual(doc["passages"][0]["sentence_ids"],[])
         self.assertGreaterEqual(len(doc["lexical_phonology"]["entries"]["read"]),2)

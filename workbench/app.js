@@ -11,6 +11,33 @@ const familyLayer=new Map(layers.flatMap(([id,,fs])=>fs.map(f=>[f,id])));
 const layerNames=Object.fromEntries(layers.map(([id,name])=>[id,name]));
 const colors={研读:["#fbecd6","#805323"],复合体:["#e4eaf7","#435986"],小句:["#e7eaf5","#4c567c"],词组:["#e8ecf1","#4f6178"],exchange:["#f0e7f3","#704f79"],theme:["#f4edd9","#786027"],logic:["#e6eaf7","#475c89"],cohesion:["#e9ecd9","#546834"]};
 const statuses={candidate:"候选",inferred:"规则推断",observed:"观察记录",undetermined:"未定"};
+// Only translate grammatical choices. An unrestricted value may contain a quotation or a token.
+const selections={
+  positive:"肯定",negative:"否定",free:"自由",bound:"依赖",finite:"限定",nonfinite:"非限定",
+  active:"主动",passive:"被动",neutral:"中性",mutative:"变化型",phased:"阶段化",
+  quality:"质量型属性",entity:"实体型属性",assigned:"外部赋予",unassigned:"无外部赋予",
+  overt_agent:"有显性施事",no_overt_agent:"无显性施事",written_do:"书面助动词 do 对比线索",
+  first:"第一人称",second:"第二人称",third:"第三人称",singular:"单数",plural:"复数",
+  unspecified:"未指定",absolute:"绝对",relative:"相对",rest:"静止",motion:"运动",
+  near:"近",remote:"远",towards:"向",away:"离",undetermined:"待定",
+  transitive:"及物",intransitive:"不及物",speaker:"说话者","speaker-plus":"含说话者复数",
+  addressee:"受话者","non-interactant":"非互动者",selective:"有选择性","non-selective":"无选择性",
+  partial:"部分",total:"全体","non-specific":"非特指","specific.demonstrative.determinative":"特指指示",
+  locution:"言辞",idea:"思想",subjective:"主观",objective:"客观",implicit:"隐式",explicit:"显式",
+  decline:"拒绝提供",accept:"接受提供",refuse:"拒绝执行",undertake:"承诺执行",contradict:"反驳",acknowledge:"承认",
+  answer:"回答",disclaim:"无法提供所需回答",perfective:"完整体",imperfective:"非完整体",
+  to:"带 to 不定式",zero:"零不定式",lexical_ellipsis:"词汇省略"
+};
+const choiceCodes=new Set(["D-007","D-008","D-009","D-010","D-027","D-028","D-029","D-030",
+  "F-007","F-027","F-028","F-031","I-009","J-024","J-025","J-026","J-033","J-034","J-035","J-036"]);
+const facetNames={reference:"定位",motion:"动静",direction:"方向",distance:"远近",person:"人称",number:"数",
+  extent:"范围",entry:"入口",selectivity:"选择性",orientation:"取向",manifestation:"显隐"};
+function selectionLabel(a){
+  if(a.facets)return Object.entries(a.facets).map(([k,v])=>(facetNames[k]??k)+"·"+(selections[v]??v)).join("，");
+  if(a.status==="undetermined"&&a.value==null)return "待定";
+  if(typeof a.value==="number")return a.zh+" "+Number(a.value.toFixed(3));
+  return choiceCodes.has(a.code)&&Object.hasOwn(selections,a.value)?selections[a.value]:a.zh;
+}
 const groupNames={nominal_group:"名词组",prepositional_phrase:"介词短语",preposition_group:"介词组",verbal_group_core:"动词组核心",conjunction_group:"连词组",adverbial_group:"副词组"};
 const extraKeys=new Set(["token_rules","process_lexicon","appraisal_lexicon","appraisal_window","lexical_relations","register","prosody","review","source_sha256"]);
 const size=36;
@@ -38,7 +65,7 @@ function endpoint(r,key){
 }
 function hit(a,b){return a[0]<b[1]&&b[0]<a[1];}
 function isCore(a){
-  return /^(F-00[1-6]|[GH]-\d+|I-00[12]|C-00[123679]|D-0(12|13|19|22|23|24|29)|E-\d+|J-010)$/.test(a.code)
+  return /^(F-00[1-6]|[GH]-\d+|I-00[12]|C-00[123679]|D-0(12|13|19|21|22|23|24|25|26|27|28|29)|E-\d+|J-010|J-024)$/.test(a.code)
     || Boolean(a.reviewer||a.origin==="user_rule")
     || result.configuration.token_rules.some(r=>r.code===a.code&&r.evidence===a.evidence)
     || result.configuration.review.some(r=>r.code===a.code&&r.evidence===a.evidence);
@@ -92,7 +119,7 @@ function gather(s){
     const track=familyLayer.get(codeFamily(a.code));
     const localized=a.start>0||a.end<result.end||a.origin==="supplied_annotation"||track==="semantics"&&a.code.startsWith("R-");
     if(localized&&activeLayers.has(track)&&hit([a.start,a.end],[s.start,s.end])&&(all||isCore(a)||a.status==="observed")){
-      add(track,a.zh,spans(a),a,{code:a.code,evidence:a.evidence});
+      add(track,selectionLabel(a),spans(a),a,{code:a.code,evidence:a.evidence});
     }
   }
   for(const id of s.clause_ids){
@@ -107,7 +134,11 @@ function gather(s){
     }
     for(const a of u.annotations){
       const track=familyLayer.get(codeFamily(a.code));
-      if(activeLayers.has(track)&&(all||isCore(a)))add(track,a.zh,spans(a),a,{code:a.code,evidence:a.evidence});
+      if(activeLayers.has(track)&&(all||isCore(a))){
+        const clauseChoice=["D-027","D-028","D-029"].includes(a.code);
+        add(track,(clauseChoice?id+" · ":"")+selectionLabel(a),clauseChoice?spans(u):spans(a),a,
+          {code:a.code,evidence:a.evidence,evidenceRanges:spans(a),owner:id});
+      }
     }
     for(const r of index.relations.get(id)??[])relations.add(r);
     for(const cx of index.complexes.get(id)??[])complexes.add(cx);
@@ -146,6 +177,10 @@ function inspect(item){
   if(item.code && setup.catalogue[item.code]){
     const entry=setup.catalogue[item.code];
     pane.append(elem("p",readingAxis(item,setup.catalogue)+" ｜ "+entry.definition));
+    const scope=entry.analysis_scope;
+    if(scope)pane.append(elem("p","判定对象　"+scope.target+(item.owner?"（"+item.owner+"）":"")+"　参考范围　"+scope.context),
+                         elem("p","输出方式　"+scope.output));
+    if(item.evidenceRanges)pane.append(elem("p","判定依据所在原文　"+surface(item.evidenceRanges)));
     const a=elem("a","查看体系位置与判据（"+item.code+"）");
     const alt=(entry.other_paths||[]).indexOf(item.raw?.system_path);
     a.href="/framework#"+encodeURIComponent(item.code)+(alt>=0?"?entry="+(alt+1):"");a.target="_blank";a.rel="noopener";pane.append(a);
@@ -174,6 +209,18 @@ function runsFor(item,ts){
 }
 function draw(){
   const s=result.sentences[+$("sentence").value];if(!s)return;
+  const checks=$("clauseChecks");checks.replaceChildren();
+  if(!activeLayers.has("exchange"))checks.textContent="语气与评价未运行。";
+  else if(result.configuration.statuses.length)checks.textContent="已筛选证据状态；完整判定汇总可在全部状态下查看。";
+  else for(const id of s.clause_ids){
+    const values=index.units.get(id)?.checks;
+    if(!values)continue;
+    const parts=Object.entries(values).map(([code,v])=>{
+      const value=selections[v.value]??({not_applicable:"不适用",undetermined:"待定",not_detected:"未检出",detected:"检出 "+v.count+" 处"})[v.state];
+      return ({"D-021":"呼语","D-027":"自由度","D-028":"小句限定性","D-029":"极性"})[code]+" · "+value;
+    });
+    checks.append(elem("p",id+"　"+parts.join("　")));
+  }
   const {items,tokens}=gather(s),pages=Math.max(1,Math.ceil(tokens.length/size));
   pageIndex=Math.min(pageIndex,pages-1);
   const ts=tokens.slice(pageIndex*size,(pageIndex+1)*size),t=$("chart");t.replaceChildren();t.parentElement.scrollTo(0,0);
@@ -243,10 +290,11 @@ function present(d,ids){
   d.sentences.forEach((s,i)=>options.append(opt(i,(i+1)+" / "+d.sentences.length+"　"+surface([[s.start,Math.min(s.end,s.start+32)]]))));
   $("sentence").replaceChildren(options);
   const extra=$("document");extra.replaceChildren();
-  for(const a of d.annotations){const x=elem("p",a.code+" · "+a.zh+"　"+(statuses[a.status]??a.status)+"　"+(a.value??a.evidence));x.className="docitem";extra.append(x);}
+  for(const a of d.annotations){const x=elem("p",a.code+" · "+selectionLabel(a)+"　"+(statuses[a.status]??a.status)+"　"+(a.denominator!=null?a.numerator+" / "+a.denominator:a.value??a.evidence));x.className="docitem";extra.append(x);}
+  if(d.lexical_phonology)showRaw(extra,d.lexical_phonology);
   if(d.discourse_metrics)showRaw(extra,d.discourse_metrics);
   for(const w of d.warnings)extra.append(elem("p",w.type==="prosody_unobserved"?"没有提供语调观察，调核与调型留待音频或外部标注。":(w.reason??JSON.stringify(w))));
-  if(d.sentences.length)goTo(0);else{$("chart").replaceChildren();$("inspect").textContent="没有可定位的句子。";$("original").textContent=d.text;$("prev").disabled=$("next").disabled=true;$("hint").textContent="";}
+  if(d.sentences.length)goTo(0);else{$("chart").replaceChildren();$("clauseChecks").replaceChildren();$("inspect").textContent="没有可定位的句子。";$("original").textContent=d.text;$("prev").disabled=$("next").disabled=true;$("hint").textContent="";}
   if(downloadURL)URL.revokeObjectURL(downloadURL);downloadURL=null;
 }
 function config(ids){
@@ -254,7 +302,7 @@ function config(ids){
   if(!custom||typeof custom!=="object"||Array.isArray(custom)||Object.keys(custom).some(k=>!extraKeys.has(k)))throw Error("请检查自定义参数。层次、回看窗口和状态请使用相应控件指定。");
   return {...custom,systems:layers.filter(([id])=>ids.includes(id)).flatMap(x=>x[2]),
     statuses:$("status").value?[$("status").value]:[],speaker_labels:$("speakers").checked,
-    cohesion_window:Number($("window").value),pronunciations:ids.includes("group")};
+    cohesion_window:Number($("window").value),pronunciations:$("pronunciations").checked};
 }
 async function run(){
   error("");const source=$("source").value,version=editVersion;

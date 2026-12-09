@@ -27,7 +27,7 @@ def analyze(doc: dict, cfg: dict) -> None:
     Lexical stress and vowel counts describe dictionary pronunciations. An utterance's
     foot boundaries, tonic prominence, tone and rhythmic reduction require separate evidence.
     """
-    if not cfg["pronunciations"] or (cfg["systems"] and "A" not in cfg["systems"]):
+    if not cfg["pronunciations"]:
         return
     if cfg["statuses"] and "candidate" not in cfg["statuses"]:
         return

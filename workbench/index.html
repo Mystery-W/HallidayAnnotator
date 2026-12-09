@@ -6,6 +6,7 @@
 <textarea id="source" lang="en" rows="3" spellcheck="false" required></textarea>
 <details id="params"><summary>分析层次与参数</summary><fieldset><legend>分析层次</legend><div id="layers" class="choices"></div></fieldset>
 <div class="options"><label>证据状态 <select id="status"><option value="">全部状态</option><option value="candidate">候选</option><option value="inferred">推断</option><option value="observed">观察记录</option></select></label><label>衔接回看窗口（小句数） <input id="window" type="number" min="1" step="1" value="8" required></label><label><input id="speakers" type="checkbox" checked>识别说话者标签</label></div>
+<label for="pronunciations"><input id="pronunciations" type="checkbox">附加词典读音（CMUdict）</label>
 <label for="custom">自定义词典和规则（JSON，可留空）</label><textarea id="custom" rows="3" spellcheck="false" placeholder='{"process_lexicon":{"signal":["F-005"]}}'></textarea>
 <div class="line"><button id="appraisalExample" type="button">填入领域评价词典</button><button id="dictionary" type="button">填入词项规则示例</button><span class="muted">评价词典可指定方向、态度类型和跨句回看窗口。</span></div></details>
 <div class="submitrow"><button id="submit" class="primary" type="submit" disabled>运行分析</button><span id="progress" role="status">正在连接本地标注器…</span></div><p id="error" role="alert" hidden></p></form>
@@ -13,6 +14,7 @@
 <div class="navigation"><div class="line"><button id="prev" type="button" aria-label="上一句">←</button><label>书写句 <select id="sentence"></select></label><button id="next" type="button" aria-label="下一句">→</button></div><div class="line"><label>行标题 <select id="rowMode"><option value="function">按分析功能</option><option value="compact">紧凑排版</option></select></label><label>显示 <select id="density"><option value="core">核心标注</option><option value="all">全部标注</option></select></label><label id="readingLabel"><input type="checkbox" id="reading" checked>本例研读</label></div></div>
 <p class="foot"><a href="/framework#fig-overview" target="_blank" rel="noopener">查阅网络、代码与判据</a>　同一词可以同时承担几种功能。续行表示同一分析项的色带在词列上重叠。</p>
 <p id="original" lang="en"></p>
+<details><summary>本句的自由度、限定性、极性与呼语</summary><div id="clauseChecks"></div></details>
 <div class="inspect" id="inspect" aria-live="polite"></div>
 <div id="panTools" class="line" hidden><button type="button" id="panLeft" aria-label="向左查看词列">← 左移</button><span class="muted">词列</span><button type="button" id="panRight" aria-label="向右查看词列">右移 →</button></div>
 <div class="scroll" tabindex="0" role="region" aria-label="横向标注谱，可左右滚动"><table id="chart"></table></div><p class="foot" id="hint"></p>

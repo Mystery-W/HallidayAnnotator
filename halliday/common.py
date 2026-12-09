@@ -13,7 +13,14 @@ STATUSES = {"observed", "inferred", "candidate", "undetermined"}
 @lru_cache(maxsize=1)
 def catalogue() -> dict:
     """Load the IFG4 project codebook only once; callers treat its contents as read-only."""
-    return json.loads((DATA / "systems.json").read_text(encoding="utf-8"))
+    entries = json.loads((DATA / "systems.json").read_text(encoding="utf-8"))
+    scopes = json.loads((DATA / "analysis_scopes.json").read_text(encoding="utf-8"))
+    for family, ranges in scopes.items():
+        for row in ranges:
+            scope = {k:v for k,v in row.items() if k not in {"start","end"}}
+            for number in range(row["start"], row["end"] + 1):
+                entries[f"{family}-{number:03d}"]["analysis_scope"] = scope
+    return entries
 
 
 def record(code: str, evidence: str, status: str) -> dict:
@@ -21,8 +28,12 @@ def record(code: str, evidence: str, status: str) -> dict:
     entry = catalogue()[code]
     if status not in STATUSES or not evidence:
         raise ValueError(f"Invalid status or missing evidence for {code}: {status}")
-    return {"code": code, "label": entry["en"], "zh": entry["zh"], "system_path": entry["path"],
-            "status": status, "evidence": evidence}
+    row = {"code": code, "label": entry["en"], "zh": entry["zh"], "system_path": entry["path"],
+           "status": status, "evidence": evidence}
+    if code in {"Q-008","Q-009","Q-010","Q-011"}:
+        row["facets"] = {"orientation":"subjective" if code in {"Q-008","Q-010"} else "objective",
+                         "manifestation":"implicit" if code in {"Q-008","Q-009"} else "explicit"}
+    return row
 
 
 def add(unit: dict, code: str, start: int, end: int, evidence: str,
